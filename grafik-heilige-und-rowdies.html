@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heilige und rowdies</title>
+<style>
+:root{
+  --ground:#fff; --ground-2:#f2f6f7; --ink:#0d1214; --muted:#5f7076; --line:#c2d2d6; --line-strong:#33474d;
+  --brand:#068ca9; --brand-ink:#046d85; --pink:#fb04c7; --pink-ink:#c4009b;
+  --sans:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#080d0f; --ground-2:#111a1d; --ink:#eef5f7; --muted:#93a7ad; --line:#2b3a3f; --line-strong:#9db0b6;
+    --brand:#2cb4d3; --brand-ink:#4fc9e4; --pink:#ff45d8; --pink-ink:#ff6ee0; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080d0f; --ground-2:#111a1d; --ink:#eef5f7; --muted:#93a7ad; --line:#2b3a3f; --line-strong:#9db0b6;
+  --brand:#2cb4d3; --brand-ink:#4fc9e4; --pink:#ff45d8; --pink-ink:#ff6ee0; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.page{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+
+/* kopf */
+header{padding:18px 28px 12px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0;letter-spacing:.02em}
+h1{font-size:28px;line-height:1.1;font-weight:700;margin:4px 0 4px;letter-spacing:-.01em}
+.hint{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0}
+
+/* bühne + panel */
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
+.stage{min-height:0;padding:14px 18px;display:flex;align-items:center;justify-content:center}
+.stage svg{width:100%;height:100%;display:block;font-family:var(--sans)}
+aside.panel{border-left:1px solid var(--line);background:var(--ground-2);padding:22px 24px;overflow:auto}
+.panel h2{font-size:22px;line-height:1.2;font-weight:700;margin:6px 0 10px}
+.panel .lead{font-size:15px;line-height:1.5;margin:0}
+.panel .text{font-size:15px;line-height:1.55;margin:0}
+.defs{margin-top:18px;border-top:1px solid var(--line)}
+.def{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+  padding:12px 0;font-family:var(--sans);color:var(--ink);cursor:pointer;border-radius:0}
+.def strong{display:block;font-size:14px;margin-bottom:4px}
+.def span{display:block;font-size:13.5px;line-height:1.45}
+.def:hover strong{color:var(--brand-ink)}
+.def:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.panel .back{margin-top:18px}
+
+/* steuerung */
+.controls{border-top:1px solid var(--line)}
+.prog{height:3px;background:var(--line);position:relative;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 28px}
+button{font-family:var(--mono);font-size:13px;border:1px solid var(--line-strong);background:var(--ground);color:var(--ink);
+  padding:7px 12px;border-radius:0;cursor:pointer}
+button:hover{border-color:var(--brand);color:var(--brand-ink)}
+button:disabled{opacity:.35;cursor:default;border-color:var(--line-strong);color:var(--ink)}
+button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button.play{background:var(--ink);color:var(--ground);border-color:var(--ink);min-width:132px}
+button.play:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dots button{width:32px;padding:7px 0;text-align:center}
+.dots button[aria-current="step"]{background:var(--pink);border-color:var(--pink);color:#fff}
+
+footer{display:flex;gap:16px;padding:6px 28px 12px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+footer .credit{margin-left:auto;white-space:nowrap}
+
+/* svg: grundformen */
+.frame{fill:transparent;stroke:var(--line-strong);stroke-width:1;stroke-dasharray:4 5}
+.box{fill:var(--ground);stroke:var(--line);stroke-width:1.2;transition:stroke .2s}
+.hit{fill:transparent;stroke:none}
+.label-bg{fill:var(--ground)}
+.t-head{font-family:var(--mono);font-size:12.5px;fill:var(--muted);letter-spacing:.04em}
+.t-name{font-size:20px;font-weight:700;fill:var(--ink)}
+.t-mono{font-family:var(--mono);font-size:11.5px;fill:var(--ink)}
+.t-label{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.t-gap{font-family:var(--mono);font-size:11px;fill:var(--ink)}
+.t-pinkfill{fill:var(--pink-ink);font-weight:700}
+.t-filter{font-family:var(--mono);font-size:12.5px;font-weight:700;fill:var(--pink-ink)}
+.t-schutz{font-family:var(--mono);font-size:11.5px;font-weight:700;fill:var(--pink-ink)}
+.t-kern{font-size:22px;font-weight:700;fill:var(--ink)}
+.chip rect{fill:var(--ground-2);stroke:var(--line-strong);stroke-width:1}
+.chip text{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+.sq{fill:var(--ink)}
+.sq-pink{fill:var(--pink)}
+.sq-petrol{fill:var(--brand)}
+.arrow path{fill:none;stroke:var(--line-strong);stroke-width:1.5}
+.arrow polygon{fill:var(--line-strong)}
+.filter-box{fill:transparent;stroke:var(--pink);stroke-width:2;stroke-dasharray:1 7;stroke-linecap:round}
+.shell{fill:none;stroke:var(--pink);stroke-width:2}
+.shell-hit{fill:none;stroke:transparent;stroke-width:12}
+.stamp-h rect{fill:var(--ground);stroke:var(--brand);stroke-width:2.5}
+.stamp-h text{fill:var(--brand-ink);font-size:17px;font-weight:700}
+.stamp-r rect{fill:var(--ground);stroke:var(--pink);stroke-width:2.5}
+.stamp-r text{fill:var(--pink-ink);font-size:17px;font-weight:700}
+.hl{fill:none;stroke:var(--pink);stroke-width:2}
+
+/* mechanik: schritte */
+[data-step]{opacity:0;pointer-events:none;transition:opacity .45s ease}
+[data-step].on{opacity:1;pointer-events:auto}
+.deco,[data-step].deco.on{pointer-events:none}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:hover .box,.node:hover .hit{stroke:var(--brand)}
+.node:focus-visible .box,.node:focus-visible .hit{stroke:var(--brand);stroke-width:2.5}
+.node.sel .box,.node.sel .hit{stroke:var(--pink);stroke-width:2.5}
+.node:focus-visible .frame,.node.sel .frame{stroke:var(--pink);stroke-width:2}
+.node:focus-visible .filter-box,.node.sel .filter-box{stroke-width:3.5}
+.node:focus-visible .shell,.node.sel .shell{stroke-width:3.5}
+
+/* mechanik: einstiegsbewegungen */
+.pop{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;
+  transition:transform .5s cubic-bezier(.2,.9,.25,1.25),opacity .35s ease;transition-delay:var(--d,0s)}
+.on .pop{opacity:1;transform:none}
+.slide{opacity:0;transform:translateX(-22px);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease;transition-delay:var(--d,0s)}
+.on .slide{opacity:1;transform:none}
+.stamp{opacity:0;transform:scale(1.9) rotate(-9deg);transform-box:fill-box;transform-origin:center;
+  transition:transform .32s cubic-bezier(.3,1.4,.5,1),opacity .18s ease;transition-delay:var(--d,0s)}
+.on .stamp{opacity:1;transform:none}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease;transition-delay:var(--d,0s)}
+.draw.slow{transition-duration:1.5s}
+.on .draw{stroke-dashoffset:0}
+
+/* mechanik: fluss der zuschreibung */
+/* teilstrecken: start und ziel liegen hinter zellen, sichtbar ist nur der zwischenraum */
+.pt{stroke-width:1.4}
+.pt-ink{fill:var(--ink);stroke:var(--ink)}
+.pt-pink{fill:var(--pink);stroke:var(--pink)}
+.pt-hollow{fill:var(--ground);stroke:var(--ink)}
+.seg-a{animation:segA 1.6s linear infinite}
+.seg-h{animation:segH 1.7s linear infinite}
+.seg-r{animation:segR 2.6s linear infinite}
+.seg-e{animation:segE 2s linear infinite}
+@keyframes segA{0%{transform:translateX(0)}100%{transform:translateX(164px)}}
+@keyframes segH{0%{transform:translateX(0);opacity:1}80%{opacity:1}100%{transform:translateX(170px);opacity:0}}
+@keyframes segR{0%{transform:translateX(0)}100%{transform:translateX(260px)}}
+@keyframes segE{0%{transform:translateX(0)}100%{transform:translateX(200px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.on .hl{animation:pulse 1.6s ease-in-out infinite}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+  .flow{display:none}
+}
+
+@media (max-width:900px){
+  .page{height:auto;min-height:100%}
+  main{grid-template-columns:1fr}
+  .stage{display:block;overflow-x:auto;padding:12px}
+  .stage svg{min-width:880px;height:auto}
+  aside.panel{border-left:0;border-top:1px solid var(--line)}
+  .dots{margin-left:0}
+  footer{flex-wrap:wrap}
+  footer .credit{margin-left:0}
+}
+</style>
+<base target="_blank"><style>@media(max-width:900px){
+html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
+.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
+main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
+@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
+new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow">exkurs · wie die etikettierung funktioniert · chambliss 1973</p>
+    <h1>heilige und rowdies</h1>
+    <p class="hint">klick auf ein element · pfeiltasten ← → · leertaste: abspielen / pause</p>
+  </header>
+
+  <main>
+    <div class="stage">
+      <svg id="stage-svg" viewBox="0 0 1200 650" aria-label="animation in acht schritten: wie gleichermassen delinquente jugendliche ungleich etikettiert werden">
+        <defs>
+          <g id="person">
+            <circle cx="9" cy="5.5" r="5.5"/>
+            <path d="M1 31 V18 L4 13 H14 L17 18 V31 Z"/>
+          </g>
+        </defs>
+
+        <!-- 1 · feld -->
+        <g data-step="1" class="node" data-id="feld" tabindex="0" role="button" aria-label="das feld">
+          <rect class="frame" x="12" y="12" width="1176" height="626"/>
+          <text class="t-head" x="32" y="42">oberschule in missouri · zwei jahre beobachtung · william chambliss</text>
+        </g>
+
+        <!-- 4 · fluss (liegt hinter den zellen, sichtbar nur in den zwischenräumen) -->
+        <g data-step="4" class="deco flow" aria-hidden="true">
+          <rect class="pt pt-ink seg-a" x="436" y="166" width="8" height="8"/>
+          <rect class="pt pt-ink seg-a" x="436" y="166" width="8" height="8" style="animation-delay:-.8s"/>
+          <rect class="pt pt-ink seg-a" x="436" y="398" width="8" height="8" style="animation-delay:-.4s"/>
+          <rect class="pt pt-ink seg-a" x="436" y="398" width="8" height="8" style="animation-delay:-1.2s"/>
+        </g>
+        <g data-step="6" class="deco flow" aria-hidden="true">
+          <rect class="pt pt-hollow seg-h" x="600" y="166" width="8" height="8"/>
+          <rect class="pt pt-hollow seg-h" x="600" y="166" width="8" height="8" style="animation-delay:-.85s"/>
+          <rect class="pt pt-pink seg-r" x="600" y="398" width="8" height="8"/>
+          <rect class="pt pt-pink seg-r" x="600" y="398" width="8" height="8" style="animation-delay:-1.3s"/>
+        </g>
+        <g data-step="7" class="deco flow" aria-hidden="true">
+          <rect class="pt pt-pink seg-e" x="860" y="398" width="8" height="8"/>
+          <rect class="pt pt-pink seg-e" x="860" y="398" width="8" height="8" style="animation-delay:-1s"/>
+        </g>
+
+        <!-- spaltenköpfe -->
+        <g data-step="2" class="deco" aria-hidden="true"><text class="t-head" x="122" y="84" text-anchor="middle">gruppe</text></g>
+        <g data-step="3" class="deco" aria-hidden="true"><text class="t-head" x="344" y="84" text-anchor="middle">verhalten</text></g>
+        <g data-step="4" class="deco" aria-hidden="true"><text class="t-head" x="606" y="84" text-anchor="middle">warum?</text></g>
+        <g data-step="6" class="deco" aria-hidden="true"><text class="t-head" x="858" y="84" text-anchor="middle">etikett</text></g>
+        <g data-step="7" class="deco" aria-hidden="true"><text class="t-head" x="1074" y="84" text-anchor="middle">folgen</text></g>
+
+        <!-- pfeile -->
+        <g data-step="3" class="deco arrow" aria-hidden="true">
+          <path class="draw" pathLength="1" d="M212 170 H242"/><polygon class="pop" style="--d:.45s" points="235,166 243,170 235,174"/>
+          <path class="draw" pathLength="1" d="M212 402 H242"/><polygon class="pop" style="--d:.45s" points="235,398 243,402 235,406"/>
+        </g>
+        <g data-step="4" class="deco arrow" aria-hidden="true">
+          <path class="draw" pathLength="1" d="M444 170 H474"/><polygon class="pop" style="--d:.45s" points="467,166 475,170 467,174"/>
+          <path class="draw" pathLength="1" d="M444 402 H474"/><polygon class="pop" style="--d:.45s" points="467,398 475,402 467,406"/>
+        </g>
+        <g data-step="6" class="deco arrow" aria-hidden="true">
+          <path class="draw" pathLength="1" d="M736 170 H766"/><polygon class="pop" style="--d:.45s" points="759,166 767,170 759,174"/>
+          <path class="draw" pathLength="1" d="M736 402 H766"/><polygon class="pop" style="--d:.45s" points="759,398 767,402 759,406"/>
+        </g>
+        <g data-step="7" class="deco arrow" aria-hidden="true">
+          <path class="draw" pathLength="1" d="M948 170 H978"/><polygon class="pop" style="--d:.45s" points="971,166 979,170 971,174"/>
+          <path class="draw" pathLength="1" d="M948 402 H978"/><polygon class="pop" style="--d:.45s" points="971,398 979,402 971,406"/>
+        </g>
+
+        <!-- 4 · filter (vor den zellen, damit innere zellen die klicks bekommen) -->
+        <g data-step="4" class="node" data-id="filter" tabindex="0" role="button" aria-label="selektive wahrnehmung">
+          <rect class="filter-box" x="468" y="112" width="276" height="432"/>
+          <rect class="label-bg" x="511" y="317" width="190" height="26"/>
+          <text class="t-filter" x="606" y="335" text-anchor="middle">selektive wahrnehmung</text>
+        </g>
+
+        <!-- 2 · gruppen -->
+        <g data-step="2" class="node" data-id="heilige" tabindex="0" role="button" aria-label="heilige">
+          <rect class="box" x="32" y="132" width="180" height="164"/>
+          <text class="t-name slide" x="48" y="160">«heilige»</text>
+          <g transform="translate(51 172)"><use class="sq pop" style="--d:.20s" href="#person"/></g>
+          <g transform="translate(83 172)"><use class="sq pop" style="--d:.26s" href="#person"/></g>
+          <g transform="translate(115 172)"><use class="sq pop" style="--d:.32s" href="#person"/></g>
+          <g transform="translate(147 172)"><use class="sq pop" style="--d:.38s" href="#person"/></g>
+          <g transform="translate(51 210)"><use class="sq pop" style="--d:.44s" href="#person"/></g>
+          <g transform="translate(83 210)"><use class="sq pop" style="--d:.50s" href="#person"/></g>
+          <g transform="translate(115 210)"><use class="sq pop" style="--d:.56s" href="#person"/></g>
+          <g transform="translate(147 210)"><use class="sq pop" style="--d:.62s" href="#person"/></g>
+          <g class="slide" style="--d:.8s">
+            <text class="t-mono" x="48" y="258">8 · obere mittelschicht</text>
+            <text class="t-mono" x="48" y="274">gute schüler, engagiert</text>
+          </g>
+        </g>
+        <g data-step="2" class="node" data-id="rowdies" tabindex="0" role="button" aria-label="rowdies">
+          <rect class="box" x="32" y="364" width="180" height="164"/>
+          <text class="t-name slide" style="--d:.3s" x="48" y="392">«rowdies»</text>
+          <g transform="translate(51 404)"><use class="sq pop" style="--d:.50s" href="#person"/></g>
+          <g transform="translate(83 404)"><use class="sq pop" style="--d:.56s" href="#person"/></g>
+          <g transform="translate(115 404)"><use class="sq pop" style="--d:.62s" href="#person"/></g>
+          <g transform="translate(51 442)"><use class="sq pop" style="--d:.68s" href="#person"/></g>
+          <g transform="translate(83 442)"><use class="sq pop" style="--d:.74s" href="#person"/></g>
+          <g transform="translate(115 442)"><use class="sq pop" style="--d:.80s" href="#person"/></g>
+          <g class="slide" style="--d:1s">
+            <text class="t-mono" x="48" y="488">6 · unterschicht</text>
+            <text class="t-mono" x="48" y="504">keine besonders</text>
+            <text class="t-mono" x="48" y="520">guten schüler</text>
+          </g>
+        </g>
+
+        <!-- 3 · verhalten -->
+        <g data-step="3" class="node" data-id="verhalten-h" tabindex="0" role="button" aria-label="verhalten der heiligen">
+          <rect class="box" x="244" y="132" width="200" height="164"/>
+          <g class="chip slide" style="--d:.15s"><rect x="256" y="144" width="176" height="24"/><text x="266" y="160">zu viel alkohol</text></g>
+          <g class="chip slide" style="--d:.30s"><rect x="256" y="174" width="176" height="24"/><text x="266" y="190">rücksichtslos fahren</text></g>
+          <g class="chip slide" style="--d:.45s"><rect x="256" y="204" width="176" height="24"/><text x="266" y="220">kleine diebstähle</text></g>
+          <g class="chip slide" style="--d:.60s"><rect x="256" y="234" width="176" height="24"/><text x="266" y="250">vandalismus</text></g>
+          <text class="t-label slide" style="--d:.8s" x="256" y="284">wochenende · schwänzen</text>
+        </g>
+        <g data-step="3" class="node" data-id="verhalten-r" tabindex="0" role="button" aria-label="verhalten der rowdies">
+          <rect class="box" x="244" y="364" width="200" height="164"/>
+          <g class="chip slide" style="--d:.25s"><rect x="256" y="376" width="176" height="24"/><text x="266" y="392">alkohol, versteckt</text></g>
+          <g class="chip slide" style="--d:.40s"><rect x="256" y="406" width="176" height="24"/><text x="266" y="422">schlägereien ~1×/monat</text></g>
+          <g class="chip slide" style="--d:.55s"><rect x="256" y="436" width="176" height="24"/><text x="266" y="452">kleine diebstähle</text></g>
+          <text class="t-label slide" style="--d:.8s" x="256" y="516">wochenende · drugstore</text>
+        </g>
+        <g data-step="3" class="node" data-id="gleich" tabindex="0" role="button" aria-label="gleichermassen delinquent">
+          <g class="pop" style="--d:1.05s">
+            <rect class="box" x="244" y="316" width="200" height="28"/>
+            <text class="t-gap" x="344" y="334" text-anchor="middle"><tspan class="t-pinkfill">=</tspan> gleichermassen delinquent</text>
+          </g>
+        </g>
+
+        <!-- 4 · auftreten -->
+        <g data-step="4" class="node" data-id="auftreten-h" tabindex="0" role="button" aria-label="auftreten der heiligen">
+          <rect class="box" x="476" y="132" width="260" height="84"/>
+          <g class="slide" style="--d:.3s">
+            <text class="t-label" x="488" y="152">auftreten</text>
+            <text class="t-mono" x="488" y="172">anständig gekleidet, teure autos</text>
+            <text class="t-mono" x="488" y="190">höflich zu lehrern und polizei</text>
+          </g>
+        </g>
+        <g data-step="4" class="node" data-id="auftreten-r" tabindex="0" role="button" aria-label="auftreten der rowdies">
+          <rect class="box" x="476" y="364" width="260" height="84"/>
+          <g class="slide" style="--d:.5s">
+            <text class="t-label" x="488" y="384">auftreten</text>
+            <text class="t-mono" x="488" y="402">nicht so gut gekleidet,</text>
+            <text class="t-mono" x="488" y="418">nicht so manierlich,</text>
+            <text class="t-mono" x="488" y="434">nicht so reich</text>
+          </g>
+        </g>
+
+        <!-- 5 · macht -->
+        <g data-step="5" class="node" data-id="macht-h" tabindex="0" role="button" aria-label="eltern der heiligen">
+          <rect class="box" x="476" y="224" width="260" height="72"/>
+          <g class="slide" style="--d:.15s">
+            <text class="t-label" x="488" y="244">eltern</text>
+            <text class="t-mono" x="488" y="264">mit macht und einfluss</text>
+            <text class="t-mono" x="488" y="282">polizei rechnet mit ärger</text>
+          </g>
+        </g>
+        <g data-step="5" class="node" data-id="macht-r" tabindex="0" role="button" aria-label="eltern der rowdies">
+          <rect class="box" x="476" y="456" width="260" height="72"/>
+          <g class="slide" style="--d:.35s">
+            <text class="t-label" x="488" y="476">eltern</text>
+            <text class="t-mono" x="488" y="496">ohne macht und einfluss</text>
+            <text class="t-mono" x="488" y="514">keine gegenwehr</text>
+          </g>
+        </g>
+
+        <!-- 6 · etikett -->
+        <g data-step="6" class="node" data-id="etikett-h" tabindex="0" role="button" aria-label="etikett: gute jungen">
+          <rect class="box" x="768" y="132" width="180" height="164"/>
+          <g transform="translate(858 178) rotate(-4)">
+            <g class="stamp stamp-h" style="--d:.5s"><rect x="-74" y="-20" width="148" height="40"/><text x="0" y="6" text-anchor="middle">«gute jungen»</text></g>
+          </g>
+          <g class="slide" style="--d:1.1s">
+            <text class="t-mono" x="780" y="230">«führer von morgen»</text>
+            <text class="t-label" x="780" y="258">polizei, 2 jahre:</text>
+            <text class="t-mono" x="780" y="274">keiner aufgegriffen</text>
+          </g>
+        </g>
+        <g data-step="6" class="node" data-id="etikett-r" tabindex="0" role="button" aria-label="etikett: taugenichtse">
+          <rect class="box" x="768" y="364" width="180" height="164"/>
+          <g transform="translate(858 410) rotate(-4)">
+            <g class="stamp stamp-r" style="--d:.9s"><rect x="-76" y="-20" width="152" height="40"/><text x="0" y="6" text-anchor="middle">«taugenichtse»</text></g>
+          </g>
+          <g class="slide" style="--d:1.3s">
+            <text class="t-label" x="780" y="490">polizei:</text>
+            <text class="t-mono" x="780" y="506">ständiger konflikt</text>
+          </g>
+        </g>
+        <g data-step="6" class="node" data-id="ungleich" tabindex="0" role="button" aria-label="ungleich etikettiert">
+          <g class="pop" style="--d:1.7s">
+            <rect class="box" x="768" y="316" width="180" height="28"/>
+            <text class="t-gap" x="858" y="334" text-anchor="middle"><tspan class="t-pinkfill">≠</tspan> ungleich etikettiert</text>
+          </g>
+        </g>
+
+        <!-- 7 · folgen -->
+        <g data-step="7" class="node" data-id="folgen-h" tabindex="0" role="button" aria-label="folgen für die heiligen">
+          <rect class="box" x="980" y="132" width="188" height="164"/>
+          <g class="slide" style="--d:.4s">
+            <text class="t-mono" x="992" y="158">unbehelligt</text>
+            <text class="t-mono" x="992" y="182">sichere bahnen der</text>
+            <text class="t-mono" x="992" y="198">oberen mittelschicht</text>
+            <text class="t-label" x="992" y="230">rückblick:</text>
+            <text class="t-mono" x="992" y="248">«jugendsünden»</text>
+          </g>
+        </g>
+        <g data-step="7" class="node" data-id="folgen-r" tabindex="0" role="button" aria-label="folgen für die rowdies">
+          <rect class="box" x="980" y="364" width="188" height="164"/>
+          <g class="slide" style="--d:.6s">
+            <text class="t-mono" x="992" y="390">wiederholt aufgegriffen</text>
+            <text class="t-mono" x="992" y="414">als teenager</text>
+            <text class="t-mono" x="992" y="430">und als junge</text>
+            <text class="t-mono" x="992" y="446">erwachsene</text>
+          </g>
+        </g>
+        <g data-step="7" class="node" data-id="erwartung" tabindex="0" role="button" aria-label="erwartungen erfüllen">
+          <g class="pop" style="--d:1.1s">
+            <rect class="box" x="980" y="316" width="188" height="28"/>
+            <text class="t-gap" x="1074" y="334" text-anchor="middle"><tspan class="t-pinkfill">↺</tspan> erwartungen erfüllen</text>
+          </g>
+        </g>
+
+        <!-- 6 · das etikett haftet an den personen -->
+        <g data-step="6" class="deco" aria-hidden="true">
+          <g transform="translate(51 172)"><use class="sq-petrol pop" style="--d:0.75s" href="#person"/></g>
+          <g transform="translate(83 172)"><use class="sq-petrol pop" style="--d:0.81s" href="#person"/></g>
+          <g transform="translate(115 172)"><use class="sq-petrol pop" style="--d:0.87s" href="#person"/></g>
+          <g transform="translate(147 172)"><use class="sq-petrol pop" style="--d:0.93s" href="#person"/></g>
+          <g transform="translate(51 210)"><use class="sq-petrol pop" style="--d:0.99s" href="#person"/></g>
+          <g transform="translate(83 210)"><use class="sq-petrol pop" style="--d:1.05s" href="#person"/></g>
+          <g transform="translate(115 210)"><use class="sq-petrol pop" style="--d:1.11s" href="#person"/></g>
+          <g transform="translate(147 210)"><use class="sq-petrol pop" style="--d:1.17s" href="#person"/></g>
+          <g transform="translate(51 404)"><use class="sq-pink pop" style="--d:1.9s" href="#person"/></g>
+          <g transform="translate(83 404)"><use class="sq-pink pop" style="--d:1.96s" href="#person"/></g>
+          <g transform="translate(115 404)"><use class="sq-pink pop" style="--d:2.02s" href="#person"/></g>
+          <g transform="translate(51 442)"><use class="sq-pink pop" style="--d:2.08s" href="#person"/></g>
+          <g transform="translate(83 442)"><use class="sq-pink pop" style="--d:2.14s" href="#person"/></g>
+          <g transform="translate(115 442)"><use class="sq-pink pop" style="--d:2.20s" href="#person"/></g>
+        </g>
+
+        <!-- 5 · schutz -->
+        <g data-step="5" class="node" data-id="schutz" tabindex="0" role="button" aria-label="geschützt durch schicht und macht">
+          <path class="shell-hit" d="M24 124 H1176 V304 H24 Z"/>
+          <path class="shell draw slow" style="--d:.6s" pathLength="1" d="M24 124 H1176 V304 H24 Z"/>
+          <text class="t-schutz pop" style="--d:1.6s" x="32" y="116">geschützt durch schicht und macht</text>
+        </g>
+
+        <!-- 8 · pointe -->
+        <g data-step="8" class="deco" aria-hidden="true">
+          <rect class="hl" x="239" y="311" width="210" height="38"/>
+          <rect class="hl" x="763" y="311" width="190" height="38"/>
+        </g>
+        <g data-step="8" class="node" data-id="kern" tabindex="0" role="button" aria-label="die pointe">
+          <rect class="hit" x="250" y="556" width="700" height="70"/>
+          <text class="t-kern pop" style="--d:.2s" x="600" y="588" text-anchor="middle">gleichermassen delinquent · ungleich etikettiert</text>
+          <text class="t-label pop" style="--d:.7s" x="600" y="614" text-anchor="middle">selektive wahrnehmung und etikettierung entscheiden, wer zum «delinquenten» wird</text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </main>
+
+  <div class="controls">
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    <div class="row">
+      <button id="prev" type="button">← zurück</button>
+      <button id="play" class="play" type="button" aria-pressed="false">▶ abspielen</button>
+      <button id="next" type="button">weiter →</button>
+      <button id="reset" type="button">von vorn</button>
+      <div class="dots" id="dots" role="group" aria-label="schritte"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span style="text-transform:none">Nach dem Exkurs «Wie die Etikettierung funktioniert» in: Sack, F. (2020). Abweichung und Kriminalität. In H. Joas &amp; S. Mau (Hrsg.), <i>Lehrbuch der Soziologie</i> (4. Aufl., S. 275–319). Campus. Dort S. 283 zur Studie von Chambliss (1973) · Kurztexte sind lehrbezogene Zusammenfassungen, keine wörtlichen Zitate</span>
+    <span class="credit">Christian Stalder 2027 @hsl</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var DEFS = {
+    'feld':        {t:'das feld', d:'der soziologe william chambliss hielt sich zwei jahre als beobachter an einer oberschule in missouri auf. er untersuchte dort, wie etikettierung abläuft.'},
+    'heilige':     {t:'«heilige»', d:'acht jungen aus familien der oberen mittelschicht. gute schüler, engagiert in schulangelegenheiten. den namen hat ihnen chambliss gegeben.'},
+    'rowdies':     {t:'«rowdies»', d:'sechs jungen aus familien der unterschicht, keine besonders guten schüler. auch dieser name stammt von chambliss.'},
+    'verhalten-h': {t:'was die «heiligen» tun', d:'an wochenenden und an geschwänzten schultagen: übermässiger alkoholkonsum, rücksichtsloses autofahren, kleinere diebstähle, vandalismus.'},
+    'verhalten-r': {t:'was die «rowdies» tun', d:'an wochenenden meist beim drugstore im ort: alkohol aus versteckten flaschen, etwa einmal im monat eine schlägerei (meist untereinander), kleine diebstähle als regel.'},
+    'gleich':      {t:'gleichermassen delinquent', d:'beide gruppen verstossen regelmässig gegen normen. am verhalten allein lässt sich der unterschied, der später gemacht wird, nicht begründen.'},
+    'filter':      {t:'selektive wahrnehmung', d:'lehrer, polizei und die leute in der stadt sehen das verhalten nicht neutral, sondern durch kleidung, manieren, besitz und herkunft der jungen hindurch.'},
+    'auftreten-h': {t:'auftreten der «heiligen»', d:'anständig gekleidet, teure autos, höflich gegenüber lehrern, polizei und anderen autoritäten. für alle waren sie als «gute jungen» erkennbar.'},
+    'auftreten-r': {t:'auftreten der «rowdies»', d:'weniger gut gekleidet, weniger manierlich, weniger reich. in den augen aller waren sie direkt unterwegs in richtung ärger.'},
+    'macht-h':     {t:'eltern mit einfluss', d:'die polizei wusste: wer einen «heiligen» verhaftet, bekommt probleme mit dessen eltern.'},
+    'macht-r':     {t:'eltern ohne einfluss', d:'den eltern der «rowdies» fehlten macht und einfluss, um sich zu wehren.'},
+    'schutz':      {t:'geschützt durch schicht und macht', d:'die soziale schichtung der gemeinde und die verteilung der macht schirmten die «heiligen» ab – die «rowdies» nicht.'},
+    'etikett-h':   {t:'«gute jungen»', d:'die stadt sah in ihnen übermütige, aber gute jungen, die sich die hörner schon noch abstossen würden – die führer von morgen. in zwei jahren griff die polizei keinen von ihnen auf.'},
+    'etikett-r':   {t:'«taugenichtse»', d:'in der stadt galten sie als taugenichtse. sie lagen ständig im konflikt mit der polizei.'},
+    'ungleich':    {t:'ungleich etikettiert', d:'vergleichbares verhalten, ungleiche reaktion: selektive wahrnehmung und etikettierung machen die einen zu «delinquenten», die anderen nicht.'},
+    'folgen-h':    {t:'folgen für die «heiligen»', d:'sie blieben unbehelligt, bewegten sich in den sicheren bahnen der oberen mittelschicht und blicken auf ihre delinquenz gern als «jugendsünden» zurück.'},
+    'folgen-r':    {t:'folgen für die «rowdies»', d:'mehrere von ihnen wurden immer wieder von der polizei aufgegriffen – als teenager und noch als junge erwachsene.'},
+    'erwartung':   {t:'erwartungen erfüllen', d:'fast ausnahmslos reagierten beide gruppen auf ihr etikett, indem sie den erwartungen ihrer umwelt entsprachen. das etikett wirkt auf das verhalten zurück.'},
+    'kern':        {t:'die pointe', d:'delinquent handeln beide gruppen. zu «delinquenten» werden nur die einen. der unterschied liegt nicht in der tat, sondern in wahrnehmung, zuschreibung und den machtverhältnissen dahinter.'}
+  };
+
+  var STEPS = [
+    {t:'das feld', lead:'eine oberschule in missouri. william chambliss beobachtet hier zwei jahre lang.', els:['feld'], dur:5000},
+    {t:'zwei cliquen', lead:'chambliss nennt sie «heilige» und «rowdies». sie unterscheiden sich nach herkunft und schulerfolg.', els:['heilige','rowdies']},
+    {t:'was sie tun', lead:'beide gruppen trinken, stehlen, randalieren oder prügeln sich. das verhalten ist vergleichbar.', els:['verhalten-h','verhalten-r','gleich']},
+    {t:'wie sie wirken', lead:'lehrer, polizei und stadt sehen dieses verhalten nicht neutral, sondern durch das auftreten der jungen hindurch.', els:['filter','auftreten-h','auftreten-r']},
+    {t:'wer sie schützt', lead:'hinter den «heiligen» stehen eltern mit einfluss, hinter den «rowdies» nicht. schicht und macht wirken als schutz.', els:['macht-h','macht-r','schutz']},
+    {t:'das etikett', lead:'aus vergleichbarem verhalten werden zwei verschiedene etiketten – und sie haften an den personen.', els:['etikett-h','etikett-r','ungleich']},
+    {t:'die folgen', lead:'beide gruppen entsprechen den erwartungen ihrer umwelt. das etikett schreibt sich bis ins erwachsenenalter fort.', els:['folgen-h','folgen-r','erwartung']},
+    {t:'die pointe', lead:'delinquent handeln beide. zu «delinquenten» werden nur die einen.', els:['kern']}
+  ];
+
+  var N = STEPS.length, cur = 0, selected = null, playing = false, timer = null;
+  var DEFAULT_DUR = 9000;
+  var svg = document.getElementById('stage-svg');
+  var stepEls = svg.querySelectorAll('[data-step]');
+  var nodes = svg.querySelectorAll('.node');
+  var panel = document.getElementById('panel');
+  var btnPrev = document.getElementById('prev');
+  var btnNext = document.getElementById('next');
+  var btnPlay = document.getElementById('play');
+  var btnReset = document.getElementById('reset');
+  var dotsWrap = document.getElementById('dots');
+  var prog = document.getElementById('prog');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots = [];
+
+  function stepOf(id){
+    var el = svg.querySelector('.node[data-id="' + id + '"]');
+    return el ? parseInt(el.getAttribute('data-step'), 10) : 1;
+  }
+
+  function setStep(n){
+    cur = Math.max(1, Math.min(N, n));
+    selected = null;
+    render();
+  }
+  function userGo(n){ pause(); setStep(n); }
+
+  function select(id){
+    pause();
+    if (selected === id){ selected = null; render(); return; }
+    var s = stepOf(id);
+    if (s > cur) cur = s;
+    selected = id;
+    render();
+  }
+
+  function render(){
+    var i, el;
+    for (i = 0; i < stepEls.length; i++){
+      el = stepEls[i];
+      if (parseInt(el.getAttribute('data-step'), 10) <= cur) el.classList.add('on');
+      else el.classList.remove('on');
+    }
+    for (i = 0; i < nodes.length; i++){
+      el = nodes[i];
+      if (el.getAttribute('data-id') === selected){ el.classList.add('sel'); el.setAttribute('aria-pressed','true'); }
+      else { el.classList.remove('sel'); el.setAttribute('aria-pressed','false'); }
+    }
+    for (i = 0; i < dots.length; i++){
+      if (i + 1 === cur) dots[i].setAttribute('aria-current','step');
+      else dots[i].removeAttribute('aria-current');
+    }
+    btnPrev.disabled = cur <= 1;
+    btnNext.disabled = cur >= N;
+    updatePlayBtn();
+    renderPanel();
+  }
+
+  function renderPanel(){
+    var html, s, d, i, id;
+    if (selected && DEFS[selected]){
+      d = DEFS[selected];
+      html = '<p class="eyebrow">schritt ' + stepOf(selected) + ' von ' + N + ' · element</p>' +
+             '<h2>' + d.t + '</h2>' +
+             '<p class="text">' + d.d + '</p>' +
+             '<button type="button" class="back">← zurück zum schritt</button>';
+    } else {
+      s = STEPS[cur - 1];
+      html = '<p class="eyebrow">schritt ' + cur + ' von ' + N + '</p>' +
+             '<h2>' + s.t + '</h2>' +
+             '<p class="lead">' + s.lead + '</p><div class="defs">';
+      for (i = 0; i < s.els.length; i++){
+        id = s.els[i];
+        html += '<button type="button" class="def" data-id="' + id + '"><strong>' + DEFS[id].t + '</strong><span>' + DEFS[id].d + '</span></button>';
+      }
+      html += '</div>';
+    }
+    panel.innerHTML = html;
+  }
+
+  /* autoplay */
+  function durOf(n){ return STEPS[n - 1].dur || DEFAULT_DUR; }
+  function startProg(ms){
+    prog.style.transition = 'none';
+    prog.style.width = '0';
+    void prog.offsetWidth;
+    prog.style.transition = 'width ' + ms + 'ms linear';
+    prog.style.width = '100%';
+  }
+  function stopProg(){ prog.style.transition = 'none'; prog.style.width = '0'; }
+  function tick(){
+    var ms = durOf(cur);
+    clearTimeout(timer);
+    startProg(ms);
+    timer = setTimeout(function(){
+      if (!playing) return;
+      if (cur < N){
+        setStep(cur + 1);
+        if (cur < N) tick(); else pause();
+      } else pause();
+    }, ms);
+  }
+  function play(){
+    if (cur >= N) setStep(1);
+    selected = null;
+    playing = true;
+    render();
+    tick();
+  }
+  function pause(){
+    playing = false;
+    clearTimeout(timer);
+    stopProg();
+    updatePlayBtn();
+  }
+  function updatePlayBtn(){
+    btnPlay.textContent = playing ? '❚❚ pause' : (cur >= N ? '▶ nochmals' : '▶ abspielen');
+    btnPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+
+  /* steuerung aufbauen */
+  for (var k = 0; k < N; k++){
+    (function(n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = String(n);
+      b.setAttribute('aria-label', 'schritt ' + n + ': ' + STEPS[n - 1].t);
+      b.addEventListener('click', function(){ userGo(n); });
+      dotsWrap.appendChild(b);
+      dots.push(b);
+    })(k + 1);
+  }
+  btnPrev.addEventListener('click', function(){ userGo(cur - 1); });
+  btnNext.addEventListener('click', function(){ userGo(cur + 1); });
+  btnReset.addEventListener('click', function(){ userGo(1); });
+  btnPlay.addEventListener('click', function(){ if (playing) pause(); else play(); });
+
+  for (var j = 0; j < nodes.length; j++){
+    (function(node){
+      var id = node.getAttribute('data-id');
+      node.addEventListener('click', function(e){ e.stopPropagation(); select(id); });
+      node.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+          e.preventDefault(); e.stopPropagation(); select(id);
+        }
+      });
+    })(nodes[j]);
+  }
+
+  panel.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== panel){
+      if (t.classList && t.classList.contains('def')){ select(t.getAttribute('data-id')); return; }
+      if (t.classList && t.classList.contains('back')){ selected = null; render(); return; }
+      t = t.parentNode;
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+    if (e.key === 'ArrowRight'){ e.preventDefault(); userGo(cur + 1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); userGo(cur - 1); }
+    else if (e.key === 'Escape'){ if (selected){ selected = null; render(); } }
+    else if ((e.key === ' ' || e.key === 'Spacebar') && tag !== 'BUTTON'){
+      e.preventDefault();
+      if (playing) pause(); else play();
+    }
+  });
+
+  /* start: schritt 1 nach erstem frame einblenden, dann automatisch abspielen */
+  cur = 1;
+  renderPanel();
+  updatePlayBtn();
+  setTimeout(function(){
+    setStep(1);
+    if (!reduce) play();
+  }, 120);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><style>@media(max-width:900px){
+html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
+.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
+main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
+@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
+new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head><body>
+<title>w&amp;s-modell</title>
+<style>
+/* layout: eine bildschirmseite – kopf / bühne mit schritten / seitenpanel / fusszeile; die verschachtelten ebenen werden von aussen nach innen aufgebaut */
+:root{
+  --sans:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+  --ground:#ffffff;
+  --ground-2:#f2f6f7;
+  --ink:#0d1214;
+  --muted:#5f7076;
+  --line:#c2d2d6;
+  --line-strong:#33474d;
+  --brand:#068ca9;
+  --brand-ink:#046d85;
+  --pink:#fb04c7;
+  --pink-ink:#c4009b;
+  --r:10px;
+  --r-sm:7px;
+  --step:.4s;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#080d0f;
+    --ground-2:#111a1d;
+    --ink:#eef5f7;
+    --muted:#93a7ad;
+    --line:#2b3a3f;
+    --line-strong:#9db0b6;
+    --brand:#2cb4d3;
+    --brand-ink:#4fc9e4;
+    --pink:#ff45d8;
+    --pink-ink:#ff6ee0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080d0f;
+  --ground-2:#111a1d;
+  --ink:#eef5f7;
+  --muted:#93a7ad;
+  --line:#2b3a3f;
+  --line-strong:#9db0b6;
+  --brand:#2cb4d3;
+  --brand-ink:#4fc9e4;
+  --pink:#ff45d8;
+  --pink-ink:#ff6ee0;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion: reduce){
+  :root{--step:0s}
+  *{transition:none !important}
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{
+  height:100%;
+  min-height:560px;
+  padding:16px 22px 14px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:12px;
+}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--muted);margin:0}
+h1{font-size:clamp(20px,2.2vw,29px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
+h1 .mark{color:var(--brand-ink)}
+.hint-top{margin:0 0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:0}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.stage{
+  flex:1;min-height:0;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--ground);padding:6px;overflow:hidden;
+}
+svg{display:block;width:100%;height:100%}
+
+/* ---- diagramm (koordinaten der folie, skaliert) ---- */
+#diagram text{font-family:var(--sans);fill:var(--ink);font-size:20px}
+#diagram .h{font-size:25px;font-weight:700}
+#diagram .b{font-weight:700}
+#diagram .frame{fill:transparent;stroke:var(--line-strong);stroke-width:2.4}
+#diagram .ring{fill:var(--ground);stroke:var(--line-strong);stroke-width:2.2}
+#diagram .link{fill:none;stroke:var(--line-strong);stroke-width:2.2;stroke-linecap:round}
+#diagram .brk{fill:none;stroke:var(--pink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+#diagram [data-step]{opacity:0;pointer-events:none;transition:opacity var(--step) ease}
+#diagram [data-step].on{opacity:1;pointer-events:auto}
+#diagram .node{cursor:pointer}
+#diagram .node:hover .frame,#diagram .node:hover .ring{stroke:var(--brand)}
+#diagram .node:hover .link{stroke:var(--brand)}
+#diagram .node:hover text{fill:var(--brand-ink)}
+#diagram .node.sel .frame,#diagram .node.sel .ring,#diagram .node.sel .link,#diagram .node.sel .brk{stroke:var(--pink);stroke-width:3.6}
+#diagram .node.sel text{fill:var(--pink-ink)}
+#diagram .node:focus{outline:none}
+#diagram .node:focus-visible .frame,#diagram .node:focus-visible .ring{stroke:var(--ink);stroke-dasharray:6 6}
+
+/* ---- steuerung ---- */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;
+  background:var(--ground);color:var(--ink);border:1px solid var(--line-strong);
+  padding:8px 13px;border-radius:var(--r-sm);cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+button:hover:not(:disabled){background:var(--brand);color:#fff;border-color:var(--brand)}
+button:disabled{opacity:.3;cursor:default}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover:not(:disabled){background:var(--pink);border-color:var(--pink)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.dots{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.dot{
+  width:25px;height:22px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;
+  padding:0;cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:20px;
+}
+.dot:hover{border-color:var(--brand);color:var(--brand-ink);background:transparent}
+.dot[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---- panel ---- */
+aside{
+  border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:var(--r);
+  background:var(--ground-2);padding:16px 17px;min-height:0;min-width:0;overflow:auto;
+  display:flex;flex-direction:column;
+}
+aside h2{font-size:20px;line-height:1.12;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0 0 13px;font-size:14.5px;color:var(--ink)}
+.defs{display:flex;flex-direction:column;gap:13px;border-top:1px solid var(--line);padding-top:13px}
+.def h3{margin:0 0 4px;font-size:13px;font-family:var(--mono);letter-spacing:.09em;color:var(--brand-ink)}
+.def p{margin:0;font-size:13.8px;color:var(--muted);line-height:1.5}
+.back{margin-top:14px}
+footer{
+  margin:0;color:var(--muted);font-size:11.5px;font-family:var(--mono);letter-spacing:.04em;
+  border-top:1px solid var(--line);padding-top:9px;
+  display:flex;flex-wrap:wrap;gap:4px 16px;
+}
+footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
+
+@media (max-width:900px){
+  .page{height:auto;min-height:0}
+  .layout{grid-template-columns:1fr}
+  .stage{overflow-x:auto}
+  #diagram{min-width:760px;height:auto}
+  aside{overflow:visible}
+  .hint-top{margin-left:0;width:100%}
+}
+</style>
+
+<div class="page">
+<header>
+  <h1>w&amp;s-<span class="mark">modell</span></h1>
+  <p class="eyebrow">soziales handeln in situationen, organisationen und gesellschaft</p>
+  <p class="hint-top">klick auf ein element &middot; pfeiltasten &larr; &rarr;</p>
+</header>
+
+<div class="layout">
+  <figure>
+    <div class="stage">
+      <svg id="diagram" viewBox="0 0 1110 740" preserveAspectRatio="xMidYMid meet" role="img" aria-label="w&amp;s-modell: verschachtelte ebenen makro, meso und mikro mit akteuren, individuen und praxis">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M1,1 L9,5 L1,9" fill="none" stroke="var(--line-strong)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </marker>
+        </defs>
+        <g transform="translate(5,5) scale(0.76) translate(-252,-38)">
+
+          <!-- 1 makro -->
+          <g class="node" data-step="8" data-id="makro" tabindex="0" role="button" aria-label="makro-ebene, soziales handeln in der gesellschaft">
+            <rect class="frame" x="252" y="38" width="1448" height="959"></rect>
+            <text class="h" x="352" y="136">soziales handeln in der gesellschaft</text>
+            <text x="954" y="88"><tspan class="b">makro - ebene</tspan> / gesellschaftliche kontexte</text>
+            <text x="954" y="111">politische, wirtschaftliche, rechtliche, kulturelle und ökologische verhältnisse</text>
+            <text x="954" y="134">rahmenbedingungen und entwicklungen in historischer bedingtheit</text>
+            <text x="954" y="157">technologischer stand und technische innovationen (digitalisierung &amp; mediatisierung)</text>
+            <text x="954" y="180">trends – entwicklungen – krisen</text>
+          </g>
+
+          <!-- 2 meso -->
+          <g class="node" data-step="7" data-id="meso" tabindex="0" role="button" aria-label="meso-ebene, soziales handeln in organisationen">
+            <rect class="frame" x="282" y="208" width="1288" height="771"></rect>
+            <text class="h" x="352" y="276">soziales handeln in organisationen</text>
+            <text x="954" y="263"><tspan class="b">meso - ebene</tspan> / institutionelle und organisationsstrukturelle kontexte</text>
+            <text x="954" y="286">gruppierungen, szenen, subkulturen, milieus, soziale bewegungen</text>
+          </g>
+
+          <!-- 3 mikro -->
+          <g class="node" data-step="6" data-id="mikro" tabindex="0" role="button" aria-label="mikro-ebene, soziales handeln in situationen">
+            <rect class="frame" x="311" y="324" width="1135" height="639"></rect>
+            <text class="h" x="352" y="387">soziales handeln in situationen</text>
+            <text x="954" y="373"><tspan class="b">mikro - ebene</tspan> / situative kontexte</text>
+            <text x="954" y="396">raum und zeit</text>
+          </g>
+
+          <!-- 4 akteur:innen -->
+          <g data-step="4">
+            <rect class="frame" x="337" y="422" width="985" height="525" style="pointer-events:none"></rect>
+          </g>
+          <g class="node" data-step="2" data-id="akteure" tabindex="0" role="button" aria-label="akteur:innen">
+            <line class="link" x1="437" y1="571" x2="437" y2="585"></line>
+            <line class="link" x1="437" y1="681" x2="437" y2="694"></line>
+            <circle class="ring" cx="437" cy="523" r="48"></circle>
+            <circle class="ring" cx="437" cy="633" r="48"></circle>
+            <circle class="ring" cx="437" cy="742" r="48"></circle>
+            <text x="437" y="530" text-anchor="middle">akteur:in</text>
+            <text x="437" y="640" text-anchor="middle">akteur:in</text>
+            <text x="437" y="749" text-anchor="middle">akteur:in</text>
+            <text x="389" y="816">individuen mit…</text>
+          </g>
+
+          <!-- 5 individuum -->
+          <g data-step="2">
+            <line class="link" x1="487" y1="523" x2="793" y2="597" marker-start="url(#ah)" marker-end="url(#ah)"></line>
+            <line class="link" x1="487" y1="633" x2="779" y2="633" marker-start="url(#ah)" marker-end="url(#ah)"></line>
+            <line class="link" x1="487" y1="742" x2="793" y2="667" marker-start="url(#ah)" marker-end="url(#ah)"></line>
+          </g>
+          <g class="node" data-step="1" data-id="individuum" tabindex="0" role="button" aria-label="individuum mit persönlichkeit, biografie, wissensvorrat, ressourcen, körper">
+            <circle class="ring" cx="827" cy="632" r="48"></circle>
+            <text x="713" y="725">individuum mit</text>
+            <text x="716" y="748">•</text><text x="741" y="748">persönlichkeit (bewusstsein, psyche)</text>
+            <text x="716" y="771">•</text><text x="741" y="771">biografie (geschichte)</text>
+            <text x="716" y="793">•</text><text x="741" y="793">wissensvorrat, kapital</text>
+            <text x="716" y="816">•</text><text x="741" y="816">ressourcen, bedürfnissen, kreativität</text>
+            <text x="716" y="839">•</text><text x="741" y="839">körper, geist und seele / organismus / energie</text>
+          </g>
+
+          <!-- 6 gegenstand -->
+          <g data-step="3">
+            <line class="link" x1="877" y1="631" x2="1144" y2="629" marker-start="url(#ah)" marker-end="url(#ah)"></line>
+          </g>
+          <g class="node" data-step="3" data-id="gegenstand" tabindex="0" role="button" aria-label="individuum mit gegenstand, tier, gerät">
+            <circle class="ring" cx="1193" cy="629" r="48"></circle>
+            <text x="1088" y="725">individuum mit…</text>
+            <text x="1088" y="748">(gegenstand, tier, gerät)</text>
+          </g>
+
+          <!-- 7 praktisches handeln -->
+          <g class="node" data-step="4" data-id="handeln" tabindex="0" role="button" aria-label="alltag wird durch praktisches handeln hervorgebracht">
+            <path class="brk" d="M828,543 V526 H1193 V543 M1010,526 V511"></path>
+            <text x="771" y="472"><tspan class="b">alltag oder wirklichkeit sind immer, bzw. werden hervorgebracht</tspan></text>
+            <text x="771" y="494"><tspan class="b">durch praktisches handeln</tspan> (sozial oder technisch)</text>
+          </g>
+
+          <!-- 8 soziale praxis -->
+          <g class="node" data-step="5" data-id="sozial" tabindex="0" role="button" aria-label="alltagspraxis ist immer soziale praxis">
+            <path class="brk" d="M389,850 V862 H1241 V850 M815,862 V877"></path>
+            <text x="831" y="904" text-anchor="middle"><tspan class="b">alltagspraxis ist immer soziale praxis</tspan> (interaktion / kommunikation / beziehung)</text>
+          </g>
+
+          <!-- 9 kontextuell verortete praxis -->
+          <g class="node" data-step="9" data-id="kontext" tabindex="0" role="button" aria-label="alltagspraxis ist immer kontextuell verortete praxis">
+            <path class="brk" d="M1335,580 V594 H1683 V580 M1509,594 V609"></path>
+            <text class="b" x="1377" y="639">alltagspraxis ist immer</text>
+            <text class="b" x="1377" y="662">kontextuell verortete praxis</text>
+          </g>
+
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <button id="prev" type="button">&larr; zurück</button>
+      <button id="next" type="button" class="primary">weiter &rarr;</button>
+      <button id="reset" type="button">von vorn</button>
+      <div class="dots" id="dots" role="group" aria-label="schritte"></div>
+    </div>
+  </figure>
+
+  <aside aria-live="polite">
+    <p class="eyebrow" id="p-eyebrow">schritt 1 von 9</p>
+    <h2 id="p-title">das individuum</h2>
+    <p class="lead" id="p-lead"></p>
+    <div class="defs" id="p-defs"></div>
+    <div id="p-back"></div>
+  </aside>
+</div>
+
+<footer>
+  <span style="text-transform:none">Grafik nach: Wintsch, D. (2023). <i>W&amp;S-Modell</i> [Modellgrafik]. hsl · Kurztexte sind lehrbezogene Zusammenfassungen, keine wörtlichen Zitate</span>
+  <span class="credit">Christian Stalder 2027 @hsl</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var DEFS = {
+    makro: {
+      t: "makro-ebene: soziales handeln in der gesellschaft",
+      d: "gesellschaftliche kontexte: politische, wirtschaftliche, rechtliche, kulturelle und ökologische verhältnisse, rahmenbedingungen und entwicklungen in historischer bedingtheit, technischer stand und innovationen sowie trends, entwicklungen und krisen."
+    },
+    meso: {
+      t: "meso-ebene: soziales handeln in organisationen",
+      d: "institutionelle und organisationsstrukturelle kontexte: gruppierungen, szenen, subkulturen, milieus und soziale bewegungen."
+    },
+    mikro: {
+      t: "mikro-ebene: soziales handeln in situationen",
+      d: "situative kontexte: raum und zeit. hier findet das konkrete handeln statt."
+    },
+    akteure: {
+      t: "akteur:innen",
+      d: "mehrere individuen, die in einer situation aufeinander bezogen handeln. jede person bringt ihre eigenen voraussetzungen mit."
+    },
+    individuum: {
+      t: "individuum mit …",
+      d: "persönlichkeit (bewusstsein, psyche), biografie (geschichte), wissensvorrat und kapital, ressourcen, bedürfnisse und kreativität sowie körper, geist und seele (organismus, energie)."
+    },
+    gegenstand: {
+      t: "individuum mit gegenstand, tier, gerät",
+      d: "das gegenüber im handeln kann auch ein gegenstand, ein tier oder ein gerät sein. handeln bezieht sich nicht nur auf andere menschen."
+    },
+    handeln: {
+      t: "praktisches handeln",
+      d: "alltag oder wirklichkeit sind immer, beziehungsweise werden hervorgebracht durch praktisches handeln, sozial oder technisch."
+    },
+    sozial: {
+      t: "soziale praxis",
+      d: "alltagspraxis ist immer soziale praxis: interaktion, kommunikation, beziehung."
+    },
+    kontext: {
+      t: "kontextuell verortete praxis",
+      d: "alltagspraxis ist immer kontextuell verortete praxis. sie findet in situationen, organisationen und gesellschaftlichen verhältnissen statt und nie im leeren raum."
+    }
+  };
+
+  var STEPS = [
+    { t:"das individuum", lead:"wir beginnen beim individuum und bei dem, was es mitbringt.", els:["individuum"] },
+    { t:"akteur:innen", lead:"es handelt nie allein: andere individuen sind aufeinander bezogen.", els:["akteure"] },
+    { t:"gegenstand, tier, gerät", lead:"das handeln richtet sich auch auf gegenstände, tiere und geräte.", els:["gegenstand"] },
+    { t:"praktisches handeln", lead:"daraus entsteht alltag: er wird durch praktisches handeln hervorgebracht.", els:["handeln"] },
+    { t:"soziale praxis", lead:"alltagspraxis ist immer auch soziale praxis.", els:["sozial"] },
+    { t:"mikro-ebene", lead:"dieses handeln findet in einer situation statt: in raum und zeit.", els:["mikro"] },
+    { t:"meso-ebene", lead:"die situation ist in organisationen und institutionen eingebettet.", els:["meso"] },
+    { t:"makro-ebene", lead:"und diese wiederum in gesellschaftliche kontexte.", els:["makro"] },
+    { t:"kontextuell verortet", lead:"deshalb ist alltagspraxis immer kontextuell verortete praxis.", els:["kontext"] }
+  ];
+
+  var svg = document.getElementById("diagram");
+  var groups = svg.querySelectorAll("[data-step]");
+  var nodes = svg.querySelectorAll(".node");
+  var elEyebrow = document.getElementById("p-eyebrow");
+  var elTitle = document.getElementById("p-title");
+  var elLead = document.getElementById("p-lead");
+  var elDefs = document.getElementById("p-defs");
+  var elBack = document.getElementById("p-back");
+  var dots = document.getElementById("dots");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var reset = document.getElementById("reset");
+
+  var cur = 1;
+  var selected = null;
+
+  for (var i = 1; i <= STEPS.length; i++) {
+    (function(n){
+      var b = document.createElement("button");
+      b.className = "dot";
+      b.type = "button";
+      b.textContent = n;
+      b.setAttribute("aria-label", "schritt " + n);
+      b.addEventListener("click", function(){ go(n); });
+      dots.appendChild(b);
+    })(i);
+  }
+
+  function renderPanel(){
+    var s = STEPS[cur-1];
+    if (selected) {
+      var d = DEFS[selected];
+      elEyebrow.textContent = "element";
+      elTitle.textContent = d.t;
+      elLead.textContent = d.d;
+      elDefs.innerHTML = "";
+      elDefs.style.display = "none";
+      elBack.innerHTML = '<div class="back"><button type="button" id="p-backbtn">&larr; zurück zum schritt</button></div>';
+      document.getElementById("p-backbtn").addEventListener("click", function(){ select(null); });
+      return;
+    }
+    elBack.innerHTML = "";
+    elEyebrow.textContent = "schritt " + cur + " von " + STEPS.length;
+    elTitle.textContent = s.t;
+    elLead.textContent = s.lead;
+    elDefs.style.display = "";
+    var html = "";
+    for (var i = 0; i < s.els.length; i++) {
+      var d = DEFS[s.els[i]];
+      html += '<div class="def"><h3>' + d.t + '</h3><p>' + d.d + '</p></div>';
+    }
+    elDefs.innerHTML = html;
+  }
+
+  function render(){
+    for (var i = 0; i < groups.length; i++) {
+      var st = parseInt(groups[i].getAttribute("data-step"), 10);
+      if (st <= cur) { groups[i].classList.add("on"); }
+      else { groups[i].classList.remove("on"); }
+    }
+    for (var j = 0; j < nodes.length; j++) {
+      var id = nodes[j].getAttribute("data-id");
+      if (id === selected) { nodes[j].classList.add("sel"); }
+      else { nodes[j].classList.remove("sel"); }
+    }
+    var ds = dots.querySelectorAll(".dot");
+    for (var k = 0; k < ds.length; k++) {
+      ds[k].setAttribute("aria-current", (k + 1 === cur) ? "true" : "false");
+    }
+    prev.disabled = (cur === 1);
+    next.disabled = (cur === STEPS.length);
+    renderPanel();
+  }
+
+  function go(n){
+    cur = Math.min(STEPS.length, Math.max(1, n));
+    selected = null;
+    render();
+  }
+
+  function stepOf(id){
+    var g = svg.querySelector('[data-id="' + id + '"]');
+    return g ? parseInt(g.getAttribute("data-step"), 10) : 1;
+  }
+
+  function select(id){
+    if (id && cur < stepOf(id)) { cur = stepOf(id); }
+    selected = id;
+    render();
+  }
+
+  for (var n = 0; n < nodes.length; n++) {
+    (function(node){
+      var id = node.getAttribute("data-id");
+      node.addEventListener("click", function(){
+        select(selected === id ? null : id);
+      });
+      node.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          select(selected === id ? null : id);
+        }
+      });
+    })(nodes[n]);
+  }
+
+  svg.addEventListener("click", function(e){
+    if (e.target === svg) { select(null); }
+  });
+
+  prev.addEventListener("click", function(){ go(cur - 1); });
+  next.addEventListener("click", function(){ go(cur + 1); });
+  reset.addEventListener("click", function(){ go(1); });
+
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea") return;
+    if (e.key === "ArrowRight") { go(cur + 1); }
+    else if (e.key === "ArrowLeft") { go(cur - 1); }
+    else if (e.key === "Escape") { select(null); }
+  });
+
+  render();
+})();
+</script>
+
+</body></html>

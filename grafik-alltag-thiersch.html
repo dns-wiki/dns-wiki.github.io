@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>alltag nach thiersch</title>
+<style>
+/* layout: eine bildschirmseite – kopf / grafik: warum die frage nicht trivial ist → leitfrage → drehbühne (vorderbühne, hinterbühne, wand = schnittstelle) / lesehilfe rechts / fusszeile */
+:root{
+  --sans:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+  --ground:#ffffff;
+  --ground-2:#f2f6f7;
+  --ink:#0d1214;
+  --muted:#5f7076;
+  --line:#c2d2d6;
+  --line-strong:#33474d;
+  --brand:#068ca9;
+  --brand-ink:#046d85;
+  --pink:#fb04c7;
+  --pink-ink:#c4009b;
+  --shade:#0d1214;
+  --disc-side:#b3c3c8;
+  --shade-near:.06;
+  --shade-far:.26;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#080d0f;
+    --ground-2:#111a1d;
+    --ink:#eef5f7;
+    --muted:#93a7ad;
+    --line:#2b3a3f;
+    --line-strong:#9db0b6;
+    --brand:#2cb4d3;
+    --brand-ink:#4fc9e4;
+    --pink:#ff45d8;
+    --pink-ink:#ff6ee0;
+    --shade:#000000;
+    --shade-near:.2;
+    --shade-far:.55;
+    --disc-side:#26353b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --shade:#000000;
+  --disc-side:#26353b;
+  --shade-near:.2;
+  --shade-far:.55;
+  --ground:#080d0f;
+  --ground-2:#111a1d;
+  --ink:#eef5f7;
+  --muted:#93a7ad;
+  --line:#2b3a3f;
+  --line-strong:#9db0b6;
+  --brand:#2cb4d3;
+  --brand-ink:#4fc9e4;
+  --pink:#ff45d8;
+  --pink-ink:#ff6ee0;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{
+  height:100%;
+  min-height:680px;
+  padding:16px 22px 14px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:12px;
+}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--muted);margin:0}
+h1{font-size:clamp(20px,2.2vw,29px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
+h1 .mark{color:var(--brand-ink)}
+.hint-top{margin:0 0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:0}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.stage{
+  flex:1;min-height:0;
+  border:1px solid var(--line);
+  background:var(--ground);padding:10px;overflow:hidden;
+}
+svg{display:block;width:100%;height:100%}
+.stage{position:relative}
+.rq-panel{
+  position:absolute;inset:0;z-index:2;overflow:auto;
+  background:var(--ground);padding:26px 34px;
+  border-top:3px solid var(--brand);
+}
+.rq-panel[hidden]{display:none}
+.rq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.rq-head h2{font-size:clamp(20px,2vw,26px);line-height:1.1;margin:4px 0 0;letter-spacing:-.01em}
+.rq-list{margin:0;padding:0;list-style:none;counter-reset:rq;display:flex;flex-direction:column;gap:16px;max-width:68ch}
+.rq-list li{counter-increment:rq;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:16px;line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+.rq-list li::before{content:counter(rq);font-family:var(--mono);font-weight:700;font-size:15px;color:var(--pink-ink)}
+.rq-list li b{font-weight:700;color:var(--ink)}
+#rq[aria-expanded="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+
+/* ---- diagramm ---- */
+#diagram text{font-family:var(--sans);fill:var(--ink);font-size:16px}
+#diagram .q{font-size:17px;font-weight:700}
+#diagram .lbl{font-family:var(--mono);font-size:13px;letter-spacing:.07em;fill:var(--brand-ink)}
+#diagram .eb{font-weight:700}
+#diagram .lbl-r{font-family:var(--mono);font-size:12px;letter-spacing:.05em;fill:var(--muted)}
+#diagram .fh{font-family:var(--mono);font-size:12px;letter-spacing:.07em;fill:var(--brand-ink)}
+#diagram .ft{font-size:14px}
+#diagram .ftb{font-size:14px;font-weight:700}
+#diagram .ct{font-size:15px}
+#diagram .sent{font-size:14.5px}
+#diagram .nm{font-size:21px;font-weight:700;letter-spacing:-.01em}
+#diagram .zb{font-family:var(--mono);font-size:12px;letter-spacing:.06em;fill:var(--muted)}
+#diagram .mt{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;fill:var(--brand-ink)}
+#diagram .kzt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;fill:var(--brand-ink)}
+#diagram .det-t{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;fill:var(--pink-ink)}
+#diagram .wall-h{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;fill:var(--pink-ink)}
+#diagram .wall-t{font-family:var(--mono);font-size:12px;letter-spacing:.03em;fill:var(--pink-ink)}
+
+#diagram .fbox{fill:var(--ground-2);stroke:var(--line-strong);stroke-width:1.5}
+#diagram .qframe{fill:transparent;stroke:var(--ink);stroke-width:2.4}
+#diagram .disc-side{fill:var(--disc-side);stroke:var(--line-strong);stroke-width:2}
+#diagram .disc-top{fill:var(--ground);stroke:var(--line-strong);stroke-width:2}
+#diagram .tick{stroke:var(--line-strong);stroke-width:1.4}
+#diagram .chip{fill:var(--ground);stroke:var(--line-strong);stroke-width:1.5}
+#diagram .milieu{fill:none;stroke:var(--brand);stroke-width:2.2;stroke-dasharray:1 6;stroke-linecap:round}
+#diagram .wall{fill:var(--pink);fill-opacity:.08;stroke:var(--pink);stroke-width:2.6;stroke-dasharray:1 9;stroke-linecap:round;stroke-linejoin:round}
+#diagram .up{fill:none;stroke:var(--brand);stroke-width:2.4;stroke-linecap:round}
+#diagram .brk{fill:none;stroke:var(--pink);stroke-width:2.6;stroke-linecap:round}
+#gA text:not(.ct),#gB text:not(.ct),#det text{paint-order:stroke;stroke:var(--ground);stroke-width:5px;stroke-linejoin:round}
+
+/* ---- steuerung ---- */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;
+  background:var(--ground);color:var(--ink);border:1px solid var(--line-strong);
+  padding:8px 13px;border-radius:0;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+button:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--pink);border-color:var(--pink)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.state{margin-left:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+.state b{color:var(--pink-ink);font-weight:700}
+
+/* ---- panel ---- */
+aside.card-wrap{min-height:0;min-width:0;perspective:1800px}
+.card{position:relative;height:100%;transform-style:preserve-3d;will-change:transform}
+.face{
+  position:absolute;inset:0;
+  border:1px solid var(--line);border-top:3px solid var(--brand);
+  background:var(--ground-2);padding:13px 16px;overflow:auto;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+}
+.face.back{transform:rotateY(180deg);border-top-color:var(--pink)}
+.face.back .eyebrow{color:var(--pink-ink)}
+.amb.shift .amb-h,.amb.shift .amb-r{grid-template-columns:92px 1fr}
+aside h2{font-size:20px;line-height:1.12;margin:4px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.lead-p{margin:0 0 8px;font-size:14px;color:var(--ink)}
+.abc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.abc span{border:1px solid var(--line-strong);background:var(--ground);padding:2px 7px;font-size:12.8px}
+.amb{display:flex;flex-direction:column;margin:0 0 10px;font-size:12.4px;line-height:1.32}
+.amb-h,.amb-r{display:grid;grid-template-columns:92px 1fr 1fr;gap:7px}
+.amb-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding-bottom:4px}
+.amb-h .plus{color:var(--brand-ink)}
+.amb-h .minus{color:var(--pink-ink)}
+.amb-r{border-top:1px solid var(--line);padding:5px 0}
+.amb-r b{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--brand-ink);font-weight:700}
+.amb-r span{color:var(--muted)}
+.tension{border:1px solid var(--pink);background:var(--ground);padding:8px 10px;margin:0 0 10px}
+.t-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-weight:700;font-size:14px;margin-bottom:5px}
+.t-arr{color:var(--pink-ink);font-weight:400}
+.tension p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.42}
+.roots{border-top:1px solid var(--line);padding-top:9px}
+.roots h3{margin:0 0 3px;font-size:12.5px;font-family:var(--mono);letter-spacing:.07em;color:var(--brand-ink)}
+.roots p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.42}
+.caption{font-size:13px;color:var(--muted);max-width:52ch}
+.caption b{color:var(--ink)}
+
+footer{
+  margin:0;color:var(--muted);font-size:11.5px;font-family:var(--mono);letter-spacing:.04em;
+  border-top:1px solid var(--line);padding-top:9px;
+  display:flex;flex-wrap:wrap;gap:4px 16px;
+}
+footer > span:first-child{flex:1 1 560px}
+footer a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+footer a:hover{color:var(--pink-ink)}
+footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap;align-self:flex-end}
+
+@media (max-width:900px){
+  .page{height:auto;min-height:0}
+  .layout{grid-template-columns:1fr}
+  .stage{overflow-x:auto}
+  #diagram{min-width:760px;height:auto}
+  .card{height:auto;transform:none !important}
+  .face{position:static;-webkit-backface-visibility:visible;backface-visibility:visible;overflow:visible}
+  .face.back{transform:none;display:none}
+  .card.flipped .face.front{display:none}
+  .card.flipped .face.back{display:block}
+  .hint-top{margin-left:0;width:100%}
+  .state{margin-left:0;width:100%}
+}
+</style>
+<base target="_blank"><style>@media(max-width:900px){
+html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
+.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
+main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
+@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
+new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head>
+<body>
+<div class="page">
+<header>
+  <h1>lebenswelt und alltag nach <span class="mark">thiersch</span></h1>
+</header>
+
+<div class="layout">
+  <figure>
+    <div class="stage">
+      <div class="rq-panel" id="rq-panel" role="dialog" aria-modal="false" aria-labelledby="rq-title" hidden>
+        <div class="rq-head">
+          <div>
+            <p class="eyebrow">in anlehnung an thiersch 2026, s. 39</p>
+            <h2 id="rq-title">reflexionsfragen</h2>
+          </div>
+          <button type="button" id="rq-close">schliessen ×</button>
+        </div>
+        <ol class="rq-list">
+          <li><div><b>deine lebenswelt.</b> beschreibe deine eigene lebenswelt mit den begriffen der grafik: in welchen alltagswelten bewegst du dich? welche routine gibt dir in deinem alltag halt, und wo hindert sie dich, etwas anders zu machen?</div></li>
+          <li><div><b>ein fall, zweimal gesehen.</b> wähle eine (mögliche) adressat:in sozialer arbeit, etwa in einer institution für kinder und jugendliche, in der schulsozialpädagogik oder in der offenen jugendarbeit. beschreibe ihre lebenssituation zuerst auf der vorderbühne: in welchen alltagswelten bewegt sie sich, und welche bewältigungskultur ihres milieus (böhnisch) prägt, wie sie mit ihrem leben zurechtkommt? drehe dann die bühne: welche strukturen der hinterbühne bestimmen diesen alltag mit, und wo zeigen sie sich an der schnittstelle?</div></li>
+          <li><div><b>handeln in der doppelperspektive.</b> skizziere für eine konkrete situation, etwa einen konflikt zwischen kindern und ihren familien, erste schritte sozialer arbeit: wo setzt du im alltag an, was von der hinterbühne behältst du dabei im blick, und wo wird es schwierig, nah dran und zugleich auf distanz zu sein?</div></li>
+        </ol>
+      </div>
+      <svg id="diagram" viewBox="0 0 1000 794" preserveAspectRatio="xMidYMid meet" role="img" aria-label="lebenswelt und alltag nach hans thiersch: warum die frage nach dem alltag nicht trivial ist, die zentrale frage, und eine drehbühne mit vorderbühne (alltäglichkeit und alltagswelten), hinterbühne (gesellschaftliche strukturen) und einer wand als schnittstelle">
+        <defs>
+          <marker id="ah-brand" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M1,1 L9,5 L1,9" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </marker>
+          <linearGradient id="shadeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="505" x2="0" y2="265">
+            <stop offset="0" style="stop-color:var(--shade);stop-opacity:var(--shade-near)"></stop>
+            <stop offset="1" style="stop-color:var(--shade);stop-opacity:var(--shade-far)"></stop>
+          </linearGradient>
+          <marker id="ah-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M1,1 L9,5 L1,9" fill="none" stroke="var(--pink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </marker>
+        </defs>
+
+        <!-- warum die frage nicht trivial ist -->
+        <g>
+          <text class="lbl eb" x="0" y="13">lebenswelt der adressat:innen: warum die frage nicht trivial ist</text>
+
+          <rect class="fbox" x="1" y="24" width="189" height="104"></rect>
+          <text class="fh" x="13" y="44">scheinbar trivial</text>
+          <text class="ft" x="13" y="64">alle menschen haben</text>
+          <text class="ft" x="13" y="81">einen alltag und stehen</text>
+          <text class="ft" x="13" y="98">vor alltäglichen</text>
+          <text class="ft" x="13" y="115">herausforderungen</text>
+
+          <line class="up" x1="195" y1="76" x2="218" y2="76" marker-end="url(#ah-brand)"></line>
+
+          <rect class="fbox" x="223" y="24" width="280" height="104"></rect>
+          <text class="fh" x="235" y="44">aber angesichts von</text>
+          <text class="ft" x="235" y="64">ungleichheiten, machtverhältnissen,</text>
+          <text class="ft" x="235" y="81">unterdrückungsstrukturen und</text>
+          <text class="ft" x="235" y="98">zunehmender differenzierung und</text>
+          <text class="ft" x="235" y="115">organisation der lebensverhältnisse</text>
+
+          <line class="up" x1="508" y1="76" x2="531" y2="76" marker-end="url(#ah-brand)"></line>
+
+          <rect class="fbox" x="536" y="24" width="180" height="104"></rect>
+          <text class="fh" x="548" y="44">wird</text>
+          <text class="ftb" x="548" y="64">lebensbewältigung</text>
+          <text class="ftb" x="548" y="81">im alltag</text>
+          <text class="ftb" x="548" y="98">(zunehmend)</text>
+          <text class="ftb" x="548" y="115">zum problem</text>
+
+          <line class="up" x1="721" y1="76" x2="744" y2="76" marker-end="url(#ah-brand)"></line>
+
+          <rect class="fbox" x="749" y="24" width="250" height="104"></rect>
+          <text class="fh" x="761" y="44">alltag wird zum thema</text>
+          <text class="ft" x="761" y="64">in ratgebern und foren,</text>
+          <text class="ft" x="761" y="81">in biografien und romanen,</text>
+          <text class="ft" x="761" y="98">vor allem aber in einer breiten</text>
+          <text class="ft" x="761" y="115">wissenschaftlichen diskussion</text>
+        </g>
+
+        <!-- leitfrage -->
+        <g>
+          <rect class="qframe" x="1.2" y="144" width="997.6" height="98"></rect>
+          <text class="lbl eb" x="22" y="166">zentrale frage nach dem alltag</text>
+          <text class="q" x="22" y="190">wie finden sich menschen in ihrer gegebenen lebenswelt vor,</text>
+          <text class="q" x="22" y="211">wie agieren sie in ihren lebensverhältnissen,</text>
+          <text class="q" x="22" y="232">wie versuchen sie mit ihrem leben zurechtzukommen?</text>
+        </g>
+
+        <!-- drehscheibe -->
+        <path class="disc-side" d="M20,505 V545 A480,240 0 0 0 980,545 V505 A480,240 0 0 1 20,505 Z"></path>
+        <g id="ticks"></g>
+        <ellipse class="disc-top" cx="500" cy="505" rx="480" ry="240"></ellipse>
+
+        <!-- ebenen: hinten, wand, vorn (reihenfolge wird beim drehen getauscht) -->
+        <g id="layer">
+          <g id="gB"></g>
+          <path id="shade" d="M20,505 A480,240 0 0 1 980,505 Z" fill="url(#shadeGrad)" pointer-events="none"></path>
+          <g id="wallG">
+            <polygon class="wall" id="wall" points="980,505 20,505 20,459 980,459"></polygon>
+          </g>
+          <g id="gA"></g>
+        </g>
+
+        <!-- bestimmen: von der hinterbühne zur vorderbühne -->
+        <g id="det">
+          <path class="brk" id="det1" d="M228,408 V535" marker-end="url(#ah-pink)"></path>
+          <path class="brk" id="det2" d="M772,408 V535" marker-end="url(#ah-pink)"></path>
+          <text class="det-t" x="218" y="440" text-anchor="end">bestimmen</text>
+          <text class="det-t" x="782" y="440">bestimmen</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <button id="turn" type="button" class="primary">&#8635; bühne drehen</button>
+      <span class="caption"><b>doppelperspektive:</b> soziale arbeit arbeitet auf der vorderbühne und hält die hinterbühne im blick.</span>
+      <button id="rq" type="button" aria-expanded="false" aria-controls="rq-panel">reflexionsfragen</button>
+      <span class="state" id="state" aria-live="polite">vorne: <b>vorderbühne</b></span>
+    </div>
+  </figure>
+
+  <aside class="card-wrap">
+    <div class="card" id="card">
+      <section class="face front" id="face-front" aria-label="vorderbühne genauer">
+        <p class="eyebrow">vorderbühne genauer</p>
+        <h2>alphabet der alltäglichkeit</h2>
+        <p class="lead-p">menschen finden sich vor in</p>
+        <div class="abc"><span>leib</span><span>sozialen beziehungen</span><span>raum</span><span>zeit</span></div>
+        <p class="lead-p">und in selbstverständlichen handlungsmustern. alle drei sind ambivalent:</p>
+        <div class="amb" role="table" aria-label="ambivalenzen der alltäglichkeit">
+          <div class="amb-h" role="row"><span role="columnheader"></span><span role="columnheader" class="plus">+ trägt</span><span role="columnheader" class="minus">– verengt</span></div>
+          <div class="amb-r" role="row"><b role="rowheader">routinen</b><span role="cell">sicherheit, verlässlichkeit, spielraum</span><span role="cell">engen ein, verschliessen kritik</span></div>
+          <div class="amb-r" role="row"><b role="rowheader">pragmatik</b><span role="cell">geschickte, rasche erledigung</span><span role="cell">«schlamperei», die probleme verdeckt</span></div>
+          <div class="amb-r" role="row"><b role="rowheader">anerkennung</b><span role="cell">mit dem eigenen leben einverstanden sein</span><span role="cell">verbaut sich selbstgefällig entwicklung</span></div>
+        </div>
+        <div class="tension">
+          <div class="t-row"><span>pseudokonkreter alltag</span><span class="t-arr" aria-hidden="true">↔</span><span>praxis</span></div>
+          <p>nach kosik. menschen handeln aus unmittelbarer erfahrung («rohstoff wirklichkeit», negt) und streben zugleich nach einem gelingenderen leben: hoffnungen, träume, konkrete utopie. daraus entstehen konflikte.</p>
+        </div>
+        <div class="roots">
+          <h3>lebenswelt: theoretische wurzeln</h3>
+          <p>phänomenologische lebensweltanalyse (husserl; schütz, berger, luckmann) und kritische alltagstheorie (kosik, negt).</p>
+        </div>
+      </section>
+      <section class="face back" id="face-back" aria-label="hinterbühne genauer" aria-hidden="true">
+        <p class="eyebrow">hinterbühne genauer</p>
+        <h2>das alphabet unter heutigen bedingungen</h2>
+        <p class="lead-p">auf der hinterbühne wirken heute</p>
+        <div class="abc"><span>macht und kapital</span><span>auflösung überlieferter lebensformen</span><span>multikulturalität</span><span>zwänge der institutionen</span></div>
+        <p class="lead-p">sie verschieben die buchstaben der vorderbühne:</p>
+        <div class="amb shift" role="table" aria-label="was sich am alphabet heute verschiebt">
+          <div class="amb-h" role="row"><span role="columnheader"></span><span role="columnheader" class="minus">heute verschiebt sich</span></div>
+          <div class="amb-r" role="row"><b role="rowheader">leib</b><span role="cell">wird zur aufgabe gesundheitlicher sorge</span></div>
+          <div class="amb-r" role="row"><b role="rowheader">raum, zeit</b><span role="cell">die ordnung durch routinen wird brüchiger</span></div>
+          <div class="amb-r" role="row"><b role="rowheader">handlungs­muster</b><span role="cell">müssen bei vielen optionen aufwendig begründet werden</span></div>
+          <div class="amb-r" role="row"><b role="rowheader">pragmatik</b><span role="cell">wird wie verlässlichkeit fraglich, muss neu bestimmt werden</span></div>
+          <div class="amb-r" role="row"><b role="rowheader">biografie</b><span role="cell">wird zur arbeit an der eigenen biografie (biografizität)</span></div>
+        </div>
+        <div class="tension">
+          <div class="t-row"><span>freiheit</span><span class="t-arr" aria-hidden="true">↔</span><span>überforderung</span></div>
+          <p>die gesellschaft fordert ein selbstbestimmtes leben heraus, überfordert und ermöglicht es. lebensgestaltung wird zum «abenteuer der freiheit».</p>
+        </div>
+        <div class="roots">
+          <h3>zeitdiagnose: bezüge</h3>
+          <p>beck 1986: auflösung überlieferter lebensformen · habermas 1981: kolonialisierung durch systemzwänge</p>
+        </div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <span style="text-transform:none">Grafik nach: Thiersch, H. (2026). Lebensweltorientierte Soziale Arbeit: Eine dialogische Einführung und Gegenstandsbestimmung. In R. Braches-Chyrek, C. Füssenhäuser, N. Meyer &amp; M. Staats (Hrsg.), <i>Theoretische Diskurse Sozialer Arbeit – im Dialog</i> (S. 16–41). Beltz Juventa. <a href="https://doi.org/10.3262/978-3-7799-9015-4">https://doi.org/10.3262/978-3-7799-9015-4</a> · Darin zitiert: Thiersch (2020, S. 27, 48–69), Böhnisch (2023b, S. 32), Kosík (1967), Negt (1997), Schütz und Luckmann (1979), Beck (1986), Habermas (1981) · Kurztexte sind lehrbezogene Zusammenfassungen, keine wörtlichen Zitate</span>
+  <span class="credit">Christian Stalder 2027 @hsl</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var NS = "http://www.w3.org/2000/svg";
+  var CX = 500, CY = 505, RX = 480, RY = 240, T = 40, WH = 46;
+  var CHIP_W = 170, CHIP_H = 44, GAP = 12, ODER = 40;
+
+  /* d: abstand von der mitte nach vorn (anteil von RY); b: abstand nach hinten in px */
+  var ROWS_A = [
+    { t: "lbl eb", s: "ebene 2 · alltagswelten (z. b.)", d: .10, b: 70 },
+    { k: "chips", chips: [["familie"], ["schule"], ["arbeit"], ["öffentliche", "kommunikation"]],
+      frame: "(soziale) milieus = bewältigungskulturen (böhnisch)", d: .275, b: 120 },
+    { k: "kz",   s: "konkretisiert sich in", d: .54, b: 158 },
+    { t: "lbl eb", s: "ebene 1 · alltäglichkeit (grundschicht)", d: .675, b: 178 },
+    { t: "sent", s: "sorgen sich umeinander · helfen einander", d: .76, b: 192 },
+    { t: "sent", s: "streben nach überleben · haben hoffnungen und ängste etc.", d: .835, b: 205 },
+    { t: "nm",   s: "vorderbühne", d: .935, b: 222 }
+  ];
+  var ROWS_B = [
+    { t: "lbl eb", s: "ebene 3 · gesellschaftliche strukturen (z. b.)", d: .10, b: 70 },
+    { k: "chips", chips: [["armut und reichtum"], ["geschlechterordnung"], ["sozialstaatliche", "demokratie"], ["autoritäre", "herrschaftssysteme"]],
+      oder: 2, d: .275, b: 120 },
+    { t: "sent", s: "bestimmen alltäglichkeit und alltagswelten", d: .675, b: 178 },
+    { t: "nm",   s: "hinterbühne", d: .935, b: 222 }
+  ];
+
+  var layer = document.getElementById("layer");
+  var gA = document.getElementById("gA");
+  var gB = document.getElementById("gB");
+  var wallG = document.getElementById("wallG");
+  var shade = document.getElementById("shade");
+
+  var wall = document.getElementById("wall");
+  var det = document.getElementById("det");
+  var det1 = document.getElementById("det1");
+  var det2 = document.getElementById("det2");
+  var ticksG = document.getElementById("ticks");
+  var stateEl = document.getElementById("state");
+  var card = document.getElementById("card");
+  var faceFront = document.getElementById("face-front");
+  var faceBack = document.getElementById("face-back");
+  var turnBtn = document.getElementById("turn");
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var theta = 0;
+  var anim = null;
+  var currentFront = null;
+
+  function el(name, attrs, parent){
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) { if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]); }
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, cls, s, anchor){
+    var t = el("text", { x: x, y: y, "class": cls, "text-anchor": anchor || "middle" }, parent);
+    t.textContent = s;
+    return t;
+  }
+
+  function buildChips(r, row){
+    var n = row.chips.length;
+    var total = n * CHIP_W;
+    for (var i = 0; i < n - 1; i++) { total += (row.oder === i) ? ODER : GAP; }
+    if (row.frame) {
+      el("rect", { x: -total / 2 - 14, y: -31, width: total + 28, height: 80, "class": "milieu" }, r);
+      txt(r, 0, 40, "mt", row.frame);
+    }
+    var x = -total / 2;
+    for (var j = 0; j < n; j++) {
+      el("rect", { x: x, y: -CHIP_H / 2, width: CHIP_W, height: CHIP_H, "class": "chip" }, r);
+      var lines = row.chips[j];
+      if (lines.length === 1) { txt(r, x + CHIP_W / 2, 5.5, "ct", lines[0]); }
+      else { txt(r, x + CHIP_W / 2, -3.5, "ct", lines[0]); txt(r, x + CHIP_W / 2, 14.5, "ct", lines[1]); }
+      x += CHIP_W;
+      if (j < n - 1) {
+        if (row.oder === j) { txt(r, x + ODER / 2, 4.5, "zb", "oder"); x += ODER; }
+        else { x += GAP; }
+      }
+    }
+  }
+
+  function buildGroup(g, rows){
+    g._rows = [];
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var r = el("g", {}, g);
+      r._d = row.d; r._b = row.b; r._kz = null;
+      if (row.k === "chips") { buildChips(r, row); }
+      else if (row.k === "kz") {
+        var a = el("g", {}, r);
+        el("line", { x1: 0, y1: 16, x2: 0, y2: -14, "class": "up", "marker-end": "url(#ah-brand)" }, a);
+        r._kz = a;
+        txt(r, 12, 5, "kzt", row.s, "start");
+      }
+      else { txt(r, 0, 0, row.t, row.s); }
+      g._rows.push(r);
+    }
+  }
+
+  function place(g, ang){
+    var f = Math.cos(ang), sn = Math.sin(ang);
+    var s = 0.82 + 0.18 * (1 + f) / 2;
+    var op = f > 0 ? f * f : 0.85 * f * f;
+    g.setAttribute("opacity", op.toFixed(3));
+    for (var i = 0; i < g._rows.length; i++) {
+      var r = g._rows[i];
+      var x = CX + r._d * RX * sn * 0.6;
+      var y = CY + (f >= 0 ? f * r._d * RY : f * r._b);
+      r.setAttribute("transform", "translate(" + x.toFixed(2) + "," + y.toFixed(2) + ") scale(" + s.toFixed(4) + ")");
+      if (r._kz) { r._kz.setAttribute("transform", f < 0 ? "scale(1,-1)" : "scale(1,1)"); }
+    }
+  }
+
+  function placeWall(ang){
+    var pa = Math.PI / 2 - ang;
+    var p1 = pa - Math.PI / 2, p2 = pa + Math.PI / 2;
+    var x1 = CX + RX * Math.cos(p1), y1 = CY + RY * Math.sin(p1);
+    var x2 = CX + RX * Math.cos(p2), y2 = CY + RY * Math.sin(p2);
+    wall.setAttribute("points",
+      x1.toFixed(2) + "," + y1.toFixed(2) + " " +
+      x2.toFixed(2) + "," + y2.toFixed(2) + " " +
+      x2.toFixed(2) + "," + (y2 - WH).toFixed(2) + " " +
+      x1.toFixed(2) + "," + (y1 - WH).toFixed(2));
+  }
+
+  function placeDet(ang){
+    var f = Math.cos(ang);
+    det.setAttribute("opacity", (f * f * f * f).toFixed(3));
+    if (f >= 0) { det1.setAttribute("d", "M228,408 V535"); det2.setAttribute("d", "M772,408 V535"); }
+    else { det1.setAttribute("d", "M228,545 V429"); det2.setAttribute("d", "M772,545 V429"); }
+  }
+
+  var TICKS = [];
+  for (var t = 0; t < 48; t++) { TICKS.push(el("line", { "class": "tick" }, ticksG)); }
+  function placeTicks(ang){
+    for (var k = 0; k < TICKS.length; k++) {
+      var phi = k * 2 * Math.PI / TICKS.length - ang;
+      var sp = Math.sin(phi);
+      var tk = TICKS[k];
+      if (sp > 0.04) {
+        var x = CX + RX * Math.cos(phi);
+        var y = CY + RY * sp;
+        tk.setAttribute("x1", x.toFixed(2)); tk.setAttribute("x2", x.toFixed(2));
+        tk.setAttribute("y1", (y + 6).toFixed(2)); tk.setAttribute("y2", (y + T - 4).toFixed(2));
+        tk.setAttribute("opacity", "1");
+      } else {
+        tk.setAttribute("opacity", "0");
+      }
+    }
+  }
+
+  function order(ang){
+    var front = Math.cos(ang) >= 0 ? gA : gB;
+    if (front === currentFront) return;
+    var back = front === gA ? gB : gA;
+    layer.appendChild(back);
+    layer.appendChild(shade);
+    layer.appendChild(wallG);
+    layer.appendChild(front);
+    currentFront = front;
+  }
+
+  function draw(){
+    place(gA, theta);
+    place(gB, theta + Math.PI);
+    placeWall(theta);
+    placeDet(theta);
+    placeTicks(theta);
+    order(theta);
+    card.style.transform = "rotateY(" + (theta * 180 / Math.PI).toFixed(2) + "deg)";
+
+  }
+
+  function updateState(){
+    var side = Math.cos(theta) >= 0 ? "A" : "B";
+    stateEl.innerHTML = "vorne: <b>" + (side === "A" ? "vorderbühne" : "hinterbühne") + "</b>";
+    if (side === "A") { card.classList.remove("flipped"); } else { card.classList.add("flipped"); }
+    faceFront.setAttribute("aria-hidden", side === "A" ? "false" : "true");
+    faceBack.setAttribute("aria-hidden", side === "A" ? "true" : "false");
+  }
+
+  function ease(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+
+  function turn(){
+    var from = theta;
+    var to = (Math.floor(theta / Math.PI + 1e-6) + 1) * Math.PI;
+    if (anim) { cancelAnimationFrame(anim); anim = null; }
+    if (reduce) { theta = to; draw(); updateState(); return; }
+    var dur = 1500, t0 = null;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      theta = from + (to - from) * ease(p);
+      draw();
+      if (p < 1) { anim = requestAnimationFrame(step); }
+      else { anim = null; updateState(); }
+    }
+    anim = requestAnimationFrame(step);
+  }
+
+  turnBtn.addEventListener("click", turn);
+
+  var rqBtn = document.getElementById("rq");
+  var rqPanel = document.getElementById("rq-panel");
+  var rqClose = document.getElementById("rq-close");
+  function setRq(open){
+    if (open) { rqPanel.removeAttribute("hidden"); } else { rqPanel.setAttribute("hidden", ""); }
+    rqBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) { rqClose.focus(); } else { rqBtn.focus(); }
+  }
+  rqBtn.addEventListener("click", function(){ setRq(rqPanel.hasAttribute("hidden")); });
+  rqClose.addEventListener("click", function(){ setRq(false); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !rqPanel.hasAttribute("hidden")) { setRq(false); }
+  });
+
+  buildGroup(gA, ROWS_A);
+  buildGroup(gB, ROWS_B);
+  draw();
+  updateState();
+})();
+</script>
+</body>
+</html>

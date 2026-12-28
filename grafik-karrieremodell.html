@@ -1,0 +1,506 @@
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><style>@media(max-width:900px){
+html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
+.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
+main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
+@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
+new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head><body>
+<title>karrieremodell schetsche</title>
+<style>
+:root{
+  --sans:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+  --ground:#ffffff;
+  --ground-2:#f2f6f7;
+  --ink:#0d1214;
+  --muted:#5f7076;
+  --line:#c2d2d6;
+  --line-strong:#33474d;
+  --brand:#068ca9;
+  --brand-ink:#046d85;
+  --pink:#fb04c7;
+  --pink-ink:#c4009b;
+  --r:10px;
+  --r-sm:7px;
+  --step:.4s;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#080d0f;
+    --ground-2:#111a1d;
+    --ink:#eef5f7;
+    --muted:#93a7ad;
+    --line:#2b3a3f;
+    --line-strong:#9db0b6;
+    --brand:#2cb4d3;
+    --brand-ink:#4fc9e4;
+    --pink:#ff45d8;
+    --pink-ink:#ff6ee0;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080d0f;
+  --ground-2:#111a1d;
+  --ink:#eef5f7;
+  --muted:#93a7ad;
+  --line:#2b3a3f;
+  --line-strong:#9db0b6;
+  --brand:#2cb4d3;
+  --brand-ink:#4fc9e4;
+  --pink:#ff45d8;
+  --pink-ink:#ff6ee0;
+}
+@media (prefers-reduced-motion: reduce){
+  :root{--step:0s}
+  *{transition:none !important}
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* eine seite: kopf / bühne / fusszeile */
+.page{
+  height:100vh;
+  min-height:560px;
+  padding:16px 22px 14px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:12px;
+}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--muted);margin:0;
+}
+h1{
+  font-size:clamp(20px,2.2vw,29px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0;
+}
+h1 .mark{color:var(--brand-ink)}
+.hint-top{margin:0 0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:0}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.stage{
+  flex:1;min-height:0;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--ground);padding:6px;overflow:hidden;
+}
+svg{display:block;width:100%;height:100%}
+
+/* ---- diagramm ---- */
+#diagram text{font-family:var(--sans);fill:var(--ink)}
+#diagram .cap{font-size:17px}
+#diagram .cap-sm{font-size:12.5px;fill:var(--muted)}
+#diagram .cap-bold{font-size:17px;font-weight:700}
+#diagram .cap-it{font-family:var(--mono);font-size:13px;fill:var(--muted);letter-spacing:.06em}
+#diagram .rail-label{font-family:var(--mono);font-size:13px;fill:var(--pink-ink);letter-spacing:.14em}
+#diagram .box{fill:var(--ground);stroke:var(--line-strong);stroke-width:1.4}
+#diagram .ring{fill:none;stroke:var(--line-strong);stroke-width:1.4}
+#diagram .ring-soft{fill:none;stroke:var(--line);stroke-width:1.4}
+#diagram .ring-heavy{fill:none;stroke:var(--brand);stroke-width:3.6}
+#diagram .dash{stroke-dasharray:7 6}
+#diagram .flow{fill:none;stroke:var(--line-strong);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+#diagram .rail{stroke:var(--pink);stroke-width:3;stroke-linecap:round}
+#diagram .hit{fill:transparent;stroke:none}
+
+#diagram [data-step]{opacity:0;pointer-events:none;transition:opacity var(--step) ease}
+#diagram [data-step].on{opacity:1;pointer-events:auto}
+#diagram .node{cursor:pointer}
+#diagram .node:hover .box,#diagram .node:hover .ring,#diagram .node:hover .ring-soft,#diagram .node:hover .ring-heavy{stroke:var(--brand)}
+#diagram .node:hover text{fill:var(--brand-ink)}
+#diagram .node.sel .box,#diagram .node.sel .ring,#diagram .node.sel .ring-soft,#diagram .node.sel .ring-heavy{stroke:var(--pink);stroke-width:2.8}
+#diagram .node.sel text{fill:var(--pink-ink)}
+#diagram .node:focus{outline:none}
+#diagram .node:focus-visible .hit{stroke:var(--brand);stroke-width:2;stroke-dasharray:3 3;rx:8}
+
+/* ---- steuerung ---- */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;
+  background:var(--ground);color:var(--ink);border:1px solid var(--line-strong);
+  padding:8px 13px;border-radius:var(--r-sm);cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+button:hover:not(:disabled){background:var(--brand);color:#fff;border-color:var(--brand)}
+button:disabled{opacity:.3;cursor:default}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover:not(:disabled){background:var(--pink);border-color:var(--pink)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dot{
+  width:25px;height:22px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;
+  padding:0;cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:20px;
+}
+.dot:hover{border-color:var(--brand);color:var(--brand-ink);background:transparent}
+.dot[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---- panel ---- */
+aside{
+  border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:var(--r);
+  background:var(--ground-2);padding:16px 17px;min-height:0;overflow:auto;
+  display:flex;flex-direction:column;
+}
+aside h2{font-size:20px;line-height:1.12;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0 0 13px;font-size:14.5px;color:var(--ink)}
+.defs{display:flex;flex-direction:column;gap:13px;border-top:1px solid var(--line);padding-top:13px}
+.def h3{margin:0 0 4px;font-size:13px;font-family:var(--mono);letter-spacing:.09em;color:var(--brand-ink)}
+.def p{margin:0;font-size:13.8px;color:var(--muted);line-height:1.5}
+.back{margin-top:14px}
+footer{
+  margin:0;color:var(--muted);font-size:11.5px;font-family:var(--mono);letter-spacing:.04em;
+  border-top:1px solid var(--line);padding-top:9px;
+  display:flex;flex-wrap:wrap;gap:4px 16px;
+}
+footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
+
+/* schmale fenster: normaler fluss statt einer bildschirmseite */
+@media (max-width:900px){
+  .page{height:auto;min-height:0}
+  .layout{grid-template-columns:1fr}
+  .stage{overflow-x:auto}
+  #diagram{min-width:660px;height:auto}
+  aside{overflow:visible}
+  .hint-top{margin-left:0;width:100%}
+}
+</style>
+
+<div class="page">
+<header>
+  <h1>karrieremodell <span class="mark">schetsche</span></h1>
+  <p class="eyebrow">wie ein sachverhalt zum problem wird</p>
+  <p class="hint-top">klick auf ein element &middot; pfeiltasten &larr; &rarr;</p>
+</header>
+
+<div class="layout">
+  <figure>
+    <div class="stage">
+      <svg id="diagram" viewBox="0 0 1100 880" preserveAspectRatio="xMidYMid meet" role="img" aria-label="diagramm der problemkarriere nach michael schetsche">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--line-strong)"></path>
+          </marker>
+          <marker id="ah-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--pink)"></path>
+          </marker>
+        </defs>
+
+        <!-- problemkarriere: achse -->
+        <g class="node" data-step="1" data-id="karriere" tabindex="0" role="button" aria-label="problemkarriere">
+          <rect class="hit" x="2" y="18" width="150" height="60" rx="8"></rect>
+          <rect class="hit" x="8" y="56" width="36" height="756" rx="8"></rect>
+          <text class="rail-label" x="8" y="42">problemkarriere</text>
+          <line class="rail" x1="26" y1="56" x2="26" y2="806" marker-end="url(#ah-pink)"></line>
+        </g>
+
+        <!-- 1 sachverhalte -->
+        <g class="node" data-step="1" data-id="sachverhalte" tabindex="0" role="button" aria-label="sachverhalte">
+          <circle class="hit" cx="1000" cy="92" r="54"></circle>
+          <circle class="ring" cx="1000" cy="92" r="54"></circle>
+          <text class="cap-sm" x="1000" y="97" text-anchor="middle">sachverhalte</text>
+        </g>
+
+        <!-- 2 kollektive akteure -->
+        <g class="node" data-step="2" data-id="akteure" tabindex="0" role="button" aria-label="kollektive akteure">
+          <rect class="box" x="300" y="52" width="180" height="64" rx="12"></rect>
+          <text class="cap" x="390" y="90" text-anchor="middle">kollektive akteure</text>
+        </g>
+
+        <!-- 3 problemmuster -->
+        <g data-step="3">
+          <path class="flow" d="M440,116 V162" marker-end="url(#ah)"></path>
+        </g>
+        <g class="node" data-step="3" data-id="problemmuster" tabindex="0" role="button" aria-label="problemmuster">
+          <rect class="box" x="380" y="170" width="160" height="64" rx="12"></rect>
+          <text class="cap" x="460" y="208" text-anchor="middle">problemmuster</text>
+        </g>
+
+        <!-- 4 diskursstrategien -->
+        <g data-step="4">
+          <path class="flow" d="M340,116 V272" marker-end="url(#ah)"></path>
+        </g>
+        <g class="node" data-step="4" data-id="diskursstrategien" tabindex="0" role="button" aria-label="diskursstrategien">
+          <rect class="box" x="300" y="280" width="180" height="64" rx="12"></rect>
+          <text class="cap" x="390" y="318" text-anchor="middle">diskursstrategien</text>
+        </g>
+
+        <!-- 5 problemdeutung -->
+        <g data-step="5">
+          <path class="flow" d="M500,234 V250 H542" marker-end="url(#ah)"></path>
+          <path class="flow" d="M480,312 H534" marker-end="url(#ah)"></path>
+          <path class="flow" d="M951,116 L692,242" marker-end="url(#ah)"></path>
+        </g>
+        <g class="node" data-step="5" data-id="problemdeutung" tabindex="0" role="button" aria-label="problemdeutung">
+          <circle class="hit" cx="650" cy="300" r="110"></circle>
+          <circle class="ring" cx="650" cy="300" r="110"></circle>
+          <circle class="ring-soft" cx="650" cy="262" r="40"></circle>
+          <text class="cap-sm" x="650" y="266" text-anchor="middle">sachverhalte</text>
+          <text class="cap" x="650" y="382" text-anchor="middle">problemdeutung</text>
+        </g>
+
+        <!-- 6 andere deutungen -->
+        <g class="node" data-step="6" data-id="andere" tabindex="0" role="button" aria-label="andere deutungen">
+          <ellipse class="hit" cx="838" cy="232" rx="72" ry="62"></ellipse>
+          <ellipse class="ring-soft dash" cx="772" cy="268" rx="140" ry="86"></ellipse>
+          <text class="cap-sm" x="838" y="206" text-anchor="middle">andere deutungen</text>
+        </g>
+
+        <!-- 7 massenmedien -->
+        <g data-step="7">
+          <path class="flow" d="M650,410 V462" marker-end="url(#ah)"></path>
+          <path class="flow" d="M340,344 V502 H552" marker-end="url(#ah)"></path>
+        </g>
+        <g class="node" data-step="7" data-id="medien" tabindex="0" role="button" aria-label="massenmedien">
+          <rect class="box" x="560" y="470" width="180" height="64" rx="12"></rect>
+          <text class="cap" x="650" y="508" text-anchor="middle">massenmedien</text>
+        </g>
+
+        <!-- 8 bevölkerung / staatliche instanzen -->
+        <g data-step="8">
+          <path class="flow" d="M650,534 V612"></path>
+          <path class="flow" d="M646,612 H486" marker-end="url(#ah)"></path>
+          <path class="flow" d="M654,612 H814" marker-end="url(#ah)"></path>
+        </g>
+        <g class="node" data-step="8" data-id="bevoelkerung" tabindex="0" role="button" aria-label="bevölkerung">
+          <rect class="box" x="300" y="580" width="180" height="64" rx="12"></rect>
+          <text class="cap" x="390" y="618" text-anchor="middle">bevölkerung</text>
+        </g>
+        <g class="node" data-step="8" data-id="staat" tabindex="0" role="button" aria-label="staatliche instanzen">
+          <rect class="box" x="820" y="580" width="180" height="64" rx="12"></rect>
+          <text class="cap" x="910" y="618" text-anchor="middle">staatliche instanzen</text>
+        </g>
+
+        <!-- 9 problemwahrnehmung -->
+        <g data-step="9">
+          <path class="flow" d="M390,644 V740 H544" marker-end="url(#ah)"></path>
+          <path class="flow" d="M910,644 V740 H756" marker-end="url(#ah)"></path>
+        </g>
+        <g class="node" data-step="9" data-id="wahrnehmung" tabindex="0" role="button" aria-label="problemwahrnehmung im wahrnehmungskokon">
+          <circle class="hit" cx="650" cy="740" r="98"></circle>
+          <circle class="ring-heavy" cx="650" cy="740" r="98"></circle>
+          <circle class="ring-soft dash" cx="650" cy="700" r="41"></circle>
+          <text class="cap-sm" x="650" y="704" text-anchor="middle">sachverhalte</text>
+          <text class="cap-bold" x="650" y="776" text-anchor="middle">problem-</text>
+          <text class="cap-bold" x="650" y="798" text-anchor="middle">wahrnehmung</text>
+          <text class="cap-it" x="770" y="836">wahrnehmungskokon</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <button id="prev" type="button">&larr; zurück</button>
+      <button id="next" type="button" class="primary">weiter &rarr;</button>
+      <button id="reset" type="button">von vorn</button>
+      <div class="dots" id="dots" role="group" aria-label="schritte"></div>
+    </div>
+  </figure>
+
+  <aside aria-live="polite">
+    <p class="eyebrow" id="p-eyebrow">schritt 1 von 9</p>
+    <h2 id="p-title">sachverhalte</h2>
+    <p class="lead" id="p-lead"></p>
+    <div class="defs" id="p-defs"></div>
+    <div id="p-back"></div>
+  </aside>
+</div>
+
+<footer>
+  <span style="text-transform:none">Grafik nach: Schetsche, M. (2008). <i>Empirische Analyse sozialer Probleme: Das wissenssoziologische Programm</i>. VS Verlag für Sozialwissenschaften · Kurztexte sind lehrbezogene Zusammenfassungen, keine wörtlichen Zitate</span>
+  <span class="credit">Christian Stalder 2027 @hsl</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var DEFS = {
+    karriere: {
+      t: "problemkarriere",
+      d: "der zeitliche verlauf von der deutung durch wenige akteure bis zur allgemein geteilten problemwahrnehmung. karriere heisst: nicht der sachverhalt verändert sich, sondern sein status im öffentlichen wissen."
+    },
+    sachverhalte: {
+      t: "sachverhalte",
+      d: "beschreibbare gegebenheiten oder ereignisse. sie sind für sich genommen noch kein soziales problem. derselbe sachverhalt kann jahrzehntelang unbeachtet bleiben – oder plötzlich als skandal gelten."
+    },
+    akteure: {
+      t: "kollektive akteure",
+      d: "gruppen, verbände, professionen, bewegungen, die einen sachverhalt öffentlich zum thema machen. sie sind träger der deutung und haben ein interesse daran, dass genau ihre deutung sich durchsetzt."
+    },
+    problemmuster: {
+      t: "problemmuster",
+      d: "das soziale deutungsmuster, mit dem ein sachverhalt überhaupt erst als problem lesbar wird. es legt fest, was die ursache ist, wer verantwortlich, wer betroffen und welche lösung folgerichtig erscheint."
+    },
+    diskursstrategien: {
+      t: "diskursstrategien",
+      d: "die kommunikativen mittel, mit denen akteure ihre deutung durchsetzen: dramatisierung, exemplarische einzelfälle, zahlen und expertise, moralische aufladung, anschluss an bestehende ängste. sie zielen auf aufmerksamkeit, nicht auf abbildung."
+    },
+    problemdeutung: {
+      t: "problemdeutung",
+      d: "sachverhalt und problemmuster verbinden sich: ein ausschnitt der wirklichkeit wird als schädigend, veränderbar und zuständigkeitspflichtig definiert. die deutung umschliesst den sachverhalt – sichtbar bleibt nur noch, was ins muster passt."
+    },
+    andere: {
+      t: "andere deutungen",
+      d: "konkurrierende lesarten desselben sachverhalts. sie bleiben sachlich möglich, verlieren aber an anschlussfähigkeit, je erfolgreicher eine deutung wird. problemkarrieren sind immer auch deutungskonkurrenzen."
+    },
+    medien: {
+      t: "massenmedien",
+      d: "verstärker und selektionsfilter zugleich. medien greifen jene deutungen auf, die ihren nachrichtenwerten entsprechen – neuheit, konflikt, betroffenheit, personalisierung – und tragen sie über den kreis der akteure hinaus."
+    },
+    bevoelkerung: {
+      t: "bevölkerung",
+      d: "das breite publikum übernimmt die deutung als selbstverständliches wissen. das problem gilt als bekannt, unabhängig davon, ob eigene erfahrung damit besteht."
+    },
+    staat: {
+      t: "staatliche instanzen",
+      d: "politik, verwaltung und justiz reagieren mit programmen, gesetzen, zuständigkeiten und geld. damit wird die deutung institutionell verfestigt und wirkt auf die öffentliche wahrnehmung zurück."
+    },
+    wahrnehmung: {
+      t: "problemwahrnehmung im wahrnehmungskokon",
+      d: "am ende steht ein geschlossener kokon: der ursprüngliche sachverhalt ist nur noch durch die deutung hindurch sichtbar. das problem erscheint als objektive tatsache – nicht als ergebnis eines deutungsprozesses."
+    }
+  };
+
+  var STEPS = [
+    { t:"sachverhalte", lead:"am anfang steht kein problem, sondern ein sachverhalt – ausserhalb des geschehens, noch ungedeutet.", els:["sachverhalte","karriere"] },
+    { t:"kollektive akteure", lead:"akteure greifen den sachverhalt auf und beanspruchen deutungshoheit.", els:["akteure"] },
+    { t:"problemmuster", lead:"sie bringen ein fertiges deutungsschema mit, in das der sachverhalt eingepasst wird.", els:["problemmuster"] },
+    { t:"diskursstrategien", lead:"und sie setzen dieses muster kommunikativ in szene.", els:["diskursstrategien"] },
+    { t:"problemdeutung", lead:"sachverhalt und muster verschmelzen: der sachverhalt wird von der deutung umschlossen.", els:["problemdeutung"] },
+    { t:"andere deutungen", lead:"andere lesarten bleiben möglich, geraten aber an den rand des diskurses.", els:["andere"] },
+    { t:"massenmedien", lead:"die medien selektieren nach eigenen kriterien – und verstärken die deutung, die sie aufgreifen.", els:["medien"] },
+    { t:"bevölkerung und staatliche instanzen", lead:"die deutung wird breit übernommen und zugleich institutionell bearbeitet. beides verstärkt sich gegenseitig.", els:["bevoelkerung","staat"] },
+    { t:"problemwahrnehmung", lead:"am ende erscheint die deutung als tatsache: der wahrnehmungskokon ist geschlossen.", els:["wahrnehmung"] }
+  ];
+
+  var svg = document.getElementById("diagram");
+  var groups = svg.querySelectorAll("[data-step]");
+  var nodes = svg.querySelectorAll(".node");
+  var elEyebrow = document.getElementById("p-eyebrow");
+  var elTitle = document.getElementById("p-title");
+  var elLead = document.getElementById("p-lead");
+  var elDefs = document.getElementById("p-defs");
+  var elBack = document.getElementById("p-back");
+  var dots = document.getElementById("dots");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var reset = document.getElementById("reset");
+
+  var cur = 1;
+  var selected = null;
+
+  for (var i = 1; i <= STEPS.length; i++) {
+    (function(n){
+      var b = document.createElement("button");
+      b.className = "dot";
+      b.type = "button";
+      b.textContent = n;
+      b.setAttribute("aria-label", "schritt " + n);
+      b.addEventListener("click", function(){ go(n); });
+      dots.appendChild(b);
+    })(i);
+  }
+
+  function renderPanel(){
+    var s = STEPS[cur-1];
+    if (selected) {
+      var d = DEFS[selected];
+      elEyebrow.textContent = "element";
+      elTitle.textContent = d.t;
+      elLead.textContent = d.d;
+      elDefs.innerHTML = "";
+      elDefs.style.display = "none";
+      elBack.innerHTML = '<div class="back"><button type="button" id="p-backbtn">&larr; zurück zum schritt</button></div>';
+      document.getElementById("p-backbtn").addEventListener("click", function(){ select(null); });
+      return;
+    }
+    elBack.innerHTML = "";
+    elEyebrow.textContent = "schritt " + cur + " von " + STEPS.length;
+    elTitle.textContent = s.t;
+    elLead.textContent = s.lead;
+    elDefs.style.display = "";
+    var html = "";
+    for (var i = 0; i < s.els.length; i++) {
+      var d = DEFS[s.els[i]];
+      html += '<div class="def"><h3>' + d.t + '</h3><p>' + d.d + '</p></div>';
+    }
+    elDefs.innerHTML = html;
+  }
+
+  function render(){
+    for (var i = 0; i < groups.length; i++) {
+      var st = parseInt(groups[i].getAttribute("data-step"), 10);
+      if (st <= cur) { groups[i].classList.add("on"); }
+      else { groups[i].classList.remove("on"); }
+    }
+    for (var j = 0; j < nodes.length; j++) {
+      var id = nodes[j].getAttribute("data-id");
+      if (id === selected) { nodes[j].classList.add("sel"); }
+      else { nodes[j].classList.remove("sel"); }
+    }
+    var ds = dots.querySelectorAll(".dot");
+    for (var k = 0; k < ds.length; k++) {
+      ds[k].setAttribute("aria-current", (k + 1 === cur) ? "true" : "false");
+    }
+    prev.disabled = (cur === 1);
+    next.disabled = (cur === STEPS.length);
+    renderPanel();
+  }
+
+  function go(n){
+    cur = Math.min(STEPS.length, Math.max(1, n));
+    selected = null;
+    render();
+  }
+
+  function stepOf(id){
+    var g = svg.querySelector('[data-id="' + id + '"]');
+    return g ? parseInt(g.getAttribute("data-step"), 10) : 1;
+  }
+
+  function select(id){
+    if (id && cur < stepOf(id)) { cur = stepOf(id); }
+    selected = id;
+    render();
+  }
+
+  for (var n = 0; n < nodes.length; n++) {
+    (function(node){
+      var id = node.getAttribute("data-id");
+      node.addEventListener("click", function(){
+        select(selected === id ? null : id);
+      });
+      node.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          select(selected === id ? null : id);
+        }
+      });
+    })(nodes[n]);
+  }
+
+  svg.addEventListener("click", function(e){
+    if (e.target === svg) { select(null); }
+  });
+
+  prev.addEventListener("click", function(){ go(cur - 1); });
+  next.addEventListener("click", function(){ go(cur + 1); });
+  reset.addEventListener("click", function(){ go(1); });
+
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea") return;
+    if (e.key === "ArrowRight") { go(cur + 1); }
+    else if (e.key === "ArrowLeft") { go(cur - 1); }
+    else if (e.key === "Escape") { select(null); }
+  });
+
+  render();
+})();
+</script>
+
+</body></html>
