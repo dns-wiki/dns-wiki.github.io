@@ -1,0 +1,614 @@
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><style>@media(max-width:900px){
+html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
+.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
+main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
+@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
+new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head><body>
+<title>erklärungsansätze der devianz</title>
+<style>
+/* layout: eine bildschirmseite – kopf / bühne mit schritten / seitenpanel / fusszeile; drei spalten (ursachen → prozesse → bedeutungen), pinke klammer darunter */
+:root{
+  --sans:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+  --ground:#ffffff;
+  --ground-2:#f2f6f7;
+  --ink:#0d1214;
+  --muted:#5f7076;
+  --line:#c2d2d6;
+  --line-strong:#33474d;
+  --brand:#068ca9;
+  --brand-ink:#046d85;
+  --pink:#fb04c7;
+  --pink-ink:#c4009b;
+  --r:10px;
+  --r-sm:7px;
+  --step:.4s;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#080d0f;
+    --ground-2:#111a1d;
+    --ink:#eef5f7;
+    --muted:#93a7ad;
+    --line:#2b3a3f;
+    --line-strong:#9db0b6;
+    --brand:#2cb4d3;
+    --brand-ink:#4fc9e4;
+    --pink:#ff45d8;
+    --pink-ink:#ff6ee0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080d0f;
+  --ground-2:#111a1d;
+  --ink:#eef5f7;
+  --muted:#93a7ad;
+  --line:#2b3a3f;
+  --line-strong:#9db0b6;
+  --brand:#2cb4d3;
+  --brand-ink:#4fc9e4;
+  --pink:#ff45d8;
+  --pink-ink:#ff6ee0;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion: reduce){
+  :root{--step:0s}
+  *{transition:none !important}
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{
+  height:100%;
+  min-height:560px;
+  padding:16px 22px 14px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:12px;
+}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--muted);margin:0 0 6px}
+header .eyebrow{margin:0}
+h1{font-size:clamp(20px,2.2vw,29px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 .mark{color:var(--brand-ink)}
+.hint-top{margin:0 0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:0}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.stage{
+  flex:1;min-height:0;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--ground);padding:6px;overflow:hidden;
+}
+.stage svg{display:block;width:100%;height:100%}
+
+/* ---- diagramm ---- */
+svg text{font-family:var(--sans);fill:var(--ink);user-select:none}
+.tg{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;fill:var(--muted)}
+.tg.r{text-anchor:end}
+.tt{font-size:19px;font-weight:700}
+.tt.big{font-size:21px}
+.tt.s{font-size:13.5px}
+.tb{font-size:13px}
+.tq{font-size:13px;fill:var(--muted)}
+.ts{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.rule{stroke:var(--line);stroke-width:1}
+.frame rect{fill:transparent;stroke:var(--line-strong);stroke-width:1.4}
+.box rect{fill:var(--ground);stroke:var(--line-strong);stroke-width:1.4}
+.flow line{stroke:var(--line-strong);stroke-width:1.4;stroke-linecap:round}
+.mk{fill:var(--line-strong)}
+.mkp{fill:var(--pink)}
+.bracket .hit{fill:transparent;stroke:none}
+.bracket path{fill:none;stroke:var(--pink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bracket text{font-family:var(--mono);font-size:13px;text-anchor:middle;fill:var(--pink-ink)}
+
+[data-step]{opacity:0;pointer-events:none;transition:opacity var(--step) ease}
+[data-step].on{opacity:1;pointer-events:auto}
+.static,.static.on{pointer-events:none}
+.node{cursor:pointer}
+.node:hover rect{stroke:var(--brand)}
+.node:hover text{fill:var(--brand-ink)}
+.node.sel rect{stroke:var(--pink);stroke-width:2.8}
+.node.sel path{stroke-width:3.4}
+.node.sel text{fill:var(--pink-ink)}
+.node:focus{outline:none}
+.node:focus-visible rect{stroke:var(--ink);stroke-dasharray:6 6}
+.node:focus-visible .hit{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4}
+
+/* ---- steuerung ---- */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls button,button.back{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;
+  background:var(--ground);color:var(--ink);border:1px solid var(--line-strong);
+  padding:8px 13px;border-radius:var(--r-sm);cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.controls button:hover:not(:disabled),button.back:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.controls button:disabled{opacity:.3;cursor:default}
+.controls button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.controls button.primary:hover:not(:disabled){background:var(--pink);border-color:var(--pink)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.dots{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.controls .dots button.dot{
+  width:25px;height:22px;padding:0;background:transparent;color:var(--muted);
+  border:1px solid var(--line);font-size:11px;line-height:20px;letter-spacing:0;
+}
+.controls .dots button.dot:hover{border-color:var(--brand);color:var(--brand-ink);background:transparent}
+.controls .dots button.dot[aria-current="step"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---- panel ---- */
+aside{
+  border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:var(--r);
+  background:var(--ground-2);padding:16px 17px;min-height:0;min-width:0;overflow:auto;
+  display:flex;flex-direction:column;
+}
+aside h2{font-size:20px;line-height:1.12;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0 0 13px;font-size:14.5px;color:var(--ink)}
+.defs{display:flex;flex-direction:column;gap:13px;border-top:1px solid var(--line);padding-top:13px}
+.def .txt{margin:0;font-size:13.8px;color:var(--muted);line-height:1.5}
+.deft{
+  font-family:var(--mono);font-size:13px;letter-spacing:.09em;font-weight:400;
+  margin:0 0 4px;padding:0;border:0;background:none;color:var(--brand-ink);text-align:left;cursor:pointer;
+}
+.deft:hover{text-decoration:underline}
+button.back{margin-top:14px;align-self:flex-start}
+footer{
+  margin:0;color:var(--muted);font-size:11.5px;font-family:var(--mono);letter-spacing:.04em;
+  border-top:1px solid var(--line);padding-top:9px;
+  display:flex;flex-wrap:wrap;gap:4px 16px;
+}
+footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
+
+@media (max-width:900px){
+  .page{height:auto;min-height:0}
+  .layout{grid-template-columns:1fr}
+  .stage{overflow-x:auto}
+  .stage svg{min-width:760px;height:auto}
+  aside{overflow:visible}
+  .hint-top{margin-left:0;width:100%}
+  footer .credit{margin-left:0}
+}
+</style>
+
+<div class="page">
+<header>
+  <h1>soziologische ansätze zur erklärung von <span class="mark">devianz</span></h1>
+  <p class="eyebrow">soziologie · devianz</p>
+  <p class="hint-top">klick auf ein element &middot; pfeiltasten &larr; &rarr;</p>
+</header>
+
+<div class="layout">
+  <figure>
+    <div class="stage">
+      <svg viewBox="0 0 940 540" preserveAspectRatio="xMidYMid meet" role="group" aria-label="drei erklärungsansätze von devianz: ätiologisch, interaktionistisch, funktionalistisch">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+          <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="mkp" d="M0 0L10 5L0 10z"/></marker>
+        </defs>
+
+        <!-- schritt 1: drei fragerichtungen -->
+        <g class="node frame" data-id="aetio" data-step="1" tabindex="0" role="button" aria-label="ätiologisch">
+          <rect rx="12" x="10" y="10" width="300" height="450"/>
+          <text class="tg" x="26" y="38">2.1 · frage nach den ursachen</text>
+          <text class="tt big" x="26" y="68">ätiologisch</text>
+          <text class="tq" x="26" y="90">was verursacht devianz?</text>
+          <line class="rule" x1="26" y1="104" x2="294" y2="104"/>
+        </g>
+        <g class="node frame" data-id="inter" data-step="1" tabindex="0" role="button" aria-label="interaktionistisch">
+          <rect rx="12" x="340" y="10" width="270" height="450"/>
+          <text class="tg" x="356" y="38">2.2 · frage nach den prozessen</text>
+          <text class="tt big" x="356" y="68">interaktionistisch</text>
+          <text class="tq" x="356" y="90">wie wird etwas zu devianz?</text>
+          <line class="rule" x1="356" y1="104" x2="594" y2="104"/>
+        </g>
+        <g class="node frame" data-id="funk" data-step="1" tabindex="0" role="button" aria-label="funktionalistisch">
+          <rect rx="12" x="640" y="10" width="290" height="450"/>
+          <text class="tg" x="656" y="38">2.3 · frage nach den bedeutungen</text>
+          <text class="tt big" x="656" y="68">funktionalistisch</text>
+          <text class="tq" x="656" y="90">wozu braucht jemand dieses verhalten?</text>
+          <line class="rule" x1="656" y1="104" x2="914" y2="104"/>
+        </g>
+        <g class="flow static" data-step="1">
+          <line x1="314" y1="62" x2="337" y2="62" marker-end="url(#ah)"/>
+          <line x1="614" y1="62" x2="637" y2="62" marker-end="url(#ah)"/>
+        </g>
+
+        <!-- schritt 2: ätiologisch -->
+        <g class="node box" data-id="anomie" data-step="2" tabindex="0" role="button" aria-label="anomie">
+          <rect rx="12" x="24" y="118" width="272" height="96"/>
+          <text class="tg" x="38" y="138">makro</text>
+          <text class="tg r" x="282" y="138">durkheim · merton</text>
+          <text class="tt" x="38" y="162">anomie</text>
+          <text class="tb" x="38" y="184">reaktion auf strukturelle</text>
+          <text class="tb" x="38" y="201">gesellschaftliche bedingungen</text>
+        </g>
+        <g class="node box" data-id="subkultur" data-step="2" tabindex="0" role="button" aria-label="subkultur">
+          <rect rx="12" x="24" y="228" width="272" height="96"/>
+          <text class="tg" x="38" y="248">meso</text>
+          <text class="tt" x="38" y="272">subkultur</text>
+          <text class="tb" x="38" y="294">wert- und normkonflikt zwischen</text>
+          <text class="tb" x="38" y="311">gruppe und gesamtgesellschaft</text>
+        </g>
+        <g class="node box" data-id="lernen" data-step="2" tabindex="0" role="button" aria-label="lernen">
+          <rect rx="12" x="24" y="338" width="272" height="96"/>
+          <text class="tg" x="38" y="358">mikro</text>
+          <text class="tg r" x="282" y="358">sutherland · sykes, matza</text>
+          <text class="tt" x="38" y="382">lernen</text>
+          <text class="tb" x="38" y="404">devianz wird gelernt,</text>
+          <text class="tb" x="38" y="421">wie konformes verhalten</text>
+        </g>
+
+        <!-- schritt 3: interaktionistisch -->
+        <g class="node box" data-id="konstr" data-step="3" tabindex="0" role="button" aria-label="grundannahme: abweichung ist gesellschaftlich konstruiert">
+          <rect rx="12" x="354" y="118" width="242" height="70"/>
+          <text class="tg" x="368" y="138">grundannahme</text>
+          <text class="tb" x="368" y="158">abweichung ist</text>
+          <text class="tb" x="368" y="175">gesellschaftlich konstruiert</text>
+        </g>
+        <g class="node box" data-id="labeling" data-step="3" tabindex="0" role="button" aria-label="labeling approach">
+          <rect rx="12" x="354" y="202" width="242" height="128"/>
+          <text class="tg" x="368" y="222">becker</text>
+          <text class="tt" x="368" y="246">labeling</text>
+          <text class="ts" x="368" y="263">etikettierungsansatz</text>
+          <text class="tb" x="368" y="284">devianz ist keine qualität der</text>
+          <text class="tb" x="368" y="300">handlung, sondern folge von</text>
+          <text class="tb" x="368" y="316">regelanwendung</text>
+        </g>
+        <g class="node box" data-id="primsek" data-step="3" tabindex="0" role="button" aria-label="primäre und sekundäre devianz">
+          <rect rx="12" x="354" y="342" width="242" height="92"/>
+          <text class="tg" x="368" y="362">lemert</text>
+          <text class="tt" x="368" y="386">primär → sekundär</text>
+          <text class="tb" x="368" y="406">etikett, selbstbild, rolle:</text>
+          <text class="tb" x="368" y="423">devianz verfestigt sich</text>
+        </g>
+
+        <!-- schritt 4: funktionalistisch -->
+        <g class="node box" data-id="lebensb" data-step="4" tabindex="0" role="button" aria-label="lebensbewältigung">
+          <rect rx="12" x="654" y="118" width="262" height="120"/>
+          <text class="tg" x="668" y="138">böhnisch</text>
+          <text class="tt" x="668" y="162">lebensbewältigung</text>
+          <text class="tb" x="668" y="184">handlungsfähigkeit um jeden preis:</text>
+          <text class="tb" x="668" y="201">suche nach selbstwert, anerkennung,</text>
+          <text class="tb" x="668" y="218">zugehörigkeit, selbstwirksamkeit</text>
+        </g>
+
+        <!-- schritt 5: drei dimensionen -->
+        <g class="static" data-step="5">
+          <text class="tg" x="654" y="262">drei dimensionen</text>
+        </g>
+        <g class="node box" data-id="dim1" data-step="5" tabindex="0" role="button" aria-label="personale und psychodynamische dimension">
+          <rect rx="12" x="654" y="272" width="262" height="52"/>
+          <text class="tt s" x="668" y="294">personal · psychodynamisch</text>
+          <text class="ts" x="668" y="312">sprachlosigkeit, abspaltung</text>
+        </g>
+        <g class="node box" data-id="dim2" data-step="5" tabindex="0" role="button" aria-label="soziodynamische und interaktive dimension">
+          <rect rx="12" x="654" y="334" width="262" height="52"/>
+          <text class="tt s" x="668" y="356">soziodynamisch · interaktiv</text>
+          <text class="ts" x="668" y="374">milieus, peers, szenen</text>
+        </g>
+        <g class="node box" data-id="dim3" data-step="5" tabindex="0" role="button" aria-label="gesellschaftliche und strukturelle dimension">
+          <rect rx="12" x="654" y="396" width="262" height="52"/>
+          <text class="tt s" x="668" y="418">gesellschaftlich · strukturell</text>
+          <text class="ts" x="668" y="436">lebenslagen, ressourcen</text>
+        </g>
+
+        <!-- schritt 6: integration -->
+        <g class="node bracket" data-id="integration" data-step="6" tabindex="0" role="button" aria-label="böhnisch integriert anomie, subkultur, lernen und labeling">
+          <rect class="hit" x="10" y="466" width="700" height="70"/>
+          <path d="M10 472 V494 H700 V468" marker-end="url(#ahp)"/>
+          <text x="355" y="518">böhnisch integriert anomie, subkultur, lernen und labeling</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <button id="prev" type="button">&larr; zurück</button>
+      <button id="next" type="button" class="primary">weiter &rarr;</button>
+      <button id="restart" type="button">von vorn</button>
+      <div class="dots" role="group" aria-label="schritte">
+        <button class="dot" type="button" data-go="0" aria-label="schritt 1">1</button>
+        <button class="dot" type="button" data-go="1" aria-label="schritt 2">2</button>
+        <button class="dot" type="button" data-go="2" aria-label="schritt 3">3</button>
+        <button class="dot" type="button" data-go="3" aria-label="schritt 4">4</button>
+        <button class="dot" type="button" data-go="4" aria-label="schritt 5">5</button>
+        <button class="dot" type="button" data-go="5" aria-label="schritt 6">6</button>
+      </div>
+    </div>
+  </figure>
+
+  <aside id="panel" aria-live="polite"></aside>
+</div>
+
+<footer>
+  <span>grafik nach dns – devianz 2 (© hsl/cst/dw, 15.12.22) · kurztexte sind lehrbezogene zusammenfassungen, keine wörtlichen zitate</span>
+  <span class="credit">Christian Stalder 2027 @hsl</span>
+</footer>
+</div>
+
+<script>
+(function () {
+  var DEFS = {
+    aetio: {
+      t: "ätiologisch", e: "2.1 · frage nach den ursachen",
+      s: "ursachen von devianz, individuell oder gesellschaftlich.",
+      d: [
+        "frage nach den ursachen von abweichung, gesucht im individuum oder in der gesellschaft.",
+        "die drei ansätze setzen auf drei ebenen an: makro (anomie), meso (subkultur), mikro (lernen). das sind die drei strukturebenen des w&s-modells."
+      ]
+    },
+    inter: {
+      t: "interaktionistisch", e: "2.2 · frage nach den prozessen",
+      s: "prozesse, in denen devianz bedeutung und sinn erhält.",
+      d: [
+        "nicht die ursachen stehen im mittelpunkt, sondern die prozesse, in denen devianz hervorgebracht wird.",
+        "grundannahme: abweichung ist gesellschaftlich konstruiert."
+      ]
+    },
+    funk: {
+      t: "funktionalistisch", e: "2.3 · frage nach den bedeutungen",
+      s: "bedeutung und funktion des verhaltens für die person.",
+      d: [
+        "grundannahme: abweichung hat für die devianten personen eine bedeutung, sie macht sinn und erfüllt eine funktion.",
+        "im zentrum steht das modell der lebensbewältigung von lothar böhnisch."
+      ]
+    },
+    anomie: {
+      t: "anomie", e: "ätiologisch · makro",
+      s: "devianz als individuelle reaktion auf strukturelle gesellschaftliche bedingungen.",
+      d: [
+        "durkheim: anomie meint die defizitäre bindung an regeln, normen und werte, ausgelöst durch die unübersichtlichkeit raschen gesellschaftlichen wandels.",
+        "merton: klaffen kulturelle ziele und legitime mittel auseinander, entsteht desorientierung. daraus ergeben sich fünf anpassungstypen: konformität, innovation, ritualismus, rückzug und rebellion."
+      ]
+    },
+    subkultur: {
+      t: "subkultur", e: "ätiologisch · meso",
+      s: "wert- und normkonflikt zwischen gruppe und gesamtgesellschaft.",
+      d: [
+        "subkulturen teilen einige werte der dominanten kultur und unterscheiden sich in anderen. die unvereinbarkeit mit dem grösseren rahmen erklärt abweichendes verhalten.",
+        "in der gruppe gilt das verhalten als konform, mit blick auf die gesellschaft insgesamt als abweichend."
+      ]
+    },
+    lernen: {
+      t: "lernen", e: "ätiologisch · mikro",
+      s: "devianz wird gelernt wie konformität, in interaktion mit anderen.",
+      d: [
+        "sutherland (differentielle kontakte): delinquent wird, wer in seinem umfeld mehr einstellungen kennenlernt, die gesetzesübertretung begünstigen, als solche, die sie ablehnen. entscheidend sind häufigkeit und intensität der kontakte.",
+        "sykes und matza: neutralisierungstechniken, ebenfalls gelernt, setzen gesamtgesellschaftliche normen ausser kraft, etwa die ablehnung von verantwortung oder die verdammung der verdammenden."
+      ]
+    },
+    konstr: {
+      t: "grundannahme", e: "interaktionistisch · theoretischer rahmen",
+      s: "abweichung ist gesellschaftlich konstruiert.",
+      d: [
+        "die ansätze gehören zum interpretativen paradigma: symbolischer interaktionismus, thomas-theorem, gesellschaftliche konstruktion der wirklichkeit.",
+        "menschen verstehen die welt und erzeugen sie zugleich, im austausch mit anderen. sprache spielt dabei eine zentrale rolle."
+      ]
+    },
+    labeling: {
+      t: "labeling approach", e: "interaktionistisch · etikettierungsansatz",
+      s: "devianz ist keine qualität der handlung, sondern folge von regelanwendung.",
+      d: [
+        "becker: abweichendes verhalten ist verhalten, das menschen als solches bezeichnen. der blick geht von den ursachen weg zur sozialen reaktion.",
+        "im fokus stehen die wirkungen der etikettierung auf die betroffenen und die instanzen der sozialen kontrolle: polizei und justiz, aber auch schule, soziale arbeit und therapie. strafe kann devianz verstärken."
+      ]
+    },
+    primsek: {
+      t: "primäre → sekundäre devianz", e: "interaktionistisch · lemert",
+      s: "etikett, selbstbild, rolle: die devianz verfestigt sich.",
+      d: [
+        "primäre devianz: abweichung tritt auf, aus ganz verschiedenen ursachen. das selbstbild bleibt unberührt.",
+        "sekundäre devianz: sie folgt auf die soziale reaktion. das etikett stigmatisiert, wird ins selbstbild übernommen und handlungsleitend. ein aufschaukelungsprozess, in dem biografien deviant werden.",
+        "anschluss: im karrieremodell von schetsche entspricht der sachverhalt der primären devianz."
+      ]
+    },
+    lebensb: {
+      t: "lebensbewältigung", e: "funktionalistisch · böhnisch",
+      s: "devianz als bewältigungshandeln: handlungsfähigkeit um jeden preis.",
+      d: [
+        "lebensbewältigung ist das streben nach psychosozialer handlungsfähigkeit in kritischen lebenskonstellationen. die grundfrage lautet: wozu braucht jemand ein bestimmtes verhalten?",
+        "abweichung ist botschaft und coping-strategie, ein schrei nach zugehörigkeit. im zentrum steht die suche nach selbstwert, anerkennung, zugehörigkeit, selbstwirksamkeit und integration."
+      ]
+    },
+    dim1: {
+      t: "personal · psychodynamisch", e: "lebensbewältigung · dimension 1",
+      s: "sprachlosigkeit, druck, abspaltung.",
+      d: [
+        "störendes oder abweichendes verhalten entsteht aus sprachlosigkeit: die innere hilflosigkeit kann nicht thematisiert werden. der druck drängt zur handlungsfähigkeit.",
+        "was aus dem eigenen selbst kommt und abgewertet wird, wird abgespalten: nach aussen (gewalt, abwertung anderer) oder nach innen (selbstverletzung, selbsterniedrigung)."
+      ]
+    },
+    dim2: {
+      t: "soziodynamisch · interaktiv", e: "lebensbewältigung · dimension 2",
+      s: "milieus und bewältigungskulturen.",
+      d: [
+        "bewältigungshandeln ist milieugebunden. familie, peergruppen, szenen, schule und arbeitswelt eröffnen unterschiedliche wege, das bedrohte selbst zu thematisieren."
+      ]
+    },
+    dim3: {
+      t: "gesellschaftlich · strukturell", e: "lebensbewältigung · dimension 3",
+      s: "lebenslagen und ihre ressourcen.",
+      d: [
+        "lebenslagen sind die gesellschaftlich vermittelten ressourcen: bildung, beruf, einkommen, vermögen, rechte, zugänge.",
+        "in marginalisierten und prekären milieus wächst der abspaltungsdruck."
+      ]
+    },
+    integration: {
+      t: "böhnisch integriert", e: "funktionalistisch · integration",
+      s: "bündelt anomie, subkultur, lernen und labeling.",
+      d: [
+        "böhnisch versucht, die bisherigen erklärungsansätze zu integrieren und mit lebenslauf, geschlechtsspezifischer sozialisation und coping zu verknüpfen.",
+        "seine antwort auf die frage, warum manche deviant handeln und andere konform: devianz ist die möglichkeit, in einer anomischen welt zu leben.",
+        "verstärkt wird sie doppelt: durch subkulturelles eingebundensein und durch etikettierung und stigmatisierung durch instanzen der sozialen kontrolle."
+      ]
+    }
+  };
+
+  var STEPS = [
+    { t: "drei fragerichtungen",
+      lead: "die soziologischen ansätze zu devianz fragen jeweils anders: nach ursachen, nach prozessen, nach bedeutungen.",
+      els: ["aetio", "inter", "funk"] },
+    { t: "ätiologisch",
+      lead: "drei ansätze suchen die ursachen und setzen auf drei ebenen an: makro, meso, mikro.",
+      els: ["anomie", "subkultur", "lernen"] },
+    { t: "interaktionistisch",
+      lead: "der blick wechselt: nicht mehr die ursachen, sondern die prozesse der zuschreibung.",
+      els: ["konstr", "labeling", "primsek"] },
+    { t: "funktionalistisch",
+      lead: "böhnisch fragt nicht warum, sondern wozu.",
+      els: ["lebensb"] },
+    { t: "drei dimensionen",
+      lead: "lebensbewältigung wird in drei dimensionen beschrieben. der skripttext verknüpft sie mit den schwerpunkten des w&s-modells: persönlichkeit, interaktion, struktur.",
+      els: ["dim1", "dim2", "dim3"] },
+    { t: "böhnisch integriert",
+      lead: "lebensbewältigung führt die bisherigen ansätze zusammen.",
+      els: ["integration"] }
+  ];
+
+  var N = STEPS.length;
+  var cur = 0;
+  var selected = null;
+
+  var els = document.querySelectorAll("[data-step]");
+  var nodes = document.querySelectorAll(".node");
+  var dots = document.querySelectorAll(".dot");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var restart = document.getElementById("restart");
+  var panel = document.getElementById("panel");
+
+  var elStep = [];
+  var stepOf = {};
+  var i;
+  for (i = 0; i < els.length; i++) {
+    elStep.push(parseInt(els[i].getAttribute("data-step"), 10) - 1);
+  }
+  for (i = 0; i < nodes.length; i++) {
+    stepOf[nodes[i].getAttribute("data-id")] = parseInt(nodes[i].getAttribute("data-step"), 10) - 1;
+  }
+
+  function mk(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined && text !== null) { e.textContent = text; }
+    return e;
+  }
+
+  function go(n) {
+    cur = Math.max(0, Math.min(N - 1, n));
+    selected = null;
+    render();
+  }
+
+  function select(id) {
+    if (selected === id) {
+      selected = null;
+    } else {
+      if (stepOf[id] > cur) { cur = stepOf[id]; }
+      selected = id;
+    }
+    render();
+  }
+
+  function renderPanel() {
+    var k, d, b, s, j, def, wrap, btn, defs;
+    panel.textContent = "";
+    if (selected) {
+      d = DEFS[selected];
+      panel.appendChild(mk("p", "eyebrow", d.e));
+      panel.appendChild(mk("h2", null, d.t));
+      for (k = 0; k < d.d.length; k++) {
+        panel.appendChild(mk("p", "lead", d.d[k]));
+      }
+      b = mk("button", "btn back", "← zurück zum schritt");
+      b.type = "button";
+      b.addEventListener("click", function () { selected = null; render(); });
+      panel.appendChild(b);
+    } else {
+      s = STEPS[cur];
+      panel.appendChild(mk("p", "eyebrow", "schritt " + (cur + 1) + " von " + N));
+      panel.appendChild(mk("h2", null, s.t));
+      panel.appendChild(mk("p", "lead", s.lead));
+      defs = mk("div", "defs");
+      for (j = 0; j < s.els.length; j++) {
+        def = DEFS[s.els[j]];
+        wrap = mk("div", "def");
+        btn = mk("button", "deft", def.t);
+        btn.type = "button";
+        (function (id) {
+          btn.addEventListener("click", function () { select(id); });
+        })(s.els[j]);
+        wrap.appendChild(btn);
+        wrap.appendChild(mk("p", "txt", def.s));
+        defs.appendChild(wrap);
+      }
+      panel.appendChild(defs);
+    }
+  }
+
+  function render() {
+    var j, on, isNode;
+    for (j = 0; j < els.length; j++) {
+      on = elStep[j] <= cur;
+      els[j].classList.toggle("on", on);
+      els[j].setAttribute("aria-hidden", on ? "false" : "true");
+      if (els[j].classList.contains("node")) {
+        els[j].setAttribute("tabindex", on ? "0" : "-1");
+      }
+    }
+    for (j = 0; j < nodes.length; j++) {
+      isNode = nodes[j].getAttribute("data-id") === selected;
+      nodes[j].classList.toggle("sel", isNode);
+      nodes[j].setAttribute("aria-pressed", isNode ? "true" : "false");
+    }
+    for (j = 0; j < dots.length; j++) {
+      if (j === cur) { dots[j].setAttribute("aria-current", "step"); }
+      else { dots[j].removeAttribute("aria-current"); }
+    }
+    prev.disabled = cur === 0;
+    next.disabled = cur === N - 1;
+    renderPanel();
+  }
+
+  nodes.forEach(function (n) {
+    var id = n.getAttribute("data-id");
+    n.addEventListener("click", function () { select(id); });
+    n.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(id); }
+    });
+  });
+  for (i = 0; i < dots.length; i++) {
+    (function (d) {
+      d.addEventListener("click", function () { go(parseInt(d.getAttribute("data-go"), 10)); });
+    })(dots[i]);
+  }
+  prev.addEventListener("click", function () { go(cur - 1); });
+  next.addEventListener("click", function () { go(cur + 1); });
+  restart.addEventListener("click", function () { go(0); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { go(cur + 1); }
+    else if (e.key === "ArrowLeft") { go(cur - 1); }
+    else if (e.key === "Escape" && selected) { selected = null; render(); }
+  });
+
+  try {
+    var h = parseInt(String(location.hash).replace("#", ""), 10);
+    if (h >= 1 && h <= N) { cur = h - 1; }
+  } catch (err) {}
+
+  render();
+})();
+</script>
+
+</body></html>

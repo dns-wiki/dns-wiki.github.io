@@ -1,0 +1,414 @@
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><style>@media(max-width:900px){
+html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
+.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
+main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
+@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
+new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head><body>
+<title>devianz und konformität</title>
+<style>
+/* layout: eine bildschirmseite – kopf / bühne mit schritten / seitenpanel / fusszeile */
+:root{
+  --sans:"Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+  --ground:#ffffff;
+  --ground-2:#f2f6f7;
+  --ink:#0d1214;
+  --muted:#5f7076;
+  --line:#c2d2d6;
+  --line-strong:#33474d;
+  --brand:#068ca9;
+  --brand-ink:#046d85;
+  --pink:#fb04c7;
+  --pink-ink:#c4009b;
+  --band:#ffc4f3;
+  --r:10px;
+  --r-sm:7px;
+  --step:.4s;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#080d0f;
+    --ground-2:#111a1d;
+    --ink:#eef5f7;
+    --muted:#93a7ad;
+    --line:#2b3a3f;
+    --line-strong:#9db0b6;
+    --brand:#2cb4d3;
+    --brand-ink:#4fc9e4;
+    --pink:#ff45d8;
+    --pink-ink:#ff6ee0;
+    --band:#4a0a3d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080d0f;
+  --ground-2:#111a1d;
+  --ink:#eef5f7;
+  --muted:#93a7ad;
+  --line:#2b3a3f;
+  --line-strong:#9db0b6;
+  --brand:#2cb4d3;
+  --brand-ink:#4fc9e4;
+  --pink:#ff45d8;
+  --pink-ink:#ff6ee0;
+  --band:#4a0a3d;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion: reduce){
+  :root{--step:0s}
+  *{transition:none !important}
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{
+  height:100%;
+  min-height:560px;
+  padding:16px 22px 14px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:12px;
+}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--muted);margin:0}
+h1{font-size:clamp(20px,2.2vw,29px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
+h1 .mark{color:var(--brand-ink)}
+.hint-top{margin:0 0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:0}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.stage{
+  flex:1;min-height:0;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--ground);padding:6px;overflow:hidden;
+}
+svg{display:block;width:100%;height:100%}
+
+/* ---- diagramm ---- */
+#diagram text{font-family:var(--sans);fill:var(--ink)}
+#diagram .cap{font-size:22px;font-weight:700}
+#diagram .cap-sm{font-size:17px;font-weight:700}
+#diagram .band{fill:var(--band);stroke:none}
+#diagram .band-line{stroke:var(--pink);stroke-width:3.4;stroke-dasharray:1 7;stroke-linecap:round;fill:none}
+#diagram .ell{fill:transparent;stroke:var(--brand);stroke-width:3.4;stroke-dasharray:1 7;stroke-linecap:round}
+#diagram .pill-dev{fill:var(--ground);stroke:var(--brand);stroke-width:2}
+#diagram .pill-kon{fill:var(--ground);stroke:var(--pink);stroke-width:2}
+
+#diagram [data-step]{opacity:0;pointer-events:none;transition:opacity var(--step) ease}
+#diagram [data-step].on{opacity:1;pointer-events:auto}
+#diagram .node{cursor:pointer}
+#diagram .node:hover .ell,#diagram .node:hover .pill-dev{stroke:var(--brand-ink)}
+#diagram .node:hover text{fill:var(--brand-ink)}
+#diagram .node:hover .pill-kon{stroke:var(--pink-ink)}
+#diagram .node.sel .ell,#diagram .node.sel .pill-dev,#diagram .node.sel .pill-kon{stroke:var(--pink);stroke-width:4}
+#diagram .node.sel text{fill:var(--pink-ink)}
+#diagram .node:focus{outline:none}
+#diagram .node:focus-visible .ell,#diagram .node:focus-visible .pill-dev,#diagram .node:focus-visible .pill-kon{stroke:var(--ink);stroke-dasharray:3 3}
+
+/* ---- steuerung ---- */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;
+  background:var(--ground);color:var(--ink);border:1px solid var(--line-strong);
+  padding:8px 13px;border-radius:var(--r-sm);cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+button:hover:not(:disabled){background:var(--brand);color:#fff;border-color:var(--brand)}
+button:disabled{opacity:.3;cursor:default}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover:not(:disabled){background:var(--pink);border-color:var(--pink)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dot{
+  width:25px;height:22px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;
+  padding:0;cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:20px;
+}
+.dot:hover{border-color:var(--brand);color:var(--brand-ink);background:transparent}
+.dot[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---- panel ---- */
+aside{
+  border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:var(--r);
+  background:var(--ground-2);padding:16px 17px;min-height:0;min-width:0;overflow:auto;
+  display:flex;flex-direction:column;
+}
+aside h2{font-size:20px;line-height:1.12;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0 0 13px;font-size:14.5px;color:var(--ink)}
+.defs{display:flex;flex-direction:column;gap:13px;border-top:1px solid var(--line);padding-top:13px}
+.def h3{margin:0 0 4px;font-size:13px;font-family:var(--mono);letter-spacing:.09em;color:var(--brand-ink)}
+.def p{margin:0;font-size:13.8px;color:var(--muted);line-height:1.5}
+.back{margin-top:14px}
+footer{
+  margin:0;color:var(--muted);font-size:11.5px;font-family:var(--mono);letter-spacing:.04em;
+  border-top:1px solid var(--line);padding-top:9px;
+  display:flex;flex-wrap:wrap;gap:4px 16px;
+}
+footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
+
+@media (max-width:900px){
+  .page{height:auto;min-height:0}
+  .layout{grid-template-columns:1fr}
+  .stage{overflow-x:auto}
+  #diagram{min-width:660px;height:auto}
+  aside{overflow:visible}
+  .hint-top{margin-left:0;width:100%}
+}
+</style>
+
+<div class="page">
+<header>
+  <h1>devianz und <span class="mark">konformität</span></h1>
+  <p class="eyebrow">wo abweichung beginnt und wo sie endet</p>
+  <p class="hint-top">klick auf ein element &middot; pfeiltasten &larr; &rarr;</p>
+</header>
+
+<div class="layout">
+  <figure>
+    <div class="stage">
+      <svg id="diagram" viewBox="0 0 1100 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="diagramm zu devianz und konformität: provozierende devianz mit kriminalität und problematischer devianz, konventionelle devianz über der normgrenze">
+
+        <!-- 1 normgrenze, devianz, konformität -->
+        <g class="node" data-step="2" data-id="grenze" tabindex="0" role="button" aria-label="normgrenze">
+          <rect class="band" x="597" y="34" width="136" height="556"></rect>
+          <line class="band-line" x1="665" y1="34" x2="665" y2="590"></line>
+        </g>
+        <g class="node" data-step="1" data-id="devianz" tabindex="0" role="button" aria-label="devianz">
+          <rect class="pill-dev" x="127" y="541" width="296" height="49" rx="12"></rect>
+          <text class="cap" x="275" y="574" text-anchor="middle">devianz</text>
+        </g>
+        <g class="node" data-step="1" data-id="konformitaet" tabindex="0" role="button" aria-label="konformität">
+          <rect class="pill-kon" x="768" y="544" width="269" height="49" rx="12"></rect>
+          <text class="cap" x="902" y="577" text-anchor="middle">konformität</text>
+        </g>
+
+        <!-- 2 provozierende devianz -->
+        <g class="node" data-step="4" data-id="provozierend" tabindex="0" role="button" aria-label="provozierende devianz">
+          <ellipse class="ell" cx="318" cy="296" rx="303" ry="189"></ellipse>
+          <text class="cap" x="312" y="180" text-anchor="middle">provozierende devianz</text>
+        </g>
+
+        <!-- 3 kriminalität -->
+        <g class="node" data-step="6" data-id="kriminalitaet" tabindex="0" role="button" aria-label="kriminalität">
+          <ellipse class="ell" cx="225" cy="288" rx="120" ry="72"></ellipse>
+          <text class="cap" x="213" y="296" text-anchor="middle">kriminalität</text>
+        </g>
+
+        <!-- 4 problematische devianz -->
+        <g class="node" data-step="5" data-id="problematisch" tabindex="0" role="button" aria-label="problematische devianz">
+          <ellipse class="ell" cx="346" cy="375" rx="123" ry="68"></ellipse>
+          <text class="cap" x="362" y="370" text-anchor="middle">problematische</text>
+          <text class="cap" x="362" y="398" text-anchor="middle">devianz</text>
+        </g>
+
+        <!-- 5 konventionelle devianz -->
+        <g class="node" data-step="3" data-id="konventionell" tabindex="0" role="button" aria-label="konventionelle devianz">
+          <ellipse class="ell" cx="665" cy="299" rx="159" ry="98"></ellipse>
+          <text class="cap-sm" x="665" y="306" text-anchor="middle">konventionelle devianz</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <button id="prev" type="button">&larr; zurück</button>
+      <button id="next" type="button" class="primary">weiter &rarr;</button>
+      <button id="reset" type="button">von vorn</button>
+      <div class="dots" id="dots" role="group" aria-label="schritte"></div>
+    </div>
+  </figure>
+
+  <aside aria-live="polite">
+    <p class="eyebrow" id="p-eyebrow">schritt 1 von 6</p>
+    <h2 id="p-title">devianz und konformität</h2>
+    <p class="lead" id="p-lead"></p>
+    <div class="defs" id="p-defs"></div>
+    <div id="p-back"></div>
+  </aside>
+</div>
+
+<footer>
+  <span>grafik nach der folie «devianz und konformität» &middot; kurztexte sind lehrbezogene zusammenfassungen, keine wörtlichen zitate &middot; typologie nach dollinger &amp; raithel 2006</span>
+  <span class="credit">Christian Stalder 2027 @hsl</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var DEFS = {
+    devianz: {
+      t: "devianz",
+      d: "abweichung von geltenden normen und erwartungen. was als abweichend gilt, wird gesellschaftlich ausgehandelt und verändert sich mit der zeit."
+    },
+    konformitaet: {
+      t: "konformität",
+      d: "übereinstimmung mit den geltenden normen und erwartungen. konformität und devianz bestimmen sich gegenseitig: ohne norm keine abweichung."
+    },
+    grenze: {
+      t: "normgrenze",
+      d: "die linie, an der sich entscheidet, was als abweichend gilt. sie ist kein scharfer schnitt, sondern ein bereich, in dem die einordnung strittig und verschiebbar ist."
+    },
+    provozierend: {
+      t: "provozierende devianz",
+      d: "abweichung, die auffällt und reaktionen herausfordert. sie umfasst im modell kriminalität und problematische devianz, liegt aber auf der seite der devianz."
+    },
+    kriminalitaet: {
+      t: "kriminalität",
+      d: "verstoss gegen strafrechtliche normen. kriminalität und problematische devianz überschneiden sich nur teilweise: nicht jede straftat gilt als problematisch abweichend, und nicht jede problematische abweichung ist strafbar."
+    },
+    problematisch: {
+      t: "problematische devianz",
+      d: "abweichung, die als belastend oder hilfebedürftig gilt, auch ohne straftat. sie überschneidet sich teilweise mit kriminalität."
+    },
+    konventionell: {
+      t: "konventionelle devianz",
+      d: "abweichung, die verbreitet ist und weitgehend akzeptiert wird. sie reicht über die normgrenze hinein in die konformität: wo genau sie endet, ist eine frage der zuschreibung."
+    }
+  };
+
+  var STEPS = [
+    { t:"die beiden pole", lead:"devianz und konformität stehen sich gegenüber.", els:["devianz","konformitaet"] },
+    { t:"die normgrenze", lead:"zwischen ihnen verläuft die normgrenze. hier entscheidet sich, was als abweichend gilt.", els:["grenze"] },
+    { t:"konventionelle devianz", lead:"sie liegt auf der grenze und reicht auf beide seiten: abweichung, die zugleich als normal durchgehen kann.", els:["konventionell"] },
+    { t:"provozierende devianz", lead:"der weite bereich auffälliger abweichung auf der seite der devianz. er überlappt mit der konventionellen devianz.", els:["provozierend"] },
+    { t:"problematische devianz", lead:"innerhalb der provozierenden devianz liegt abweichung, die als problematisch gilt.", els:["problematisch"] },
+    { t:"kriminalität", lead:"ein weiterer teil ist strafrechtlich relevant. kriminalität und problematische devianz überschneiden sich, ohne deckungsgleich zu sein.", els:["kriminalitaet"] }
+  ];
+
+  var svg = document.getElementById("diagram");
+  var groups = svg.querySelectorAll("[data-step]");
+  var nodes = svg.querySelectorAll(".node");
+  var elEyebrow = document.getElementById("p-eyebrow");
+  var elTitle = document.getElementById("p-title");
+  var elLead = document.getElementById("p-lead");
+  var elDefs = document.getElementById("p-defs");
+  var elBack = document.getElementById("p-back");
+  var dots = document.getElementById("dots");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var reset = document.getElementById("reset");
+
+  var cur = 1;
+  var selected = null;
+
+  for (var i = 1; i <= STEPS.length; i++) {
+    (function(n){
+      var b = document.createElement("button");
+      b.className = "dot";
+      b.type = "button";
+      b.textContent = n;
+      b.setAttribute("aria-label", "schritt " + n);
+      b.addEventListener("click", function(){ go(n); });
+      dots.appendChild(b);
+    })(i);
+  }
+
+  function renderPanel(){
+    var s = STEPS[cur-1];
+    if (selected) {
+      var d = DEFS[selected];
+      elEyebrow.textContent = "element";
+      elTitle.textContent = d.t;
+      elLead.textContent = d.d;
+      elDefs.innerHTML = "";
+      elDefs.style.display = "none";
+      elBack.innerHTML = '<div class="back"><button type="button" id="p-backbtn">&larr; zurück zum schritt</button></div>';
+      document.getElementById("p-backbtn").addEventListener("click", function(){ select(null); });
+      return;
+    }
+    elBack.innerHTML = "";
+    elEyebrow.textContent = "schritt " + cur + " von " + STEPS.length;
+    elTitle.textContent = s.t;
+    elLead.textContent = s.lead;
+    elDefs.style.display = "";
+    var html = "";
+    for (var i = 0; i < s.els.length; i++) {
+      var d = DEFS[s.els[i]];
+      html += '<div class="def"><h3>' + d.t + '</h3><p>' + d.d + '</p></div>';
+    }
+    elDefs.innerHTML = html;
+  }
+
+  function render(){
+    for (var i = 0; i < groups.length; i++) {
+      var st = parseInt(groups[i].getAttribute("data-step"), 10);
+      if (st <= cur) { groups[i].classList.add("on"); }
+      else { groups[i].classList.remove("on"); }
+    }
+    for (var j = 0; j < nodes.length; j++) {
+      var id = nodes[j].getAttribute("data-id");
+      if (id === selected) { nodes[j].classList.add("sel"); }
+      else { nodes[j].classList.remove("sel"); }
+    }
+    var ds = dots.querySelectorAll(".dot");
+    for (var k = 0; k < ds.length; k++) {
+      ds[k].setAttribute("aria-current", (k + 1 === cur) ? "true" : "false");
+    }
+    prev.disabled = (cur === 1);
+    next.disabled = (cur === STEPS.length);
+    renderPanel();
+  }
+
+  function go(n){
+    cur = Math.min(STEPS.length, Math.max(1, n));
+    selected = null;
+    render();
+  }
+
+  function stepOf(id){
+    var g = svg.querySelector('[data-id="' + id + '"]');
+    return g ? parseInt(g.getAttribute("data-step"), 10) : 1;
+  }
+
+  function select(id){
+    if (id && cur < stepOf(id)) { cur = stepOf(id); }
+    selected = id;
+    render();
+  }
+
+  for (var n = 0; n < nodes.length; n++) {
+    (function(node){
+      var id = node.getAttribute("data-id");
+      node.addEventListener("click", function(){
+        select(selected === id ? null : id);
+      });
+      node.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          select(selected === id ? null : id);
+        }
+      });
+    })(nodes[n]);
+  }
+
+  svg.addEventListener("click", function(e){
+    if (e.target === svg) { select(null); }
+  });
+
+  prev.addEventListener("click", function(){ go(cur - 1); });
+  next.addEventListener("click", function(){ go(cur + 1); });
+  reset.addEventListener("click", function(){ go(1); });
+
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea") return;
+    if (e.key === "ArrowRight") { go(cur + 1); }
+    else if (e.key === "ArrowLeft") { go(cur - 1); }
+    else if (e.key === "Escape") { select(null); }
+  });
+
+  render();
+})();
+</script>
+
+</body></html>
