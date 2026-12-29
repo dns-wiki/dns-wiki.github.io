@@ -101,7 +101,7 @@ main{padding:24px 16px 70px}body{font-size:17px}h1{font-size:28px}.start h1{font
 /* Dunkle Ansicht; gedruckt wird immer hell */
 :root{color-scheme:only light}
 #spitze path{fill:var(--ink)}
-.kopf #thema{margin-left:24px}@media(max-width:900px){.kopf #thema{display:none}}
+.kopf #thema{margin-left:24px}@media(max-width:900px){.kopf #thema{margin-left:0}.kopf:has(#menue[aria-expanded=true]) #thema{display:none}}@media(max-width:345px){.kopf #thema{display:none}}
 @media screen{:root[data-thema=dunkel]{color-scheme:dark;--papier:#111;--ink:#ececec;--grau:#ababab;--linie:#3a3a3a;--flaeche:#1e1e1e;--petrol:#5cc4da;--petrol-hell:#12313a;--magenta:#ff4fd8;--magenta-text:#ff86e4;--pink-hell:#371330}
 [data-thema=dunkel] svg [style*="fill:#fff"]{fill:var(--papier)!important}[data-thema=dunkel] svg [style*="fill:#056f86"]{fill:var(--petrol)!important}[data-thema=dunkel] svg [style*="stroke:#056f86"]{stroke:var(--petrol)!important}}
 </style>
