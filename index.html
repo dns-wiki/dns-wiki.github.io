@@ -7,10 +7,10 @@
 <title>dns wiki</title>
 <meta name="description" content="Nachschlagewerk zum Fach Devianz, Normalität und soziale Probleme für die Ausbildung in Sozialpädagogik.">
 <style>
-:root{--ink:#111;--grau:#5c5c5c;--linie:#d9d9d9;--flaeche:#f5f5f5;--petrol:#056f86;--petrol-hell:#e6f3f6;--magenta:#fb04c7;--magenta-text:#b8008f;--papier:#fff}
+:root{--ink:#111;--grau:#5c5c5c;--linie:#d9d9d9;--flaeche:#f5f5f5;--petrol:#056f86;--petrol-hell:#e6f3f6;--magenta:#fb04c7;--magenta-text:#b8008f;--pink:#ff2fe4;--pink-hell:#ffeafc;--papier:#fff}
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--kopf,62px) + 18px)}
-body{margin:0;background:var(--papier);color:var(--ink);font:17px/1.6 "Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{margin:0;background:var(--papier);color:var(--ink);font:16px/1.6 "Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif}
 a{color:var(--petrol);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
@@ -26,21 +26,21 @@ header{position:sticky;top:0;z-index:10;background:var(--papier);border-bottom:2
 header button,nav .nurhandy{font:inherit;font-size:15px;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;white-space:nowrap}
 #menue,#lupe{display:none}
 .rahmen{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto}
-nav{padding:26px 20px 60px 28px;border-right:1px solid var(--linie);font-size:15px;line-height:1.35;position:sticky;top:var(--kopf,62px);height:calc(100vh - var(--kopf,62px));overflow:auto;scrollbar-width:thin}
+nav{padding:26px 20px 60px 28px;border-right:1px solid var(--linie);font-size:14.5px;line-height:1.35;position:sticky;top:var(--kopf,62px);height:calc(100vh - var(--kopf,62px));overflow:auto;scrollbar-width:thin}
 nav details{margin-bottom:12px}nav summary{cursor:pointer;font-weight:700;text-transform:lowercase;padding:3px 0}
 nav ul{list-style:none;margin:4px 0 10px;padding:0 0 0 14px}nav li a{display:block;padding:4px 0;color:var(--ink);text-decoration:none}nav li a:hover{text-decoration:underline}
 nav a[aria-current]{font-weight:700;color:var(--magenta-text)}nav .nurhandy{display:none}
 main{padding:38px 48px 90px;min-width:0}main:focus{outline:0}
-article{max-width:740px}
-h1{font-size:40px;line-height:1.12;margin:6px 0 16px;letter-spacing:-.015em;text-wrap:balance;hyphens:auto}
-h2{font-size:24px;line-height:1.25;margin:42px 0 10px}h3{font-size:18px;margin:28px 0 6px}
+article{max-width:690px}
+h1{font-size:34px;line-height:1.12;margin:6px 0 16px;letter-spacing:-.015em;text-wrap:balance;hyphens:auto}
+h2{font-size:21px;line-height:1.25;margin:38px 0 8px}h3{font-size:17px;margin:28px 0 6px}
 .meta{font-size:14.5px;color:var(--grau);margin:0}
-.kurz{font-size:21px;line-height:1.45;margin:0 0 26px;text-wrap:pretty}
+.kurz{font-size:19px;line-height:1.45;margin:0 0 26px;text-wrap:pretty}
 li{margin:5px 0}ul,ol{padding-left:24px}
-.tab{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+.tab{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
 th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--linie);padding:9px 14px 9px 0;vertical-align:top}
 aside{margin:22px 0;padding:16px 20px;background:var(--flaeche)}aside p,aside ul{margin:4px 0}aside .label{font-size:14.5px}
-.kasten-definition{background:var(--petrol-hell)}.kasten-merken{background:var(--ink);color:#fff}.kasten-merken a{color:#fff}
+.kasten-definition{background:var(--petrol-hell)}.kasten-merken{position:relative;background:none;margin:30px 0;padding:0 0 0 30px;font-size:18px;line-height:1.45;text-wrap:pretty}.kasten-merken::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--pink);print-color-adjust:exact;-webkit-print-color-adjust:exact}.kasten-merken .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .kasten-ergaenzung,.kasten-ausbau{background:none;border:1px dashed var(--grau)}
 pre{background:var(--flaeche);padding:18px;font:15px/1.5 "Courier New",monospace;white-space:pre-wrap}
 .rot{color:var(--magenta-text);text-decoration-style:dashed}
@@ -56,30 +56,30 @@ svg text{font:15px "Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-se
 .fuss{margin-top:52px;border-top:2px solid var(--ink);padding-top:16px;font-size:15px}.fuss p{margin:6px 0}
 .blaettern{display:flex;justify-content:space-between;gap:24px;margin-top:26px;font-size:15px}.blaettern a:last-child{text-align:right;margin-left:auto}
 .beleg{color:inherit;text-decoration-color:var(--grau);text-decoration-style:dotted}
-.apa{list-style:none;padding:0}.apa li{padding-left:2em;text-indent:-2em;margin:9px 0;overflow-wrap:anywhere}.apa small{display:block;text-indent:0;color:var(--grau);font-size:13.5px}.apa .ziel{background:var(--petrol-hell)}.fuss .qt{font-size:18px;margin:22px 0 4px}
+.apa{list-style:none;padding:0}.apa li{padding-left:2em;text-indent:-2em;margin:9px 0;overflow-wrap:anywhere}.apa small{display:block;text-indent:0;color:var(--grau);font-size:13.5px}.apa .ziel{background:var(--petrol-hell)}.fuss .qt{font-size:17px;margin:22px 0 4px}
 dt{font-weight:700;margin-top:18px}dd{margin:2px 0 0}
 #vorschau{position:absolute;z-index:15;width:320px;background:#fff;border:1px solid var(--ink);padding:12px 14px;font-size:14.5px;line-height:1.45;pointer-events:none}#vorschau b{display:block;margin-bottom:3px}
 .auftakt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:center}
-.start h1{font-size:44px;line-height:1.06;margin:0 0 20px;text-transform:lowercase}.start .kurz{max-width:32em;margin:0}
+.start h1{font-size:38px;line-height:1.06;margin:0 0 20px;text-transform:lowercase}.start .kurz{max-width:32em;margin:0}
 .blickfang{display:block;color:var(--ink);text-decoration:none}.blickfang svg{display:block;width:100%;height:auto}.blickfang span{display:block;margin-top:10px;font-size:15px;color:var(--petrol);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.blickfang:hover span{text-decoration-thickness:2px}
 .drei{display:grid;grid-template-columns:1fr 1fr 1fr;margin:52px 0 0;border-top:2px solid var(--ink)}
 .drei section{padding:20px 28px 26px 0}.drei section+section{padding-left:28px;border-left:1px solid var(--linie)}.drei section.mitte{background:var(--petrol-hell)}
-.drei h2{margin:0 0 8px;text-transform:lowercase;font-size:27px}.drei p{margin:0 0 16px;font-size:17px;line-height:1.45;min-height:4.35em}
-.start ul{list-style:none;padding:0;margin:0}.start li{margin:0;padding:5px 0;font-size:16.5px;line-height:1.35}
+.drei h2{margin:0 0 8px;text-transform:lowercase;font-size:23px}.drei p{margin:0 0 16px;font-size:16px;line-height:1.45;min-height:4.35em}
+.start ul{list-style:none;padding:0;margin:0}.start li{margin:0;padding:5px 0;font-size:15.5px;line-height:1.35}
 .start summary{cursor:pointer;padding:8px 0;font-size:15px;color:var(--grau)}.start summary:hover{color:var(--ink)}
-.zwei{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linie)}.zwei section{padding:22px 28px 0 0}.zwei section+section{padding-left:28px}.zwei h2{font-size:20px;margin:0 0 6px;text-transform:lowercase}
+.zwei{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linie)}.zwei section{padding:22px 28px 0 0}.zwei section+section{padding-left:28px}.zwei h2{font-size:18px;margin:0 0 6px;text-transform:lowercase}
 [hidden]{display:none!important}
 @media(max-width:1180px){.auftakt,.drei,.zwei{grid-template-columns:minmax(0,1fr)}.auftakt{gap:28px}.blickfang{max-width:560px}.drei section,.drei section+section{padding:20px 0;border-left:0;border-bottom:1px solid var(--linie)}.drei section.mitte{padding-left:16px;padding-right:16px;margin:0 -16px}.drei p{min-height:0}.zwei{border-top:0}.zwei section,.zwei section+section{padding:20px 0 0}}
 @media(max-width:900px){.kopf{padding:10px 16px;gap:18px;flex-wrap:wrap}.marke{width:auto;margin-right:auto}.kopf #zufall{display:none}#menue,#lupe{display:block}
 .suche{display:none;order:3;flex-basis:100%;max-width:none}.suche-offen .suche{display:block}
 .rahmen{display:block}nav{display:none;position:fixed;top:var(--kopf,54px);bottom:0;left:0;right:0;height:auto;z-index:9;background:var(--papier);border:0;padding:18px 16px 60px;font-size:17px}nav.offen{display:block}nav li a{padding:8px 0}nav summary{padding:8px 0}nav .nurhandy{display:block;margin-top:18px}body:has(nav.offen){overflow:hidden}
-main{padding:24px 16px 70px}h1{font-size:31px}.start h1{font-size:36px}.kurz{font-size:19px}
+main{padding:24px 16px 70px}body{font-size:17px}h1{font-size:28px}.start h1{font-size:32px}.kurz{font-size:18.5px}.drei p{font-size:17px}.start li{font-size:16.5px}
 .drei{margin-top:34px}}
 .vermerk{border-top:2px solid var(--ink);padding:16px 24px;font-size:14px;color:var(--grau);text-align:center}
-.praxis{border-top:4px solid #ff2fe4;background:var(--petrol-hell);padding:18px 24px 14px;margin-top:40px}.praxis h2{margin:0 0 8px;font-size:22px}.praxis ul{margin:0 0 10px}.praxis p{margin:0}
+.praxis{background:var(--pink-hell);padding:16px 20px;margin-top:40px}.praxis h2{margin:0;font-size:14.5px;line-height:1.6}.praxis ul{list-style:none;padding:0;margin:4px 0}.praxis p{margin:4px 0}
 .nurdruck{display:none}
 @page{@bottom-center{content:"Christian Stalder 2027 @hsl";font:9pt Helvetica,Arial,sans-serif;color:#555}}
-@media print{.nurdruck{display:block}iframe:has(+.nurdruck){display:none!important}.gross,header,nav,.blaettern,#vorschau{display:none!important}.rahmen{display:block}main{padding:0}aside{border:1px solid #111;background:none!important;color:#111!important}h2,h3{break-after:avoid}table,figure,aside{break-inside:avoid}}
+@media print{.nurdruck{display:block}iframe:has(+.nurdruck){display:none!important}.gross,header,nav,.blaettern,#vorschau{display:none!important}.rahmen{display:block}main{padding:0}aside{border:1px solid #111;background:none!important;color:#111!important}aside.kasten-merken{border:0}h2,h3{break-after:avoid}table,figure,aside{break-inside:avoid}}
 </style>
 </head>
 <body>
