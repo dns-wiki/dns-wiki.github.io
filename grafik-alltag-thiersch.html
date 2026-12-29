@@ -152,8 +152,8 @@ button{
   padding:8px 13px;border-radius:0;cursor:pointer;
   transition:background .15s,color .15s,border-color .15s;
 }
-button:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
-button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button:hover{background:var(--brand);color:var(--auf,#fff);border-color:var(--brand)}
+button.primary{background:var(--brand);border-color:var(--brand);color:var(--auf,#fff)}
 button.primary:hover{background:var(--pink);border-color:var(--pink)}
 button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 .state{margin-left:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
@@ -219,7 +219,9 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap;align-self:f
 </style>
 <base target="_blank"><script>
 addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
-new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head>
+new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script><style>:root[data-theme="dark"]{color-scheme:dark!important;--ground:#111!important;--ground-2:#1e1e1e!important;--muted:#a9bac0!important;--auf:#111}:root[data-theme="dark"] [data-step]:not(.on):not(.deco){opacity:.3!important}</style><script>
+(()=>{const r=document.documentElement,g=matchMedia("(prefers-color-scheme:dark)");let w=null;const s=()=>r.dataset.theme=(w?w==="dunkel":g.matches)?"dark":"light";s();g.addEventListener("change",s);
+addEventListener("message",v=>{const t=v.data&&v.data.dnsThema;if(v.source===parent&&(t==="hell"||t==="dunkel")){w=t;s()}});addEventListener("beforeprint",()=>r.dataset.theme="light");addEventListener("afterprint",s)})()</script></head>
 <body>
 <div class="page">
 <header>

@@ -11,6 +11,16 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%222 33 374 374%22%3E%3Cstyle%3Epath%7Bfill:%23000%7D%40media%28prefers-color-scheme:dark%29%7Bpath%7Bfill:%23fff%7D%7D%3C/style%3E%3Cpath d=%22M269.6 74.3L263.6 70.8L257.6 67.6L251.6 64.7L245.4 62.0L241.3 60.4L237.1 58.8L230.7 56.7L224.3 54.8L217.7 53.2L211.2 51.9L204.5 50.8L197.9 49.9L191.2 49.4L184.5 49.1L177.8 49.0L173.3 49.1L168.8 49.4L162.1 49.9L155.5 50.8L151.0 51.5L146.6 52.3L140.1 53.7L133.6 55.4L127.2 57.4L120.8 59.6L114.6 62.0L108.4 64.7L102.4 67.6L96.4 70.8L90.7 74.2L85.0 77.8L79.5 81.7L74.1 85.7L68.9 90.0L63.3 95.0L248.9 95.0ZM39.2 123.0L36.6 126.9L33.0 132.6L29.7 138.4L26.6 144.4L23.8 150.4L21.2 156.6L18.8 162.9L16.8 169.0L174.9 169.0L220.9 123.0ZM349.4 243.0L350.3 235.6L350.6 231.2L350.9 226.7L351.0 220.0L350.9 213.3L350.6 208.8L350.1 202.1L349.4 197.0L291.1 197.0L245.1 243.0ZM10.6 197.0L9.9 202.1L9.4 208.8L9.1 213.3L9.0 220.0L9.1 226.7L9.4 231.2L9.9 237.9L10.6 243.0L100.9 243.0L146.9 197.0ZM63.3 345.0L67.3 348.6L70.7 351.5L75.9 355.7L79.5 358.3L83.1 360.9L86.9 363.4L90.7 365.8L96.4 369.2L100.4 371.3L104.4 373.4L110.4 376.2L114.6 378.0L118.7 379.6L122.9 381.2L127.2 382.6L133.6 384.6L137.9 385.7L142.3 386.8L148.8 388.1L153.2 388.9L157.7 389.5L164.4 390.3L168.8 390.6L173.3 390.9L180.0 391.0L184.5 390.9L188.9 390.8L193.4 390.5L197.9 390.1L204.5 389.2L209.0 388.5L213.4 387.7L219.9 386.3L224.3 385.2L228.6 384.0L232.8 382.6L237.1 381.2L243.4 378.8L249.6 376.2L253.6 374.3L257.6 372.4L261.6 370.3L265.5 368.1L271.2 364.6L276.9 360.9L280.5 358.3L284.1 355.7L287.6 352.9L291.1 350.0L296.7 345.0ZM335.5 48.0L300.2 83.3L332.7 115.8L368.0 80.5ZM112.5 271.0L16.8 271.0L18.8 277.1L21.2 283.4L23.8 289.6L26.6 295.6L29.7 301.6L33.0 307.4L36.6 313.1L39.2 317.0L131.5 317.0L317.1 131.4L284.6 98.9Z%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+// Hell oder dunkel: folgt dem Gerät, bis jemand selbst umschaltet
+const geraetDunkel=matchMedia("(prefers-color-scheme:dark)");let themaWahl=null;try{themaWahl=localStorage.getItem("dns-thema")}catch{}
+const thema=()=>themaWahl||(geraetDunkel.matches?"dunkel":"hell");
+function themaSetzen(){const d=thema()==="dunkel";document.documentElement.dataset.thema=thema();document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=d?"#111111":"#ffffff");
+document.querySelectorAll(".themaknopf").forEach(k=>k.textContent=d?"Hell":"Dunkel");document.querySelectorAll(".interaktiv iframe").forEach(f=>f.contentWindow.postMessage({dnsThema:thema()},"*"))}
+geraetDunkel.addEventListener("change",themaSetzen);themaSetzen();
+addEventListener("message",v=>{if(v.data&&v.data.dnsHoehe&&v.source)v.source.postMessage({dnsThema:thema()},"*")});
+document.addEventListener("click",v=>{if(!v.target.closest(".themaknopf"))return;const n=thema()==="dunkel"?"hell":"dunkel";themaWahl=(n==="dunkel")===geraetDunkel.matches?null:n;try{themaWahl?localStorage.setItem("dns-thema",themaWahl):localStorage.removeItem("dns-thema")}catch{}themaSetzen()});
+</script>
 <style>
 :root{--ink:#111;--grau:#5c5c5c;--linie:#d9d9d9;--flaeche:#f5f5f5;--petrol:#056f86;--petrol-hell:#e6f3f6;--magenta:#fb04c7;--magenta-text:#b8008f;--pink:#ff2fe4;--pink-hell:#ffeafc;--papier:#fff}
 *{box-sizing:border-box}
@@ -19,13 +29,13 @@ body{margin:0;background:var(--papier);color:var(--ink);font:16px/1.6 "Helvetica
 a{color:var(--petrol);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
-.sprung{position:absolute;left:-9999px}.sprung:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:20}
+.sprung{position:absolute;left:-9999px}.sprung:focus{left:12px;top:12px;background:var(--papier);padding:8px;z-index:20}
 header{position:sticky;top:0;z-index:10;background:var(--papier);border-bottom:2px solid var(--ink)}
 .kopf{display:flex;align-items:center;max-width:1280px;margin:0 auto;padding:12px 28px}.kopf #zufall{margin-left:24px}
 .marke{font-weight:700;font-size:21px;color:var(--ink);text-decoration:none;white-space:nowrap;width:290px}.marke i{font-style:normal;color:#ff2fe4}
 .suche{position:relative;flex:1;max-width:560px}
-.suche input{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
-#treffer{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--ink);border-top:0;max-height:65vh;overflow:auto;margin:0;padding:0;list-style:none}
+.suche input{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--ink);border-radius:0;background:var(--papier);color:var(--ink)}
+#treffer{position:absolute;left:0;right:0;top:100%;background:var(--papier);border:1px solid var(--ink);border-top:0;max-height:65vh;overflow:auto;margin:0;padding:0;list-style:none}
 #treffer:empty{display:none}#treffer a,#treffer p{display:block;padding:10px 12px;margin:0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--linie);font-size:15px;line-height:1.4}
 #treffer a:hover,#treffer .an{background:var(--petrol-hell)}#treffer small{display:block;color:var(--grau);font-size:13.5px}
 header button,nav .nurhandy{font:inherit;font-size:15px;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;white-space:nowrap}
@@ -50,20 +60,20 @@ aside{margin:22px 0;padding:16px 20px;background:var(--flaeche)}aside p,aside ul
 pre{background:var(--flaeche);padding:18px;font:15px/1.5 "Courier New",monospace;white-space:pre-wrap}
 .rot{color:var(--magenta-text);text-decoration-style:dashed}
 figure{margin:26px 0}.svg{overflow-x:auto}figure svg{display:block;width:100%;min-width:560px;height:auto}figcaption{font-size:14px;color:var(--grau);margin-top:8px}
-svg .kasten rect{fill:#fff;stroke:var(--ink);stroke-width:1.5}svg .stark rect{fill:var(--petrol-hell);stroke:var(--petrol);stroke-width:2.5}
-svg .kreis *{fill:#fff;stroke:var(--petrol);stroke-width:2}svg .kokon *{fill:#fff;stroke:var(--magenta);stroke-width:9}
+svg .kasten rect{fill:var(--papier);stroke:var(--ink);stroke-width:1.5}svg .stark rect{fill:var(--petrol-hell);stroke:var(--petrol);stroke-width:2.5}
+svg .kreis *{fill:var(--papier);stroke:var(--petrol);stroke-width:2}svg .kokon *{fill:var(--papier);stroke:var(--magenta);stroke-width:9}
 svg .pfeil path{fill:none;stroke:var(--ink);stroke-width:1.5;marker-end:url(#spitze)}svg .linie path{fill:none;stroke:var(--ink);stroke-width:1.5}
 svg .zeit path{stroke:var(--grau);stroke-width:3;marker-end:url(#spitze)}svg .gestrichelt *{fill:none;stroke:var(--grau);stroke-width:1.5;stroke-dasharray:5 5}
 svg text{font:15px "Helvetica Now Text","Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--ink);text-anchor:middle}svg .klein text{font-size:13px;fill:var(--grau)}svg .links text{text-anchor:start}
-.interaktiv iframe{display:block;width:100%;height:820px;border:1px solid var(--linie);background:#fff}@media(min-width:901px){.interaktiv{width:min(900px,calc(100vw - 390px))}}
-.interaktiv.offen{position:fixed;inset:0;z-index:99;width:100%!important;max-width:none;margin:0;background:#fff;display:flex;flex-direction:column}.interaktiv.offen iframe{flex:1;min-height:0;height:auto!important;border:0;border-top:1px solid var(--linie)}.interaktiv.offen figcaption{display:none}.interaktiv.offen .gross{align-self:flex-end;margin:8px 16px}body:has(.interaktiv.offen){overflow:hidden}
+.interaktiv iframe{display:block;width:100%;height:820px;border:1px solid var(--linie);background:var(--papier)}@media(min-width:901px){.interaktiv{width:min(900px,calc(100vw - 390px))}}
+.interaktiv.offen{position:fixed;inset:0;z-index:99;width:100%!important;max-width:none;margin:0;background:var(--papier);display:flex;flex-direction:column}.interaktiv.offen iframe{flex:1;min-height:0;height:auto!important;border:0;border-top:1px solid var(--linie)}.interaktiv.offen figcaption{display:none}.interaktiv.offen .gross{align-self:flex-end;margin:8px 16px}body:has(.interaktiv.offen){overflow:hidden}
 .gross{font:inherit;font-size:15px;background:none;border:1px solid var(--ink);padding:7px 12px;margin-bottom:10px;cursor:pointer;color:var(--ink)}.gross:hover{background:var(--petrol-hell)}
 .fuss{margin-top:52px;border-top:2px solid var(--ink);padding-top:16px;font-size:15px}.fuss p{margin:6px 0}
 .blaettern{display:flex;justify-content:space-between;gap:24px;margin-top:26px;font-size:15px}.blaettern a:last-child{text-align:right;margin-left:auto}
 .beleg{color:inherit;text-decoration-color:var(--grau);text-decoration-style:dotted}
 .apa{list-style:none;padding:0}.apa li{padding-left:2em;text-indent:-2em;margin:9px 0;overflow-wrap:anywhere}.apa small{display:block;text-indent:0;color:var(--grau);font-size:13.5px}.apa .ziel{background:var(--petrol-hell)}.fuss .qt{font-size:17px;margin:22px 0 4px}
 dt{font-weight:700;margin-top:18px}dd{margin:2px 0 0}
-#vorschau{position:absolute;z-index:15;width:320px;background:#fff;border:1px solid var(--ink);padding:12px 14px;font-size:14.5px;line-height:1.45;pointer-events:none}#vorschau b{display:block;margin-bottom:3px}
+#vorschau{position:absolute;z-index:15;width:320px;background:var(--papier);border:1px solid var(--ink);padding:12px 14px;font-size:14.5px;line-height:1.45;pointer-events:none}#vorschau b{display:block;margin-bottom:3px}
 .auftakt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:center}
 .start h1{font-size:38px;line-height:1.06;margin:0 0 20px;text-transform:lowercase}.start .kurz{max-width:32em;margin:0}
 .blickfang{display:block;color:var(--ink);text-decoration:none}.blickfang svg{display:block;width:100%;height:auto}.blickfang span{display:block;margin-top:10px;font-size:15px;color:var(--petrol);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.blickfang:hover span{text-decoration-thickness:2px}
@@ -85,11 +95,15 @@ main{padding:24px 16px 70px}body{font-size:17px}h1{font-size:28px}.start h1{font
 .nurdruck{display:none}
 @page{@bottom-center{content:"Christian Stalder 2027 @hsl";font:9pt Helvetica,Arial,sans-serif;color:#555}}
 @media print{.nurdruck{display:block}iframe:has(+.nurdruck){display:none!important}.gross,header,nav,.blaettern,#vorschau{display:none!important}.rahmen{display:block}main{padding:0}aside{border:1px solid #111;background:none!important;color:#111!important}aside.kasten-merken{border:0}h2,h3{break-after:avoid}table,figure,aside{break-inside:avoid}}
-/* Zeichen in der Kopfzeile; auf dunkel eingestellten Geräten weiss auf schwarz */
-:root{color-scheme:only light}
+/* Zeichen in der Kopfzeile; im dunklen Modus weiss */
 .marke{display:flex;align-items:center;gap:11px}.marke svg{height:40px;width:auto;flex:none;fill:currentColor}.marke b{font-weight:700}
 @media(max-width:900px){.marke svg{height:34px}}
-@media screen and (prefers-color-scheme:dark){header{background:#111;border-color:#111}.marke{color:#fff}header button{color:#fff}}
+/* Dunkle Ansicht; gedruckt wird immer hell */
+:root{color-scheme:only light}
+#spitze path{fill:var(--ink)}
+.kopf #thema{margin-left:24px}@media(max-width:900px){.kopf #thema{display:none}}
+@media screen{:root[data-thema=dunkel]{color-scheme:dark;--papier:#111;--ink:#ececec;--grau:#ababab;--linie:#3a3a3a;--flaeche:#1e1e1e;--petrol:#5cc4da;--petrol-hell:#12313a;--magenta:#ff4fd8;--magenta-text:#ff86e4;--pink-hell:#371330}
+[data-thema=dunkel] svg [style*="fill:#fff"]{fill:var(--papier)!important}[data-thema=dunkel] svg [style*="fill:#056f86"]{fill:var(--petrol)!important}[data-thema=dunkel] svg [style*="stroke:#056f86"]{stroke:var(--petrol)!important}}
 </style>
 </head>
 <body>
@@ -99,6 +113,7 @@ main{padding:24px 16px 70px}body{font-size:17px}h1{font-size:28px}.start h1{font
 <a class="marke" href="#start" aria-label="dns wiki, Startseite"><svg viewBox="8 47 361 345" aria-hidden="true"><path d="M269.6 74.3L263.6 70.8L257.6 67.6L251.6 64.7L245.4 62.0L241.3 60.4L237.1 58.8L230.7 56.7L224.3 54.8L217.7 53.2L211.2 51.9L204.5 50.8L197.9 49.9L191.2 49.4L184.5 49.1L177.8 49.0L173.3 49.1L168.8 49.4L162.1 49.9L155.5 50.8L151.0 51.5L146.6 52.3L140.1 53.7L133.6 55.4L127.2 57.4L120.8 59.6L114.6 62.0L108.4 64.7L102.4 67.6L96.4 70.8L90.7 74.2L85.0 77.8L79.5 81.7L74.1 85.7L68.9 90.0L63.3 95.0L248.9 95.0ZM39.2 123.0L36.6 126.9L33.0 132.6L29.7 138.4L26.6 144.4L23.8 150.4L21.2 156.6L18.8 162.9L16.8 169.0L174.9 169.0L220.9 123.0ZM349.4 243.0L350.3 235.6L350.6 231.2L350.9 226.7L351.0 220.0L350.9 213.3L350.6 208.8L350.1 202.1L349.4 197.0L291.1 197.0L245.1 243.0ZM10.6 197.0L9.9 202.1L9.4 208.8L9.1 213.3L9.0 220.0L9.1 226.7L9.4 231.2L9.9 237.9L10.6 243.0L100.9 243.0L146.9 197.0ZM63.3 345.0L67.3 348.6L70.7 351.5L75.9 355.7L79.5 358.3L83.1 360.9L86.9 363.4L90.7 365.8L96.4 369.2L100.4 371.3L104.4 373.4L110.4 376.2L114.6 378.0L118.7 379.6L122.9 381.2L127.2 382.6L133.6 384.6L137.9 385.7L142.3 386.8L148.8 388.1L153.2 388.9L157.7 389.5L164.4 390.3L168.8 390.6L173.3 390.9L180.0 391.0L184.5 390.9L188.9 390.8L193.4 390.5L197.9 390.1L204.5 389.2L209.0 388.5L213.4 387.7L219.9 386.3L224.3 385.2L228.6 384.0L232.8 382.6L237.1 381.2L243.4 378.8L249.6 376.2L253.6 374.3L257.6 372.4L261.6 370.3L265.5 368.1L271.2 364.6L276.9 360.9L280.5 358.3L284.1 355.7L287.6 352.9L291.1 350.0L296.7 345.0ZM335.5 48.0L300.2 83.3L332.7 115.8L368.0 80.5ZM112.5 271.0L16.8 271.0L18.8 277.1L21.2 283.4L23.8 289.6L26.6 295.6L29.7 301.6L33.0 307.4L36.6 313.1L39.2 317.0L131.5 317.0L317.1 131.4L284.6 98.9Z"/></svg><b>dns<i>wiki</i></b></a>
 <div class="suche" role="search"><input id="q" type="search" placeholder="Begriff, Person oder Theorie suchen" aria-label="Wiki durchsuchen" autocomplete="off"><ul id="treffer"></ul></div>
 <button id="zufall" type="button">Zufälliger Artikel</button>
+<button id="thema" class="themaknopf" type="button">Dunkel</button>
 <button id="lupe" type="button" aria-expanded="false">Suche</button>
 <button id="menue" type="button" aria-expanded="false">Inhalt</button>
 </div></header>
@@ -123,7 +138,7 @@ const e=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot
 const von=b=>Object.keys(A).filter(s=>A[s].b===b);
 const L=s=>`<a href="#${s}" data-a="${s}">${e(A[s].t)}</a>`;
 const liste=b=>`<ul>${von(b).map(s=>`<li>${L(s)}</li>`).join("")}</ul>`;
-$("#nav").innerHTML=W.bereiche.map(([b,n])=>`<details data-b="${b}"><summary>${n}</summary>${liste(b)}</details>`).join("")+'<button type="button" class="nurhandy zufall">Zufälliger Artikel</button>';
+$("#nav").innerHTML=W.bereiche.map(([b,n])=>`<details data-b="${b}"><summary>${n}</summary>${liste(b)}</details>`).join("")+'<button type="button" class="nurhandy zufall">Zufälliger Artikel</button><button type="button" class="nurhandy themaknopf">Dunkel</button>';
 // Schlüsselartikel der Startseite; alle übrigen stehen hinter «alle anzeigen»
 const WICHTIG={probleme:["soziales-problem","merton-blumer-vergleich","karrieremodell","armut"],normalitaet:["normalitaet","normen","aus-dem-rahmen-fallen","normalisierungsarbeit"],devianz:["devianz","erklaerungsansaetze","labeling-approach","heilige-und-rowdies"],uebungen:["uebungen","uebung-nach-draussen","uebung-problemkarriere","uebung-zusammengedacht"]};
 const auswahl=b=>{const w=WICHTIG[b].filter(s=>A[s]),r=von(b).filter(s=>!w.includes(s)),u=x=>`<ul>${x.map(s=>`<li>${L(s)}</li>`).join("")}</ul>`;return u(w)+(r.length?`<details><summary>${r.length} weitere anzeigen</summary>${u(r)}</details>`:"")};
@@ -174,7 +189,7 @@ document.addEventListener("click",v=>{const b=v.target.closest?.("a.beleg");if(!
 const V=$("#vorschau");function auf(v){const l=v.target.closest?.("article a[data-a]");if(!l){return}const a=A[l.dataset.a];V.innerHTML=`<b>${e(a.t)}</b>${e(a.k)}`;V.hidden=false;const r=l.getBoundingClientRect(),b=V.getBoundingClientRect();
 V.style.left=Math.max(8,Math.min(r.left,innerWidth-b.width-16))+scrollX+"px";V.style.top=(r.bottom+b.height+10>innerHeight?r.top-b.height-8:r.bottom+8)+scrollY+"px"}
 if(matchMedia("(hover:hover)").matches)document.addEventListener("mouseover",auf);document.addEventListener("mouseout",v=>{if(v.target.closest?.("a[data-a]"))V.hidden=true});document.addEventListener("focusin",v=>{V.hidden=true;auf(v)});
-zeige();
+zeige();themaSetzen();
 </script>
 </body>
 </html>

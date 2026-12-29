@@ -60,10 +60,10 @@ button:hover{border-color:var(--brand);color:var(--brand-ink)}
 button:disabled{opacity:.35;cursor:default;border-color:var(--line-strong);color:var(--ink)}
 button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 button.play{background:var(--ink);color:var(--ground);border-color:var(--ink);min-width:132px}
-button.play:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+button.play:hover{background:var(--brand);border-color:var(--brand);color:var(--auf,#fff)}
 .dots{display:flex;gap:4px;margin-left:auto}
 .dots button{width:32px;padding:7px 0;text-align:center}
-.dots button[aria-current="step"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.dots button[aria-current="step"]{background:var(--pink);border-color:var(--pink);color:var(--auf,#fff)}
 
 footer{display:flex;gap:16px;padding:6px 28px 12px;font-family:var(--mono);font-size:11px;color:var(--muted)}
 footer .credit{margin-left:auto;white-space:nowrap}
@@ -160,7 +160,9 @@ footer .credit{margin-left:auto;white-space:nowrap}
 </style>
 <base target="_blank"><script>
 addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
-new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head>
+new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script><style>:root[data-theme="dark"]{color-scheme:dark!important;--ground:#111!important;--ground-2:#1e1e1e!important;--muted:#a9bac0!important;--auf:#111}:root[data-theme="dark"] [data-step]:not(.on):not(.deco){opacity:.3!important}</style><script>
+(()=>{const r=document.documentElement,g=matchMedia("(prefers-color-scheme:dark)");let w=null;const s=()=>r.dataset.theme=(w?w==="dunkel":g.matches)?"dark":"light";s();g.addEventListener("change",s);
+addEventListener("message",v=>{const t=v.data&&v.data.dnsThema;if(v.source===parent&&(t==="hell"||t==="dunkel")){w=t;s()}});addEventListener("beforeprint",()=>r.dataset.theme="light");addEventListener("afterprint",s)})()</script></head>
 <body>
 <div class="page">
   <header>
