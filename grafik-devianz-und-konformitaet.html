@@ -1,8 +1,4 @@
-<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><style>@media(max-width:900px){
-html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
-.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
-main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
-@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><script>
 addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
 new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head><body>
 <title>devianz und konformität</title>
@@ -99,7 +95,7 @@ svg{display:block;width:100%;height:100%}
 /* ---- diagramm ---- */
 #diagram text{font-family:var(--sans);fill:var(--ink)}
 #diagram .cap{font-size:22px;font-weight:700}
-#diagram .cap-sm{font-size:17px;font-weight:700}
+#diagram .cap-sm{font-size:20px;font-weight:700}
 #diagram .band{fill:var(--band);stroke:none}
 #diagram .band-line{stroke:var(--pink);stroke-width:3.4;stroke-dasharray:1 7;stroke-linecap:round;fill:none}
 #diagram .ell{fill:transparent;stroke:var(--brand);stroke-width:3.4;stroke-dasharray:1 7;stroke-linecap:round}
@@ -161,10 +157,12 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
   .page{height:auto;min-height:0}
   .layout{grid-template-columns:1fr}
   .stage{overflow-x:auto}
-  #diagram{min-width:660px;height:auto}
+  #diagram{height:auto}
   aside{overflow:visible}
   .hint-top{margin-left:0;width:100%}
 }
+@media (min-width:680px) and (max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 290px}}
+@media (max-width:679px){.stage{padding:2px}}
 </style>
 
 <div class="page">
@@ -176,46 +174,38 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
 
 <div class="layout">
   <figure>
-    <div class="stage">
-      <svg id="diagram" viewBox="0 0 1100 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="diagramm zu devianz und konformität: provozierende devianz mit kriminalität und problematischer devianz, konventionelle devianz über der normgrenze">
+    <div class="stage passt">
+      <svg id="diagram" viewBox="0 0 720 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="diagramm zu devianz und konformität: provozierende devianz mit kriminalität und problematischer devianz, konventionelle devianz über der normgrenze">
 
-        <!-- 1 normgrenze, devianz, konformität -->
         <g class="node" data-step="2" data-id="grenze" tabindex="0" role="button" aria-label="normgrenze">
-          <rect class="band" x="597" y="34" width="136" height="556"></rect>
-          <line class="band-line" x1="665" y1="34" x2="665" y2="590"></line>
+          <rect class="band" x="430" y="20" width="110" height="580"></rect>
+          <line class="band-line" x1="485" y1="20" x2="485" y2="600"></line>
         </g>
         <g class="node" data-step="1" data-id="devianz" tabindex="0" role="button" aria-label="devianz">
-          <rect class="pill-dev" x="127" y="541" width="296" height="49" rx="12"></rect>
-          <text class="cap" x="275" y="574" text-anchor="middle">devianz</text>
+          <rect class="pill-dev" x="91" y="546" width="230" height="54" rx="12"></rect>
+          <text class="cap" x="206" y="581" text-anchor="middle">devianz</text>
         </g>
         <g class="node" data-step="1" data-id="konformitaet" tabindex="0" role="button" aria-label="konformität">
-          <rect class="pill-kon" x="768" y="544" width="269" height="49" rx="12"></rect>
-          <text class="cap" x="902" y="577" text-anchor="middle">konformität</text>
+          <rect class="pill-kon" x="556" y="546" width="158" height="54" rx="12"></rect>
+          <text class="cap" x="635" y="581" text-anchor="middle">konformität</text>
         </g>
-
-        <!-- 2 provozierende devianz -->
         <g class="node" data-step="4" data-id="provozierend" tabindex="0" role="button" aria-label="provozierende devianz">
-          <ellipse class="ell" cx="318" cy="296" rx="303" ry="189"></ellipse>
-          <text class="cap" x="312" y="180" text-anchor="middle">provozierende devianz</text>
+          <ellipse class="ell" cx="206" cy="270" rx="200" ry="220"></ellipse>
+          <text class="cap" x="206" y="122" text-anchor="middle">provozierende devianz</text>
         </g>
-
-        <!-- 3 kriminalität -->
         <g class="node" data-step="6" data-id="kriminalitaet" tabindex="0" role="button" aria-label="kriminalität">
-          <ellipse class="ell" cx="225" cy="288" rx="120" ry="72"></ellipse>
-          <text class="cap" x="213" y="296" text-anchor="middle">kriminalität</text>
+          <ellipse class="ell" cx="134" cy="232" rx="108" ry="64"></ellipse>
+          <text class="cap" x="130" y="239" text-anchor="middle">kriminalität</text>
         </g>
-
-        <!-- 4 problematische devianz -->
         <g class="node" data-step="5" data-id="problematisch" tabindex="0" role="button" aria-label="problematische devianz">
-          <ellipse class="ell" cx="346" cy="375" rx="123" ry="68"></ellipse>
-          <text class="cap" x="362" y="370" text-anchor="middle">problematische</text>
-          <text class="cap" x="362" y="398" text-anchor="middle">devianz</text>
+          <ellipse class="ell" cx="236" cy="352" rx="126" ry="74"></ellipse>
+          <text class="cap" x="238" y="347" text-anchor="middle">problematische</text>
+          <text class="cap" x="238" y="374" text-anchor="middle">devianz</text>
         </g>
-
-        <!-- 5 konventionelle devianz -->
         <g class="node" data-step="3" data-id="konventionell" tabindex="0" role="button" aria-label="konventionelle devianz">
-          <ellipse class="ell" cx="665" cy="299" rx="159" ry="98"></ellipse>
-          <text class="cap-sm" x="665" y="306" text-anchor="middle">konventionelle devianz</text>
+          <ellipse class="ell" cx="485" cy="270" rx="116" ry="92"></ellipse>
+          <text class="cap-sm" x="485" y="266" text-anchor="middle">konventionelle</text>
+          <text class="cap-sm" x="485" y="291" text-anchor="middle">devianz</text>
         </g>
       </svg>
     </div>
@@ -411,4 +401,13 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
 })();
 </script>
 
-</body></html>
+<style>:root{--muted:#334247!important}
+.eyebrow,.hint-top,.hint,.state{font-size:13px;letter-spacing:.03em}button,.controls button{font-size:14px;letter-spacing:.02em;padding-left:10px;padding-right:10px}.dot,.controls .dots button.dot{font-size:13px;width:24px;height:26px;line-height:24px;padding:0}.dots{gap:3px}
+aside h2{font-size:21px}.lead,.lead-p,aside .lead,aside .text{font-size:16px}.def p,.def .txt,.def span{font-size:15px;color:var(--ink)}.def h3{font-size:14px;letter-spacing:.04em}footer{font-size:12.5px;letter-spacing:0}
+figure .controls{order:-1}[data-step]:not(.on){opacity:.15!important}.deco.flow:not(.on){opacity:0!important}
+@media(min-width:901px){.page:has(.hoch){height:auto}.hoch{max-width:none}.hoch svg{height:auto;max-width:860px;margin:0 auto}.page:has(.hoch) .controls{position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}.page:has(.hoch) aside{position:sticky;top:8px;align-self:start}}
+@media(max-width:900px){html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}
+.page:has(>main){display:flex;flex-direction:column}main{display:contents}.controls{order:1}main .stage{order:2}main aside{order:3}.page>footer{order:4}}
+@media(min-width:680px) and (max-width:900px){.stage svg,#diagram{min-width:0}}
+@media(max-width:679px){.page{padding-left:12px;padding-right:12px}.hint-top,.hint{display:none}
+.stage:not(.passt)::before{content:"Seitlich wischen \2194";position:sticky;left:0;display:block;width:max-content;font-size:13px;color:var(--muted);padding:4px 6px}}</style></body></html>

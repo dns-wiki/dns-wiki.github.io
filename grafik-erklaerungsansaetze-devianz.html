@@ -1,8 +1,4 @@
-<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><style>@media(max-width:900px){
-html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
-.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
-main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
-@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><script>
 addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
 new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head><body>
 <title>erklärungsansätze der devianz</title>
@@ -96,14 +92,14 @@ figure{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0;min-wid
 
 /* ---- diagramm ---- */
 svg text{font-family:var(--sans);fill:var(--ink);user-select:none}
-.tg{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;fill:var(--muted)}
-.tg.r{text-anchor:end}
-.tt{font-size:19px;font-weight:700}
-.tt.big{font-size:21px}
-.tt.s{font-size:13.5px}
-.tb{font-size:13px}
-.tq{font-size:13px;fill:var(--muted)}
-.ts{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.tg{font-family:var(--mono);font-size:13.5px;fill:var(--muted)}
+.tg.r{text-anchor:end;font-size:12.5px}
+.tt{font-size:22px;font-weight:700}
+.tt.big{font-size:25px}
+.tt.s{font-size:16.5px}
+.tb{font-size:16.5px}
+.tq{font-size:14.5px;fill:var(--muted)}
+.ts{font-family:var(--mono);font-size:13.5px;fill:var(--muted)}
 .rule{stroke:var(--line);stroke-width:1}
 .frame rect{fill:transparent;stroke:var(--line-strong);stroke-width:1.4}
 .box rect{fill:var(--ground);stroke:var(--line-strong);stroke-width:1.4}
@@ -112,7 +108,7 @@ svg text{font-family:var(--sans);fill:var(--ink);user-select:none}
 .mkp{fill:var(--pink)}
 .bracket .hit{fill:transparent;stroke:none}
 .bracket path{fill:none;stroke:var(--pink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.bracket text{font-family:var(--mono);font-size:13px;text-anchor:middle;fill:var(--pink-ink)}
+.bracket text{font-family:var(--mono);font-size:16px;text-anchor:middle;fill:var(--pink-ink)}
 
 [data-step]{opacity:0;pointer-events:none;transition:opacity var(--step) ease}
 [data-step].on{opacity:1;pointer-events:auto}
@@ -192,123 +188,114 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
 <div class="layout">
   <figure>
     <div class="stage">
-      <svg viewBox="0 0 940 540" preserveAspectRatio="xMidYMid meet" role="group" aria-label="drei erklärungsansätze von devianz: ätiologisch, interaktionistisch, funktionalistisch">
+      <svg viewBox="0 0 900 602" preserveAspectRatio="xMidYMid meet" role="group" aria-label="drei erklärungsansätze von devianz: ätiologisch, interaktionistisch, funktionalistisch">
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
           <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="mkp" d="M0 0L10 5L0 10z"/></marker>
         </defs>
 
-        <!-- schritt 1: drei fragerichtungen -->
-        <g class="node frame" data-id="aetio" data-step="1" tabindex="0" role="button" aria-label="ätiologisch">
-          <rect rx="12" x="10" y="10" width="300" height="450"/>
-          <text class="tg" x="26" y="38">2.1 · frage nach den ursachen</text>
-          <text class="tt big" x="26" y="68">ätiologisch</text>
-          <text class="tq" x="26" y="90">was verursacht devianz?</text>
-          <line class="rule" x1="26" y1="104" x2="294" y2="104"/>
+        <g class="node frame" data-step="1" data-id="aetio" tabindex="0" role="button" aria-label="ätiologisch">
+          <rect rx="12" x="4" y="4" width="282" height="512"/>
+          <text class="tg" x="17" y="31">2.1 · frage nach den ursachen</text>
+          <text class="tt big" x="17" y="63">ätiologisch</text>
+          <text class="tq" x="17" y="88">was verursacht devianz?</text>
+          <line class="rule" x1="17" y1="102" x2="273" y2="102"/>
         </g>
-        <g class="node frame" data-id="inter" data-step="1" tabindex="0" role="button" aria-label="interaktionistisch">
-          <rect rx="12" x="340" y="10" width="270" height="450"/>
-          <text class="tg" x="356" y="38">2.2 · frage nach den prozessen</text>
-          <text class="tt big" x="356" y="68">interaktionistisch</text>
-          <text class="tq" x="356" y="90">wie wird etwas zu devianz?</text>
-          <line class="rule" x1="356" y1="104" x2="594" y2="104"/>
+        <g class="node frame" data-step="1" data-id="inter" tabindex="0" role="button" aria-label="interaktionistisch">
+          <rect rx="12" x="309" y="4" width="282" height="512"/>
+          <text class="tg" x="322" y="31">2.2 · frage nach den prozessen</text>
+          <text class="tt big" x="322" y="63">interaktionistisch</text>
+          <text class="tq" x="322" y="88">wie wird etwas zu devianz?</text>
+          <line class="rule" x1="322" y1="102" x2="578" y2="102"/>
         </g>
-        <g class="node frame" data-id="funk" data-step="1" tabindex="0" role="button" aria-label="funktionalistisch">
-          <rect rx="12" x="640" y="10" width="290" height="450"/>
-          <text class="tg" x="656" y="38">2.3 · frage nach den bedeutungen</text>
-          <text class="tt big" x="656" y="68">funktionalistisch</text>
-          <text class="tq" x="656" y="90">wozu braucht jemand dieses verhalten?</text>
-          <line class="rule" x1="656" y1="104" x2="914" y2="104"/>
+        <g class="node frame" data-step="1" data-id="funk" tabindex="0" role="button" aria-label="funktionalistisch">
+          <rect rx="12" x="614" y="4" width="282" height="512"/>
+          <text class="tg" x="627" y="31">2.3 · frage nach den bedeutungen</text>
+          <text class="tt big" x="627" y="63">funktionalistisch</text>
+          <text class="tq" x="627" y="88">wozu braucht jemand dieses verhalten?</text>
+          <line class="rule" x1="627" y1="102" x2="883" y2="102"/>
         </g>
         <g class="flow static" data-step="1">
-          <line x1="314" y1="62" x2="337" y2="62" marker-end="url(#ah)"/>
-          <line x1="614" y1="62" x2="637" y2="62" marker-end="url(#ah)"/>
+          <line x1="288" y1="56" x2="307" y2="56" marker-end="url(#ah)"/>
+          <line x1="593" y1="56" x2="612" y2="56" marker-end="url(#ah)"/>
         </g>
-
-        <!-- schritt 2: ätiologisch -->
-        <g class="node box" data-id="anomie" data-step="2" tabindex="0" role="button" aria-label="anomie">
-          <rect rx="12" x="24" y="118" width="272" height="96"/>
-          <text class="tg" x="38" y="138">makro</text>
-          <text class="tg r" x="282" y="138">durkheim · merton</text>
-          <text class="tt" x="38" y="162">anomie</text>
-          <text class="tb" x="38" y="184">reaktion auf strukturelle</text>
-          <text class="tb" x="38" y="201">gesellschaftliche bedingungen</text>
+        <g class="node box" data-step="2" data-id="anomie" tabindex="0" role="button" aria-label="anomie">
+          <rect rx="12" x="14" y="114" width="262" height="110"/>
+          <text class="tg" x="26" y="138">makro</text>
+          <text class="tg r" x="266" y="138">durkheim · merton</text>
+          <text class="tt" x="26" y="164">anomie</text>
+          <text class="tb" x="26" y="188">reaktion auf strukturelle</text>
+          <text class="tb" x="26" y="208">gesellschaftliche bedingungen</text>
         </g>
-        <g class="node box" data-id="subkultur" data-step="2" tabindex="0" role="button" aria-label="subkultur">
-          <rect rx="12" x="24" y="228" width="272" height="96"/>
-          <text class="tg" x="38" y="248">meso</text>
-          <text class="tt" x="38" y="272">subkultur</text>
-          <text class="tb" x="38" y="294">wert- und normkonflikt zwischen</text>
-          <text class="tb" x="38" y="311">gruppe und gesamtgesellschaft</text>
+        <g class="node box" data-step="2" data-id="subkultur" tabindex="0" role="button" aria-label="subkultur">
+          <rect rx="12" x="14" y="236" width="262" height="130"/>
+          <text class="tg" x="26" y="260">meso</text>
+          <text class="tt" x="26" y="286">subkultur</text>
+          <text class="tb" x="26" y="310">wert- und normkonflikt</text>
+          <text class="tb" x="26" y="330">zwischen gruppe und</text>
+          <text class="tb" x="26" y="350">gesamtgesellschaft</text>
         </g>
-        <g class="node box" data-id="lernen" data-step="2" tabindex="0" role="button" aria-label="lernen">
-          <rect rx="12" x="24" y="338" width="272" height="96"/>
-          <text class="tg" x="38" y="358">mikro</text>
-          <text class="tg r" x="282" y="358">sutherland · sykes, matza</text>
-          <text class="tt" x="38" y="382">lernen</text>
-          <text class="tb" x="38" y="404">devianz wird gelernt,</text>
-          <text class="tb" x="38" y="421">wie konformes verhalten</text>
+        <g class="node box" data-step="2" data-id="lernen" tabindex="0" role="button" aria-label="lernen">
+          <rect rx="12" x="14" y="378" width="262" height="110"/>
+          <text class="tg" x="26" y="402">mikro</text>
+          <text class="tg r" x="266" y="402">sutherland · sykes, matza</text>
+          <text class="tt" x="26" y="428">lernen</text>
+          <text class="tb" x="26" y="452">devianz wird gelernt,</text>
+          <text class="tb" x="26" y="472">wie konformes verhalten</text>
         </g>
-
-        <!-- schritt 3: interaktionistisch -->
-        <g class="node box" data-id="konstr" data-step="3" tabindex="0" role="button" aria-label="grundannahme: abweichung ist gesellschaftlich konstruiert">
-          <rect rx="12" x="354" y="118" width="242" height="70"/>
-          <text class="tg" x="368" y="138">grundannahme</text>
-          <text class="tb" x="368" y="158">abweichung ist</text>
-          <text class="tb" x="368" y="175">gesellschaftlich konstruiert</text>
+        <g class="node box" data-step="3" data-id="konstr" tabindex="0" role="button" aria-label="grundannahme: abweichung ist gesellschaftlich konstruiert">
+          <rect rx="12" x="319" y="114" width="262" height="82"/>
+          <text class="tg" x="331" y="138">grundannahme</text>
+          <text class="tb" x="331" y="162">abweichung ist</text>
+          <text class="tb" x="331" y="182">gesellschaftlich konstruiert</text>
         </g>
-        <g class="node box" data-id="labeling" data-step="3" tabindex="0" role="button" aria-label="labeling approach">
-          <rect rx="12" x="354" y="202" width="242" height="128"/>
-          <text class="tg" x="368" y="222">becker</text>
-          <text class="tt" x="368" y="246">labeling</text>
-          <text class="ts" x="368" y="263">etikettierungsansatz</text>
-          <text class="tb" x="368" y="284">devianz ist keine qualität der</text>
-          <text class="tb" x="368" y="300">handlung, sondern folge von</text>
-          <text class="tb" x="368" y="316">regelanwendung</text>
+        <g class="node box" data-step="3" data-id="labeling" tabindex="0" role="button" aria-label="labeling approach">
+          <rect rx="12" x="319" y="208" width="262" height="150"/>
+          <text class="tg" x="331" y="232">becker</text>
+          <text class="tt" x="331" y="258">labeling</text>
+          <text class="ts" x="331" y="278">etikettierungsansatz</text>
+          <text class="tb" x="331" y="302">devianz ist keine qualität</text>
+          <text class="tb" x="331" y="322">der handlung, sondern folge</text>
+          <text class="tb" x="331" y="342">von regelanwendung</text>
         </g>
-        <g class="node box" data-id="primsek" data-step="3" tabindex="0" role="button" aria-label="primäre und sekundäre devianz">
-          <rect rx="12" x="354" y="342" width="242" height="92"/>
-          <text class="tg" x="368" y="362">lemert</text>
-          <text class="tt" x="368" y="386">primär → sekundär</text>
-          <text class="tb" x="368" y="406">etikett, selbstbild, rolle:</text>
-          <text class="tb" x="368" y="423">devianz verfestigt sich</text>
+        <g class="node box" data-step="3" data-id="primsek" tabindex="0" role="button" aria-label="primäre und sekundäre devianz">
+          <rect rx="12" x="319" y="370" width="262" height="110"/>
+          <text class="tg" x="331" y="394">lemert</text>
+          <text class="tt" x="331" y="420">primär → sekundär</text>
+          <text class="tb" x="331" y="444">etikett, selbstbild, rolle:</text>
+          <text class="tb" x="331" y="464">devianz verfestigt sich</text>
         </g>
-
-        <!-- schritt 4: funktionalistisch -->
-        <g class="node box" data-id="lebensb" data-step="4" tabindex="0" role="button" aria-label="lebensbewältigung">
-          <rect rx="12" x="654" y="118" width="262" height="120"/>
-          <text class="tg" x="668" y="138">böhnisch</text>
-          <text class="tt" x="668" y="162">lebensbewältigung</text>
-          <text class="tb" x="668" y="184">handlungsfähigkeit um jeden preis:</text>
-          <text class="tb" x="668" y="201">suche nach selbstwert, anerkennung,</text>
-          <text class="tb" x="668" y="218">zugehörigkeit, selbstwirksamkeit</text>
+        <g class="node box" data-step="4" data-id="lebensb" tabindex="0" role="button" aria-label="lebensbewältigung">
+          <rect rx="12" x="624" y="114" width="262" height="150"/>
+          <text class="tg" x="636" y="138">böhnisch</text>
+          <text class="tt" x="636" y="164">lebensbewältigung</text>
+          <text class="tb" x="636" y="188">handlungsfähigkeit um jeden</text>
+          <text class="tb" x="636" y="208">preis: suche nach selbstwert,</text>
+          <text class="tb" x="636" y="228">anerkennung, zugehörigkeit,</text>
+          <text class="tb" x="636" y="248">selbstwirksamkeit</text>
         </g>
-
-        <!-- schritt 5: drei dimensionen -->
         <g class="static" data-step="5">
-          <text class="tg" x="654" y="262">drei dimensionen</text>
+          <text class="tg" x="624" y="289">drei dimensionen</text>
         </g>
-        <g class="node box" data-id="dim1" data-step="5" tabindex="0" role="button" aria-label="personale und psychodynamische dimension">
-          <rect rx="12" x="654" y="272" width="262" height="52"/>
-          <text class="tt s" x="668" y="294">personal · psychodynamisch</text>
-          <text class="ts" x="668" y="312">sprachlosigkeit, abspaltung</text>
+        <g class="node box" data-step="5" data-id="dim1" tabindex="0" role="button" aria-label="personale und psychodynamische dimension">
+          <rect rx="12" x="624" y="299" width="262" height="62"/>
+          <text class="tt s" x="636" y="325">personal · psychodynamisch</text>
+          <text class="ts" x="636" y="347">sprachlosigkeit, abspaltung</text>
         </g>
-        <g class="node box" data-id="dim2" data-step="5" tabindex="0" role="button" aria-label="soziodynamische und interaktive dimension">
-          <rect rx="12" x="654" y="334" width="262" height="52"/>
-          <text class="tt s" x="668" y="356">soziodynamisch · interaktiv</text>
-          <text class="ts" x="668" y="374">milieus, peers, szenen</text>
+        <g class="node box" data-step="5" data-id="dim2" tabindex="0" role="button" aria-label="soziodynamische und interaktive dimension">
+          <rect rx="12" x="624" y="369" width="262" height="62"/>
+          <text class="tt s" x="636" y="395">soziodynamisch · interaktiv</text>
+          <text class="ts" x="636" y="417">milieus, peers, szenen</text>
         </g>
-        <g class="node box" data-id="dim3" data-step="5" tabindex="0" role="button" aria-label="gesellschaftliche und strukturelle dimension">
-          <rect rx="12" x="654" y="396" width="262" height="52"/>
-          <text class="tt s" x="668" y="418">gesellschaftlich · strukturell</text>
-          <text class="ts" x="668" y="436">lebenslagen, ressourcen</text>
+        <g class="node box" data-step="5" data-id="dim3" tabindex="0" role="button" aria-label="gesellschaftliche und strukturelle dimension">
+          <rect rx="12" x="624" y="439" width="262" height="62"/>
+          <text class="tt s" x="636" y="465">gesellschaftlich · strukturell</text>
+          <text class="ts" x="636" y="487">lebenslagen, ressourcen</text>
         </g>
-
-        <!-- schritt 6: integration -->
-        <g class="node bracket" data-id="integration" data-step="6" tabindex="0" role="button" aria-label="böhnisch integriert anomie, subkultur, lernen und labeling">
-          <rect class="hit" x="10" y="466" width="700" height="70"/>
-          <path d="M10 472 V494 H700 V468" marker-end="url(#ahp)"/>
-          <text x="355" y="518">böhnisch integriert anomie, subkultur, lernen und labeling</text>
+        <g class="node bracket" data-step="6" data-id="integration" tabindex="0" role="button" aria-label="böhnisch integriert anomie, subkultur, lernen und labeling">
+          <rect class="hit" x="4" y="520" width="770" height="76"/>
+          <path d="M6 526 V550 H755 V522" marker-end="url(#ahp)"/>
+          <text x="380" y="580">böhnisch integriert anomie, subkultur, lernen und labeling</text>
         </g>
       </svg>
     </div>
@@ -611,4 +598,13 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
 })();
 </script>
 
-</body></html>
+<style>:root{--muted:#334247!important}
+.eyebrow,.hint-top,.hint,.state{font-size:13px;letter-spacing:.03em}button,.controls button{font-size:14px;letter-spacing:.02em;padding-left:10px;padding-right:10px}.dot,.controls .dots button.dot{font-size:13px;width:24px;height:26px;line-height:24px;padding:0}.dots{gap:3px}
+aside h2{font-size:21px}.lead,.lead-p,aside .lead,aside .text{font-size:16px}.def p,.def .txt,.def span{font-size:15px;color:var(--ink)}.def h3{font-size:14px;letter-spacing:.04em}footer{font-size:12.5px;letter-spacing:0}
+figure .controls{order:-1}[data-step]:not(.on){opacity:.15!important}.deco.flow:not(.on){opacity:0!important}
+@media(min-width:901px){.page:has(.hoch){height:auto}.hoch{max-width:none}.hoch svg{height:auto;max-width:860px;margin:0 auto}.page:has(.hoch) .controls{position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}.page:has(.hoch) aside{position:sticky;top:8px;align-self:start}}
+@media(max-width:900px){html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}
+.page:has(>main){display:flex;flex-direction:column}main{display:contents}.controls{order:1}main .stage{order:2}main aside{order:3}.page>footer{order:4}}
+@media(min-width:680px) and (max-width:900px){.stage svg,#diagram{min-width:0}}
+@media(max-width:679px){.page{padding-left:12px;padding-right:12px}.hint-top,.hint{display:none}
+.stage:not(.passt)::before{content:"Seitlich wischen \2194";position:sticky;left:0;display:block;width:max-content;font-size:13px;color:var(--muted);padding:4px 6px}}</style></body></html>

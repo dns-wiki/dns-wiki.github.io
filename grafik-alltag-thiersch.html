@@ -114,21 +114,21 @@ svg{display:block;width:100%;height:100%}
 #rq[aria-expanded="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
 
 /* ---- diagramm ---- */
-#diagram text{font-family:var(--sans);fill:var(--ink);font-size:16px}
-#diagram .q{font-size:17px;font-weight:700}
-#diagram .lbl{font-family:var(--mono);font-size:13px;letter-spacing:.07em;fill:var(--brand-ink)}
+#diagram text{font-family:var(--sans);fill:var(--ink);font-size:18px}
+#diagram .q{font-size:21px;font-weight:700}
+#diagram .lbl{font-family:var(--mono);font-size:16px;letter-spacing:0;fill:var(--brand-ink)}
 #diagram .eb{font-weight:700}
 #diagram .lbl-r{font-family:var(--mono);font-size:12px;letter-spacing:.05em;fill:var(--muted)}
-#diagram .fh{font-family:var(--mono);font-size:12px;letter-spacing:.07em;fill:var(--brand-ink)}
-#diagram .ft{font-size:14px}
-#diagram .ftb{font-size:14px;font-weight:700}
-#diagram .ct{font-size:15px}
-#diagram .sent{font-size:14.5px}
-#diagram .nm{font-size:21px;font-weight:700;letter-spacing:-.01em}
-#diagram .zb{font-family:var(--mono);font-size:12px;letter-spacing:.06em;fill:var(--muted)}
-#diagram .mt{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;fill:var(--brand-ink)}
-#diagram .kzt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;fill:var(--brand-ink)}
-#diagram .det-t{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;fill:var(--pink-ink)}
+#diagram .fh{font-family:var(--mono);font-size:15px;letter-spacing:0;fill:var(--brand-ink)}
+#diagram .ft{font-size:17px}
+#diagram .ftb{font-size:17px;font-weight:700}
+#diagram .ct{font-size:18px}
+#diagram .sent{font-size:17px}
+#diagram .nm{font-size:23px;font-weight:700;letter-spacing:-.01em}
+#diagram .zb{font-family:var(--mono);font-size:14px;letter-spacing:0;fill:var(--muted)}
+#diagram .mt{font-family:var(--mono);font-size:15px;letter-spacing:0;fill:var(--brand-ink)}
+#diagram .kzt{font-family:var(--mono);font-size:15.5px;letter-spacing:0;fill:var(--brand-ink)}
+#diagram .det-t{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:0;fill:var(--pink-ink)}
 #diagram .wall-h{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;fill:var(--pink-ink)}
 #diagram .wall-t{font-family:var(--mono);font-size:12px;letter-spacing:.03em;fill:var(--pink-ink)}
 
@@ -217,11 +217,7 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap;align-self:f
   .state{margin-left:0;width:100%}
 }
 </style>
-<base target="_blank"><style>@media(max-width:900px){
-html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
-.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
-main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
-@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+<base target="_blank"><script>
 addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
 new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head>
 <body>
@@ -247,12 +243,12 @@ new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></he
           <li><div><b>handeln in der doppelperspektive.</b> skizzieren sie für eine konkrete situation, etwa einen konflikt zwischen kindern und ihren familien, erste schritte sozialer arbeit: wo setzen sie im alltag an, was von der hinterbühne behalten sie dabei im blick, und wo wird es schwierig, nah dran und zugleich auf distanz zu sein?</div></li>
         </ol>
       </div>
-      <svg id="diagram" viewBox="0 0 1000 794" preserveAspectRatio="xMidYMid meet" role="img" aria-label="lebenswelt und alltag nach hans thiersch: warum die frage nach dem alltag nicht trivial ist, die zentrale frage, und eine drehbühne mit vorderbühne (alltäglichkeit und alltagswelten), hinterbühne (gesellschaftliche strukturen) und einer wand als schnittstelle">
+      <svg id="diagram" viewBox="0 0 1000 932" preserveAspectRatio="xMidYMid meet" role="img" aria-label="lebenswelt und alltag nach hans thiersch: warum die frage nach dem alltag nicht trivial ist, die zentrale frage, und eine drehbühne mit vorderbühne (alltäglichkeit und alltagswelten), hinterbühne (gesellschaftliche strukturen) und einer wand als schnittstelle">
         <defs>
           <marker id="ah-brand" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
             <path d="M1,1 L9,5 L1,9" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
           </marker>
-          <linearGradient id="shadeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="505" x2="0" y2="265">
+          <linearGradient id="shadeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="602" x2="0" y2="322">
             <stop offset="0" style="stop-color:var(--shade);stop-opacity:var(--shade-near)"></stop>
             <stop offset="1" style="stop-color:var(--shade);stop-opacity:var(--shade-far)"></stop>
           </linearGradient>
@@ -263,73 +259,68 @@ new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></he
 
         <!-- warum die frage nicht trivial ist -->
         <g>
-          <text class="lbl eb" x="0" y="13">lebenswelt der adressat:innen: warum die frage nicht trivial ist</text>
-
-          <rect class="fbox" x="1" y="24" width="189" height="104"></rect>
-          <text class="fh" x="13" y="44">scheinbar trivial</text>
-          <text class="ft" x="13" y="64">alle menschen haben</text>
-          <text class="ft" x="13" y="81">einen alltag und stehen</text>
-          <text class="ft" x="13" y="98">vor alltäglichen</text>
-          <text class="ft" x="13" y="115">herausforderungen</text>
-
-          <line class="up" x1="195" y1="76" x2="218" y2="76" marker-end="url(#ah-brand)"></line>
-
-          <rect class="fbox" x="223" y="24" width="280" height="104"></rect>
-          <text class="fh" x="235" y="44">aber angesichts von</text>
-          <text class="ft" x="235" y="64">ungleichheiten, machtverhältnissen,</text>
-          <text class="ft" x="235" y="81">unterdrückungsstrukturen und</text>
-          <text class="ft" x="235" y="98">zunehmender differenzierung und</text>
-          <text class="ft" x="235" y="115">organisation der lebensverhältnisse</text>
-
-          <line class="up" x1="508" y1="76" x2="531" y2="76" marker-end="url(#ah-brand)"></line>
-
-          <rect class="fbox" x="536" y="24" width="180" height="104"></rect>
-          <text class="fh" x="548" y="44">wird</text>
-          <text class="ftb" x="548" y="64">lebensbewältigung</text>
-          <text class="ftb" x="548" y="81">im alltag</text>
-          <text class="ftb" x="548" y="98">(zunehmend)</text>
-          <text class="ftb" x="548" y="115">zum problem</text>
-
-          <line class="up" x1="721" y1="76" x2="744" y2="76" marker-end="url(#ah-brand)"></line>
-
-          <rect class="fbox" x="749" y="24" width="250" height="104"></rect>
-          <text class="fh" x="761" y="44">alltag wird zum thema</text>
-          <text class="ft" x="761" y="64">in ratgebern und foren,</text>
-          <text class="ft" x="761" y="81">in biografien und romanen,</text>
-          <text class="ft" x="761" y="98">vor allem aber in einer breiten</text>
-          <text class="ft" x="761" y="115">wissenschaftlichen diskussion</text>
+          <text class="lbl eb" x="0" y="15">lebenswelt der adressat:innen: warum die frage nicht trivial ist</text>
+          <rect class="fbox" x="1" y="26" width="192" height="146"></rect>
+          <text class="fh" x="13" y="50">scheinbar trivial</text>
+          <text class="ft" x="13" y="74">alle menschen haben</text>
+          <text class="ft" x="13" y="95">einen alltag und</text>
+          <text class="ft" x="13" y="116">stehen vor alltäglichen</text>
+          <text class="ft" x="13" y="137">herausforderungen</text>
+          <line class="up" x1="197" y1="99" x2="218" y2="99" marker-end="url(#ah-brand)"></line>
+          <rect class="fbox" x="222" y="26" width="284" height="146"></rect>
+          <text class="fh" x="234" y="50">aber angesichts von</text>
+          <text class="ft" x="234" y="74">ungleichheiten, macht-</text>
+          <text class="ft" x="234" y="95">verhältnissen, unterdrückungs-</text>
+          <text class="ft" x="234" y="116">strukturen und zunehmender</text>
+          <text class="ft" x="234" y="137">differenzierung und organisation</text>
+          <text class="ft" x="234" y="158">der lebensverhältnisse</text>
+          <line class="up" x1="510" y1="99" x2="531" y2="99" marker-end="url(#ah-brand)"></line>
+          <rect class="fbox" x="535" y="26" width="178" height="146"></rect>
+          <text class="fh" x="547" y="50">wird</text>
+          <text class="ftb" x="547" y="74">lebensbewältigung</text>
+          <text class="ftb" x="547" y="95">im alltag</text>
+          <text class="ftb" x="547" y="116">(zunehmend)</text>
+          <text class="ftb" x="547" y="137">zum problem</text>
+          <line class="up" x1="717" y1="99" x2="738" y2="99" marker-end="url(#ah-brand)"></line>
+          <rect class="fbox" x="742" y="26" width="257" height="146"></rect>
+          <text class="fh" x="754" y="50">alltag wird zum thema</text>
+          <text class="ft" x="754" y="74">in ratgebern und foren,</text>
+          <text class="ft" x="754" y="95">in biografien und romanen,</text>
+          <text class="ft" x="754" y="116">vor allem aber in einer</text>
+          <text class="ft" x="754" y="137">breiten wissenschaftlichen</text>
+          <text class="ft" x="754" y="158">diskussion</text>
         </g>
 
         <!-- leitfrage -->
         <g>
-          <rect class="qframe" x="1.2" y="144" width="997.6" height="98"></rect>
-          <text class="lbl eb" x="22" y="166">zentrale frage nach dem alltag</text>
-          <text class="q" x="22" y="190">wie finden sich menschen in ihrer gegebenen lebenswelt vor,</text>
-          <text class="q" x="22" y="211">wie agieren sie in ihren lebensverhältnissen,</text>
-          <text class="q" x="22" y="232">wie versuchen sie mit ihrem leben zurechtzukommen?</text>
+          <rect class="qframe" x="1.2" y="188" width="997.6" height="118"></rect>
+          <text class="lbl eb" x="20" y="213">zentrale frage nach dem alltag</text>
+          <text class="q" x="20" y="241">wie finden sich menschen in ihrer gegebenen lebenswelt vor,</text>
+          <text class="q" x="20" y="266">wie agieren sie in ihren lebensverhältnissen,</text>
+          <text class="q" x="20" y="291">wie versuchen sie mit ihrem leben zurechtzukommen?</text>
         </g>
 
         <!-- drehscheibe -->
-        <path class="disc-side" d="M20,505 V545 A480,240 0 0 0 980,545 V505 A480,240 0 0 1 20,505 Z"></path>
+        <path class="disc-side" d="M20,602 V642 A480,280 0 0 0 980,642 V602 A480,280 0 0 1 20,602 Z"></path>
         <g id="ticks"></g>
-        <ellipse class="disc-top" cx="500" cy="505" rx="480" ry="240"></ellipse>
+        <ellipse class="disc-top" cx="500" cy="602" rx="480" ry="280"></ellipse>
 
         <!-- ebenen: hinten, wand, vorn (reihenfolge wird beim drehen getauscht) -->
         <g id="layer">
           <g id="gB"></g>
-          <path id="shade" d="M20,505 A480,240 0 0 1 980,505 Z" fill="url(#shadeGrad)" pointer-events="none"></path>
+          <path id="shade" d="M20,602 A480,280 0 0 1 980,602 Z" fill="url(#shadeGrad)" pointer-events="none"></path>
           <g id="wallG">
-            <polygon class="wall" id="wall" points="980,505 20,505 20,459 980,459"></polygon>
+            <polygon class="wall" id="wall" points="980,602 20,602 20,556 980,556"></polygon>
           </g>
           <g id="gA"></g>
         </g>
 
         <!-- bestimmen: von der hinterbühne zur vorderbühne -->
         <g id="det">
-          <path class="brk" id="det1" d="M228,408 V535" marker-end="url(#ah-pink)"></path>
-          <path class="brk" id="det2" d="M772,408 V535" marker-end="url(#ah-pink)"></path>
-          <text class="det-t" x="218" y="440" text-anchor="end">bestimmen</text>
-          <text class="det-t" x="782" y="440">bestimmen</text>
+          <path class="brk" id="det1" d="M228,490 V640" marker-end="url(#ah-pink)"></path>
+          <path class="brk" id="det2" d="M772,490 V640" marker-end="url(#ah-pink)"></path>
+          <text class="det-t" x="218" y="540" text-anchor="end">bestimmen</text>
+          <text class="det-t" x="782" y="540">bestimmen</text>
         </g>
       </svg>
     </div>
@@ -401,26 +392,26 @@ new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></he
 <script>
 (function(){
   var NS = "http://www.w3.org/2000/svg";
-  var CX = 500, CY = 505, RX = 480, RY = 240, T = 40, WH = 46;
-  var CHIP_W = 170, CHIP_H = 44, GAP = 12, ODER = 40;
+  var CX = 500, CY = 602, RX = 480, RY = 280, T = 40, WH = 46;
+  var CHIP_W = 188, CHIP_H = 52, GAP = 10, ODER = 40;
 
   /* d: abstand von der mitte nach vorn (anteil von RY); b: abstand nach hinten in px */
   var ROWS_A = [
-    { t: "lbl eb", s: "ebene 2 · alltagswelten (z. b.)", d: .10, b: 70 },
+    { t: "lbl eb", s: "ebene 2 · alltagswelten (z. b.)", d: .10, b: 82 },
     { k: "chips", chips: [["familie"], ["schule"], ["arbeit"], ["öffentliche", "kommunikation"]],
-      frame: "(soziale) milieus = bewältigungskulturen (böhnisch)", d: .275, b: 120 },
-    { k: "kz",   s: "konkretisiert sich in", d: .54, b: 158 },
-    { t: "lbl eb", s: "ebene 1 · alltäglichkeit (grundschicht)", d: .675, b: 178 },
-    { t: "sent", s: "sorgen sich umeinander · helfen einander", d: .76, b: 192 },
-    { t: "sent", s: "streben nach überleben · haben hoffnungen und ängste etc.", d: .835, b: 205 },
-    { t: "nm",   s: "vorderbühne", d: .935, b: 222 }
+      frame: "(soziale) milieus = bewältigungskulturen (böhnisch)", d: .29, b: 140 },
+    { k: "kz",   s: "konkretisiert sich in", d: .56, b: 184 },
+    { t: "lbl eb", s: "ebene 1 · alltäglichkeit (grundschicht)", d: .69, b: 208 },
+    { t: "sent", s: "sorgen sich umeinander · helfen einander", d: .775, b: 224 },
+    { t: "sent", s: "streben nach überleben · haben hoffnungen und ängste etc.", d: .85, b: 239 },
+    { t: "nm",   s: "vorderbühne", d: .95, b: 259 }
   ];
   var ROWS_B = [
-    { t: "lbl eb", s: "ebene 3 · gesellschaftliche strukturen (z. b.)", d: .10, b: 70 },
+    { t: "lbl eb", s: "ebene 3 · gesellschaftliche strukturen (z. b.)", d: .10, b: 82 },
     { k: "chips", chips: [["armut und reichtum"], ["geschlechterordnung"], ["sozialstaatliche", "demokratie"], ["autoritäre", "herrschaftssysteme"]],
-      oder: 2, d: .275, b: 120 },
-    { t: "sent", s: "bestimmen alltäglichkeit und alltagswelten", d: .675, b: 178 },
-    { t: "nm",   s: "hinterbühne", d: .935, b: 222 }
+      oder: 2, d: .29, b: 140 },
+    { t: "sent", s: "bestimmen alltäglichkeit und alltagswelten", d: .675, b: 208 },
+    { t: "nm",   s: "hinterbühne", d: .95, b: 259 }
   ];
 
   var layer = document.getElementById("layer");
@@ -462,15 +453,15 @@ new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></he
     var total = n * CHIP_W;
     for (var i = 0; i < n - 1; i++) { total += (row.oder === i) ? ODER : GAP; }
     if (row.frame) {
-      el("rect", { x: -total / 2 - 14, y: -31, width: total + 28, height: 80, "class": "milieu" }, r);
-      txt(r, 0, 40, "mt", row.frame);
+      el("rect", { x: -total / 2 - 14, y: -35, width: total + 28, height: 92, "class": "milieu" }, r);
+      txt(r, 0, 47, "mt", row.frame);
     }
     var x = -total / 2;
     for (var j = 0; j < n; j++) {
       el("rect", { x: x, y: -CHIP_H / 2, width: CHIP_W, height: CHIP_H, "class": "chip" }, r);
       var lines = row.chips[j];
-      if (lines.length === 1) { txt(r, x + CHIP_W / 2, 5.5, "ct", lines[0]); }
-      else { txt(r, x + CHIP_W / 2, -3.5, "ct", lines[0]); txt(r, x + CHIP_W / 2, 14.5, "ct", lines[1]); }
+      if (lines.length === 1) { txt(r, x + CHIP_W / 2, 6, "ct", lines[0]); }
+      else { txt(r, x + CHIP_W / 2, -5, "ct", lines[0]); txt(r, x + CHIP_W / 2, 16, "ct", lines[1]); }
       x += CHIP_W;
       if (j < n - 1) {
         if (row.oder === j) { txt(r, x + ODER / 2, 4.5, "zb", "oder"); x += ODER; }
@@ -526,8 +517,8 @@ new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></he
   function placeDet(ang){
     var f = Math.cos(ang);
     det.setAttribute("opacity", (f * f * f * f).toFixed(3));
-    if (f >= 0) { det1.setAttribute("d", "M228,408 V535"); det2.setAttribute("d", "M772,408 V535"); }
-    else { det1.setAttribute("d", "M228,545 V429"); det2.setAttribute("d", "M772,545 V429"); }
+    if (f >= 0) { det1.setAttribute("d", "M228,490 V640"); det2.setAttribute("d", "M772,490 V640"); }
+    else { det1.setAttribute("d", "M228,648 V518"); det2.setAttribute("d", "M772,648 V518"); }
   }
 
   var TICKS = [];
@@ -620,5 +611,14 @@ new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></he
   updateState();
 })();
 </script>
-</body>
+<style>:root{--muted:#334247!important}
+.eyebrow,.hint-top,.hint,.state{font-size:13px;letter-spacing:.03em}button,.controls button{font-size:14px;letter-spacing:.02em;padding-left:10px;padding-right:10px}.dot,.controls .dots button.dot{font-size:13px;width:24px;height:26px;line-height:24px;padding:0}.dots{gap:3px}
+aside h2{font-size:21px}.lead,.lead-p,aside .lead,aside .text{font-size:16px}.def p,.def .txt,.def span{font-size:15px;color:var(--ink)}.def h3{font-size:14px;letter-spacing:.04em}footer{font-size:12.5px;letter-spacing:0}
+figure .controls{order:-1}[data-step]:not(.on){opacity:.15!important}.deco.flow:not(.on){opacity:0!important}
+@media(min-width:901px){.page:has(.hoch){height:auto}.hoch{max-width:none}.hoch svg{height:auto;max-width:860px;margin:0 auto}.page:has(.hoch) .controls{position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}.page:has(.hoch) aside{position:sticky;top:8px;align-self:start}}
+@media(max-width:900px){html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}
+.page:has(>main){display:flex;flex-direction:column}main{display:contents}.controls{order:1}main .stage{order:2}main aside{order:3}.page>footer{order:4}}
+@media(min-width:680px) and (max-width:900px){.stage svg,#diagram{min-width:0}}
+@media(max-width:679px){.page{padding-left:12px;padding-right:12px}.hint-top,.hint{display:none}
+.stage:not(.passt)::before{content:"Seitlich wischen \2194";position:sticky;left:0;display:block;width:max-content;font-size:13px;color:var(--muted);padding:4px 6px}}</style></body>
 </html>

@@ -1,8 +1,4 @@
-<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><style>@media(max-width:900px){
-html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}#diagram{min-width:640px!important;max-height:660px}
-.page:has(>main){display:flex!important;flex-direction:column}main{display:contents!important}
-main .stage{order:1}.controls{order:2}main aside{order:3}.page>footer{order:4}header{order:0}}
-@media(min-width:680px) and (max-width:900px){.stage svg{min-width:0!important}}</style><script>
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><base target="_blank"><script>
 addEventListener("load",function(){var p=document.querySelector(".page")||document.body;function m(){parent.postMessage({dnsHoehe:innerWidth<=900?Math.ceil(p.getBoundingClientRect().height):820},"*")}
 new ResizeObserver(m).observe(p);addEventListener("resize",m);m()})</script></head><body>
 <title>w&amp;s-modell</title>
@@ -94,12 +90,12 @@ figure{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0;min-wid
 svg{display:block;width:100%;height:100%}
 
 /* ---- diagramm (koordinaten der folie, skaliert) ---- */
-#diagram text{font-family:var(--sans);fill:var(--ink);font-size:20px}
-#diagram .h{font-size:25px;font-weight:700}
+#diagram text{font-family:var(--sans);fill:var(--ink);font-size:18px}
+#diagram .h{font-size:24px;font-weight:700}
 #diagram .b{font-weight:700}
-#diagram .frame{fill:transparent;stroke:var(--line-strong);stroke-width:2.4}
-#diagram .ring{fill:var(--ground);stroke:var(--line-strong);stroke-width:2.2}
-#diagram .link{fill:none;stroke:var(--line-strong);stroke-width:2.2;stroke-linecap:round}
+#diagram .frame{fill:transparent;stroke:var(--line-strong);stroke-width:1.6}
+#diagram .ring{fill:var(--ground);stroke:var(--line-strong);stroke-width:1.6}
+#diagram .link{fill:none;stroke:var(--line-strong);stroke-width:1.6;stroke-linecap:round}
 #diagram .brk{fill:none;stroke:var(--pink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 #diagram [data-step]{opacity:0;pointer-events:none;transition:opacity var(--step) ease}
@@ -157,10 +153,12 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
   .page{height:auto;min-height:0}
   .layout{grid-template-columns:1fr}
   .stage{overflow-x:auto}
-  #diagram{min-width:760px;height:auto}
+  #diagram{height:auto}
   aside{overflow:visible}
   .hint-top{margin-left:0;width:100%}
 }
+@media (min-width:680px) and (max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 250px}}
+@media (max-width:679px){.stage{padding:2px}#diagram{min-width:540px}}
 </style>
 
 <div class="page">
@@ -172,104 +170,89 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
 
 <div class="layout">
   <figure>
-    <div class="stage">
-      <svg id="diagram" viewBox="0 0 1110 740" preserveAspectRatio="xMidYMid meet" role="img" aria-label="w&amp;s-modell: verschachtelte ebenen makro, meso und mikro mit akteuren, individuen und praxis">
+    <div class="stage hoch">
+      <svg id="diagram" viewBox="0 0 720 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="w&amp;s-modell: verschachtelte ebenen makro, meso und mikro mit akteuren, individuen und praxis">
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M1,1 L9,5 L1,9" fill="none" stroke="var(--line-strong)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
           </marker>
         </defs>
-        <g transform="translate(5,5) scale(0.76) translate(-252,-38)">
-
-          <!-- 1 makro -->
-          <g class="node" data-step="8" data-id="makro" tabindex="0" role="button" aria-label="makro-ebene, soziales handeln in der gesellschaft">
-            <rect class="frame" x="252" y="38" width="1448" height="959"></rect>
-            <text class="h" x="352" y="136">soziales handeln in der gesellschaft</text>
-            <text x="954" y="88"><tspan class="b">makro - ebene</tspan> / gesellschaftliche kontexte</text>
-            <text x="954" y="111">politische, wirtschaftliche, rechtliche, kulturelle und ökologische verhältnisse</text>
-            <text x="954" y="134">rahmenbedingungen und entwicklungen in historischer bedingtheit</text>
-            <text x="954" y="157">technologischer stand und technische innovationen (digitalisierung &amp; mediatisierung)</text>
-            <text x="954" y="180">trends – entwicklungen – krisen</text>
-          </g>
-
-          <!-- 2 meso -->
-          <g class="node" data-step="7" data-id="meso" tabindex="0" role="button" aria-label="meso-ebene, soziales handeln in organisationen">
-            <rect class="frame" x="282" y="208" width="1288" height="771"></rect>
-            <text class="h" x="352" y="276">soziales handeln in organisationen</text>
-            <text x="954" y="263"><tspan class="b">meso - ebene</tspan> / institutionelle und organisationsstrukturelle kontexte</text>
-            <text x="954" y="286">gruppierungen, szenen, subkulturen, milieus, soziale bewegungen</text>
-          </g>
-
-          <!-- 3 mikro -->
-          <g class="node" data-step="6" data-id="mikro" tabindex="0" role="button" aria-label="mikro-ebene, soziales handeln in situationen">
-            <rect class="frame" x="311" y="324" width="1135" height="639"></rect>
-            <text class="h" x="352" y="387">soziales handeln in situationen</text>
-            <text x="954" y="373"><tspan class="b">mikro - ebene</tspan> / situative kontexte</text>
-            <text x="954" y="396">raum und zeit</text>
-          </g>
-
-          <!-- 4 akteur:innen -->
-          <g data-step="4">
-            <rect class="frame" x="337" y="422" width="985" height="525" style="pointer-events:none"></rect>
-          </g>
-          <g class="node" data-step="2" data-id="akteure" tabindex="0" role="button" aria-label="akteur:innen">
-            <line class="link" x1="437" y1="571" x2="437" y2="585"></line>
-            <line class="link" x1="437" y1="681" x2="437" y2="694"></line>
-            <circle class="ring" cx="437" cy="523" r="48"></circle>
-            <circle class="ring" cx="437" cy="633" r="48"></circle>
-            <circle class="ring" cx="437" cy="742" r="48"></circle>
-            <text x="437" y="530" text-anchor="middle">akteur:in</text>
-            <text x="437" y="640" text-anchor="middle">akteur:in</text>
-            <text x="437" y="749" text-anchor="middle">akteur:in</text>
-            <text x="389" y="816">individuen mit…</text>
-          </g>
-
-          <!-- 5 individuum -->
-          <g data-step="2">
-            <line class="link" x1="487" y1="523" x2="793" y2="597" marker-start="url(#ah)" marker-end="url(#ah)"></line>
-            <line class="link" x1="487" y1="633" x2="779" y2="633" marker-start="url(#ah)" marker-end="url(#ah)"></line>
-            <line class="link" x1="487" y1="742" x2="793" y2="667" marker-start="url(#ah)" marker-end="url(#ah)"></line>
-          </g>
-          <g class="node" data-step="1" data-id="individuum" tabindex="0" role="button" aria-label="individuum mit persönlichkeit, biografie, wissensvorrat, ressourcen, körper">
-            <circle class="ring" cx="827" cy="632" r="48"></circle>
-            <text x="713" y="725">individuum mit</text>
-            <text x="716" y="748">•</text><text x="741" y="748">persönlichkeit (bewusstsein, psyche)</text>
-            <text x="716" y="771">•</text><text x="741" y="771">biografie (geschichte)</text>
-            <text x="716" y="793">•</text><text x="741" y="793">wissensvorrat, kapital</text>
-            <text x="716" y="816">•</text><text x="741" y="816">ressourcen, bedürfnissen, kreativität</text>
-            <text x="716" y="839">•</text><text x="741" y="839">körper, geist und seele / organismus / energie</text>
-          </g>
-
-          <!-- 6 gegenstand -->
-          <g data-step="3">
-            <line class="link" x1="877" y1="631" x2="1144" y2="629" marker-start="url(#ah)" marker-end="url(#ah)"></line>
-          </g>
-          <g class="node" data-step="3" data-id="gegenstand" tabindex="0" role="button" aria-label="individuum mit gegenstand, tier, gerät">
-            <circle class="ring" cx="1193" cy="629" r="48"></circle>
-            <text x="1088" y="725">individuum mit…</text>
-            <text x="1088" y="748">(gegenstand, tier, gerät)</text>
-          </g>
-
-          <!-- 7 praktisches handeln -->
-          <g class="node" data-step="4" data-id="handeln" tabindex="0" role="button" aria-label="alltag wird durch praktisches handeln hervorgebracht">
-            <path class="brk" d="M828,543 V526 H1193 V543 M1010,526 V511"></path>
-            <text x="771" y="472"><tspan class="b">alltag oder wirklichkeit sind immer, bzw. werden hervorgebracht</tspan></text>
-            <text x="771" y="494"><tspan class="b">durch praktisches handeln</tspan> (sozial oder technisch)</text>
-          </g>
-
-          <!-- 8 soziale praxis -->
-          <g class="node" data-step="5" data-id="sozial" tabindex="0" role="button" aria-label="alltagspraxis ist immer soziale praxis">
-            <path class="brk" d="M389,850 V862 H1241 V850 M815,862 V877"></path>
-            <text x="831" y="904" text-anchor="middle"><tspan class="b">alltagspraxis ist immer soziale praxis</tspan> (interaktion / kommunikation / beziehung)</text>
-          </g>
-
-          <!-- 9 kontextuell verortete praxis -->
-          <g class="node" data-step="9" data-id="kontext" tabindex="0" role="button" aria-label="alltagspraxis ist immer kontextuell verortete praxis">
-            <path class="brk" d="M1335,580 V594 H1683 V580 M1509,594 V609"></path>
-            <text class="b" x="1377" y="639">alltagspraxis ist immer</text>
-            <text class="b" x="1377" y="662">kontextuell verortete praxis</text>
-          </g>
-
+        <g class="node" data-step="8" data-id="makro" tabindex="0" role="button" aria-label="makro-ebene, soziales handeln in der gesellschaft">
+          <rect class="frame" x="4" y="4" width="712" height="992"></rect>
+          <text class="h" x="24" y="36">soziales handeln in der gesellschaft</text>
+          <text x="24" y="63"><tspan class="b">makro - ebene</tspan> / gesellschaftliche kontexte</text>
+          <text x="24" y="86">politische, wirtschaftliche, rechtliche, kulturelle und ökologische verhältnisse</text>
+          <text x="24" y="109">rahmenbedingungen und entwicklungen in historischer bedingtheit</text>
+          <text x="24" y="132">technologischer stand und technische innovationen</text>
+          <text x="24" y="155">(digitalisierung &amp; mediatisierung)</text>
+          <text x="24" y="178">trends – entwicklungen – krisen</text>
+        </g>
+        <g class="node" data-step="7" data-id="meso" tabindex="0" role="button" aria-label="meso-ebene, soziales handeln in organisationen">
+          <rect class="frame" x="18" y="196" width="684" height="728"></rect>
+          <text class="h" x="36" y="228">soziales handeln in organisationen</text>
+          <text x="36" y="254"><tspan class="b">meso - ebene</tspan> / institutionelle und organisationsstrukturelle kontexte</text>
+          <text x="36" y="277">gruppierungen, szenen, subkulturen, milieus, soziale bewegungen</text>
+        </g>
+        <g class="node" data-step="6" data-id="mikro" tabindex="0" role="button" aria-label="mikro-ebene, soziales handeln in situationen">
+          <rect class="frame" x="32" y="294" width="656" height="616"></rect>
+          <text class="h" x="48" y="326">soziales handeln in situationen</text>
+          <text x="48" y="352"><tspan class="b">mikro - ebene</tspan> / situative kontexte</text>
+          <text x="48" y="375">raum und zeit</text>
+        </g>
+        <g data-step="4">
+          <rect class="frame" x="46" y="392" width="628" height="504" style="pointer-events:none"></rect>
+        </g>
+        <g class="node" data-step="2" data-id="akteure" tabindex="0" role="button" aria-label="akteur:innen">
+          <line class="link" x1="118" y1="564" x2="118" y2="574"></line>
+          <line class="link" x1="118" y1="662" x2="118" y2="672"></line>
+          <circle class="ring" cx="118" cy="520" r="44"></circle>
+          <text x="118" y="526" text-anchor="middle">akteur:in</text>
+          <circle class="ring" cx="118" cy="618" r="44"></circle>
+          <text x="118" y="624" text-anchor="middle">akteur:in</text>
+          <circle class="ring" cx="118" cy="716" r="44"></circle>
+          <text x="118" y="722" text-anchor="middle">akteur:in</text>
+          <text x="62" y="786">individuen mit…</text>
+        </g>
+        <g data-step="2">
+          <line class="link" x1="164" y1="524" x2="302" y2="574" marker-start="url(#ah)" marker-end="url(#ah)"></line>
+          <line class="link" x1="164" y1="614" x2="300" y2="592" marker-start="url(#ah)" marker-end="url(#ah)"></line>
+          <line class="link" x1="158" y1="694" x2="310" y2="614" marker-start="url(#ah)" marker-end="url(#ah)"></line>
+        </g>
+        <g class="node" data-step="1" data-id="individuum" tabindex="0" role="button" aria-label="individuum mit persönlichkeit, biografie, wissensvorrat, ressourcen, körper">
+          <circle class="ring" cx="345" cy="586" r="44"></circle>
+          <text x="226" y="690">individuum mit</text>
+          <text x="228" y="714">•</text>
+          <text x="246" y="714">persönlichkeit (bewusstsein, psyche)</text>
+          <text x="228" y="737">•</text>
+          <text x="246" y="737">biografie (geschichte)</text>
+          <text x="228" y="760">•</text>
+          <text x="246" y="760">wissensvorrat, kapital</text>
+          <text x="228" y="783">•</text>
+          <text x="246" y="783">ressourcen, bedürfnissen, kreativität</text>
+          <text x="228" y="806">•</text>
+          <text x="246" y="806">körper, geist und seele / organismus / energie</text>
+        </g>
+        <g data-step="3">
+          <line class="link" x1="391" y1="586" x2="513" y2="586" marker-start="url(#ah)" marker-end="url(#ah)"></line>
+        </g>
+        <g class="node" data-step="3" data-id="gegenstand" tabindex="0" role="button" aria-label="individuum mit gegenstand, tier, gerät">
+          <circle class="ring" cx="559" cy="586" r="44"></circle>
+          <text x="559" y="656" text-anchor="middle">individuum mit…</text>
+          <text x="559" y="679" text-anchor="middle">(gegenstand, tier, gerät)</text>
+        </g>
+        <g class="node" data-step="4" data-id="handeln" tabindex="0" role="button" aria-label="alltag wird durch praktisches handeln hervorgebracht">
+          <path class="brk" d="M345,498 V482 H559 V498 M452,482 V466"></path>
+          <text x="62" y="424"><tspan class="b">alltag oder wirklichkeit sind immer, bzw. werden hervorgebracht</tspan></text>
+          <text x="62" y="447"><tspan class="b">durch praktisches handeln</tspan> (sozial oder technisch)</text>
+        </g>
+        <g class="node" data-step="5" data-id="sozial" tabindex="0" role="button" aria-label="alltagspraxis ist immer soziale praxis">
+          <path class="brk" d="M62,820 V832 H658 V820 M360,832 V844"></path>
+          <text x="360" y="864" text-anchor="middle"><tspan class="b">alltagspraxis ist immer soziale praxis</tspan></text>
+          <text x="360" y="886" text-anchor="middle">(interaktion / kommunikation / beziehung)</text>
+        </g>
+        <g class="node" data-step="9" data-id="kontext" tabindex="0" role="button" aria-label="alltagspraxis ist immer kontextuell verortete praxis">
+          <path class="brk" d="M18,934 V946 H702 V934 M360,946 V958"></path>
+          <text class="b" x="360" y="980" text-anchor="middle">alltagspraxis ist immer kontextuell verortete praxis</text>
         </g>
       </svg>
     </div>
@@ -476,4 +459,13 @@ footer .credit{margin-left:auto;color:var(--ink);white-space:nowrap}
 })();
 </script>
 
-</body></html>
+<style>:root{--muted:#334247!important}
+.eyebrow,.hint-top,.hint,.state{font-size:13px;letter-spacing:.03em}button,.controls button{font-size:14px;letter-spacing:.02em;padding-left:10px;padding-right:10px}.dot,.controls .dots button.dot{font-size:13px;width:24px;height:26px;line-height:24px;padding:0}.dots{gap:3px}
+aside h2{font-size:21px}.lead,.lead-p,aside .lead,aside .text{font-size:16px}.def p,.def .txt,.def span{font-size:15px;color:var(--ink)}.def h3{font-size:14px;letter-spacing:.04em}footer{font-size:12.5px;letter-spacing:0}
+figure .controls{order:-1}[data-step]:not(.on){opacity:.15!important}.deco.flow:not(.on){opacity:0!important}
+@media(min-width:901px){.page:has(.hoch){height:auto}.hoch{max-width:none}.hoch svg{height:auto;max-width:860px;margin:0 auto}.page:has(.hoch) .controls{position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}.page:has(.hoch) aside{position:sticky;top:8px;align-self:start}}
+@media(max-width:900px){html{scrollbar-width:none}.page{height:auto!important;min-height:0!important}
+.page:has(>main){display:flex;flex-direction:column}main{display:contents}.controls{order:1}main .stage{order:2}main aside{order:3}.page>footer{order:4}}
+@media(min-width:680px) and (max-width:900px){.stage svg,#diagram{min-width:0}}
+@media(max-width:679px){.page{padding-left:12px;padding-right:12px}.hint-top,.hint{display:none}
+.stage:not(.passt)::before{content:"Seitlich wischen \2194";position:sticky;left:0;display:block;width:max-content;font-size:13px;color:var(--muted);padding:4px 6px}}</style></body></html>
